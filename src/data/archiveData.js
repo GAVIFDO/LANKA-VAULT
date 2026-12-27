@@ -419,3 +419,238 @@ export const CRAFTS_ARCHIVE = [
     targetSection: 'crafts',
   },
 ]
+
+export const TIMELINE_ERAS = [
+  {
+    id: 'ancient',
+    index: '01',
+    catalogId: 'LV-ERA-001',
+    label: 'Ancient Kingdoms',
+    span: '377 BCE to 1017 CE',
+    shortSpan: '377 BCE – 1017 CE',
+    capital: 'Anuradhapura',
+    region: 'North Central Province',
+    coordinates: '08.3500° N, 80.3880° E',
+    monuments: ['Ruwanwelisaya', 'Sigiriya Sky Palace', 'Jetavanaramaya', 'Mihintale'],
+    breakthroughs: [
+      'Bisokotuwa sluice valve pits revolutionizing monsoon reservoir storage',
+      'Towering brick stupas engineered with lime-pozzolana earthquake cushions',
+      'Brahmi rock inscriptions and palm-leaf Pali chronicle preservation',
+    ],
+    summary:
+      'Over nearly fourteen centuries, dry-zone sovereigns united hydraulic engineering with monastic scholarship, linking terraced paddy plains to sky-piercing brick dagobas and cliff-top palaces.',
+  },
+  {
+    id: 'polonnaruwa',
+    index: '02',
+    catalogId: 'LV-ERA-002',
+    label: 'Polonnaruwa Golden Age',
+    shortSpan: '1017 – 1236 CE',
+    span: '1017 to 1236 CE',
+    capital: 'Polonnaruwa',
+    region: 'North Central Province',
+    coordinates: '07.9403° N, 81.0188° E',
+    monuments: ['Gal Vihara', 'Parakrama Samudra', 'Vatadage', 'Rankoth Vehera'],
+    breakthroughs: [
+      'Consolidation of five ancient reservoirs into the 2,400-hectare Parakrama Samudra',
+      'Monolithic granite Buddha sculptures carved in serene meditative relief',
+      'Sophisticated medieval hospitals with stone medicine troughs and surgical tools',
+    ],
+    summary:
+      'Under King Parakramabahu I and his successors, Polonnaruwa blossomed as a garden capital where bronze casting, circular relic houses, and expansive canal networks achieved unmatched refinement.',
+  },
+  {
+    id: 'kandyan',
+    index: '03',
+    catalogId: 'LV-ERA-003',
+    label: 'Kandyan Kingdom',
+    shortSpan: '1469 – 1815 CE',
+    span: '1469 to 1815 CE',
+    capital: 'Mahanuwara (Kandy)',
+    region: 'Central Highlands',
+    coordinates: '07.2936° N, 80.6413° E',
+    monuments: ['Sri Dalada Maligawa', 'Embekke Devalaya', 'Lankatilaka', 'Royal Palace'],
+    breakthroughs: [
+      'Intricate timber pillar carving, gilded brasswork, and Dumbara handloom guilds',
+      'Codification of Kandyan Ves choreography, Geta Bera drumming, and Nilame dress',
+      'Sittara temple murals painted with natural mineral pigments and tree resin',
+    ],
+    summary:
+      'Shielded by misted mountain passes for over three centuries, the last sovereign kingdom nurtured distinct highland architecture, royal craft villages, and the enduring Esala Perahera pageant.',
+  },
+  {
+    id: 'colonial',
+    index: '04',
+    catalogId: 'LV-ERA-004',
+    label: 'Maritime Colonial Era',
+    shortSpan: '1505 – 1948 CE',
+    span: '1505 to 1948',
+    capital: 'Colombo & Galle',
+    region: 'Southern & Western Coast',
+    coordinates: '06.0269° N, 80.2170° E',
+    monuments: ['Galle Dutch Fort', 'Star Fort Matara', 'Nine Arch Bridge', 'National Museum'],
+    breakthroughs: [
+      'Hybrid coral-stone bastion masonry engineered with tidal sewer drainage vaults',
+      'Fusion of coastal Beeralu bobbin lace and carved teak verandah joinery',
+      'Island-wide stone viaducts and mountain railways linking estates to seaports',
+    ],
+    summary:
+      'Four centuries of Portuguese, Dutch, and British rule layered European fortifications, maritime law, and tea-country infrastructure atop resilient coastal and highland Sinhala-Tamil traditions.',
+  },
+  {
+    id: 'living',
+    index: '05',
+    catalogId: 'LV-ERA-005',
+    label: 'Living Preservation',
+    shortSpan: '1948 – Present',
+    span: '1948 to Present',
+    capital: 'All Nine Provinces',
+    region: 'Island-Wide Archive',
+    coordinates: '07.8731° N, 80.7718° E',
+    monuments: ['Central Cultural Fund Sites', 'Ambalangoda Mask Quarter', 'Dumbara Village'],
+    breakthroughs: [
+      'Laser scanning and multispectral imaging protecting fragile Sigiriya frescoes',
+      'Community apprenticeship grants reviving endangered Laksha and Dumbara looms',
+      'Open-access digital repositories indexing oral verse, drums, and family memories',
+    ],
+    summary:
+      'Post-independence stewardship shifts from static museum glass toward living ecosystems—pairing conservation science with family-led craft guilds and participatory digital archiving.',
+  },
+]
+
+export const REGION_KEYS = ['North Central', 'Central', 'Southern', 'Sabaragamuwa']
+
+export const REGION_DATA = {
+  'North Central': {
+    coordinates: '08.1500° N, 80.5500° E',
+    terrain: 'Dry-Zone Tank Plains',
+    summary:
+      'Heartland of Sri Lanka’s hydraulic antiquity, where vast earthen reservoirs mirror colossal stupas, forested monasteries, and carved granite sanctuaries.',
+    sites: ['Anuradhapura Sacred City', 'Polonnaruwa Vatadage', 'Mihintale Sanctuary', 'Ritigala Forest Monastery'],
+    festivals: ['Poson Poya Pilgrimage', 'Aluth Sahal Mangallaya', 'Duruthu Monastic Chants'],
+  },
+  Central: {
+    coordinates: '07.2936° N, 80.6413° E',
+    terrain: 'Knuckles & Hill Country',
+    summary:
+      'Misted valleys cradling royal Kandyan shrines, Dumbara pit looms, Pilimatalawa brass foundries, and high-elevation tea terraces.',
+    sites: ['Sri Dalada Maligawa', 'Sigiriya Sky Palace', 'Embekke Devalaya', 'Dambulla Cave Temple'],
+    festivals: ['Kandy Esala Perahera', 'Randoli Procession', 'Aluth Avurudu Hill Games'],
+  },
+  Southern: {
+    coordinates: '06.0535° N, 80.2210° E',
+    terrain: 'Coral Coast & Marshlands',
+    summary:
+      'Spice-port bastions, timber mask-carving towns, coastal Beeralu verandahs, and twilight courtyards echoing low-country Yak Bera drums.',
+    sites: ['Galle Dutch Fort', 'Ambalangoda Mask Quarter', 'Star Fort Matara', 'Mulkirigala Rock Temple'],
+    festivals: ['Daha Ata Sanniya', 'Kolam Folk Theater', 'Ruhunu Kataragama Esala'],
+  },
+  Sabaragamuwa: {
+    coordinates: '06.6828° N, 80.3992° E',
+    terrain: 'Rainforest Peaks & Gem Valleys',
+    summary:
+      'Home to sacred pilgrim peaks, heirloom gem-cutting lore, ancient cave shelters, and Sabaragamuwa’s sweeping ceremonial dance lineages.',
+    sites: ['Sri Pada (Adam’s Peak)', 'Saman Devalaya Ratnapura', 'Batadombalena Cave', 'Kabaragala Forest'],
+    festivals: ['Sri Pada Pilgrim Season', 'Ratnapura Saman Devale Perahera', 'Sabaragamuwa Drum Offerings'],
+  },
+}
+
+export const QUIZ_QUESTIONS = [
+  {
+    id: 'q1',
+    catalog: 'LV-QZ-01',
+    topic: 'Monuments',
+    question: 'Which royal monarch commissioned the Sigiriya Sky Palace fortress in 477 CE?',
+    options: ['King Dutugemunu', 'King Kashyapa I', 'King Parakramabahu I', 'King Vijayabahu I'],
+    correctIndex: 1,
+    fact: 'King Kashyapa I fortified the 200m granite plug between 477 and 495 CE, integrating symmetrical water gardens, cloud-maiden frescoes, and the glazed Mirror Wall.',
+  },
+  {
+    id: 'q2',
+    catalog: 'LV-QZ-02',
+    topic: 'Crafts',
+    question: 'What lightweight timber is traditionally smoked and carved for Ambalangoda Kolam & Sanni masks?',
+    options: ['Jakwood (Kos)', 'Vel-Kaduru', 'Satinwood (Buruta)', 'Ceylon Ebony'],
+    correctIndex: 1,
+    fact: 'Artisans smoke soft marshland Vel-Kaduru logs over hearth fires so carved masks stay insect-resistant yet featherlight during dawn-to-dusk performances.',
+  },
+  {
+    id: 'q3',
+    catalog: 'LV-QZ-03',
+    topic: 'Engineering',
+    question: 'What ancient Sri Lankan invention regulated water pressure inside massive earthen tank bunds?',
+    options: ['Qanat Tunnel', 'Bisokotuwa Valve Pit', 'Archimedes Screw', 'Roman Siphon'],
+    correctIndex: 1,
+    fact: 'The brick-and-stone bisokotuwa acted like a hydraulic surge chamber, letting kingdoms drain deep reservoirs safely without breaching the dam wall.',
+  },
+  {
+    id: 'q4',
+    catalog: 'LV-QZ-04',
+    topic: 'Living Crafts',
+    question: 'How are intricate stepped motifs inserted during authentic Dumbara Rata weaving?',
+    options: ['Jacquard punch cards', 'Hand-manipulated wooden pick-up stick', 'Block wax-resist printing', 'Shuttle embroidery'],
+    correctIndex: 1,
+    fact: 'Dumbara weavers lift individual warp groups by eye using a slender kadiya picking stick, creating relief-like geometric icons of swans, wheels, and trees.',
+  },
+  {
+    id: 'q5',
+    catalog: 'LV-QZ-05',
+    topic: 'Festivals',
+    question: 'Which historic city hosts the ten-night torchlit Esala Perahera honoring the Sacred Tooth Relic?',
+    options: ['Anuradhapura', 'Kandy', 'Galle', 'Ratnapura'],
+    correctIndex: 1,
+    fact: 'Each lunar month of Esala, Kandy unites the Sri Dalada Maligawa and four guardian devales with Ves dancers, Geta Bera drummers, and blazing coppara torches.',
+  },
+]
+
+export const MEMORY_CATEGORIES = [
+  'All',
+  'Family Memory',
+  'Folklore',
+  'Craft Guild',
+  'Festival',
+]
+
+export const SEED_MEMORIES = [
+  {
+    id: 'mem-seed-1',
+    name: 'Nadeesha Perera',
+    district: 'Kandy',
+    category: 'Festival',
+    text: 'My grandfather always placed a brass oil lamp on the verandah edge the moment distant Geta Bera drums echoed down from the Esala Perahera route, telling us every beat carried a century of hill-country stories.',
+    createdAt: '2026-08-14',
+    votes: 18,
+    isUser: false,
+  },
+  {
+    id: 'mem-seed-2',
+    name: 'Rohan Wijesekera',
+    district: 'Galle',
+    category: 'Craft Guild',
+    text: 'Walking through Weligama in the morning, you could still hear the wooden clink of Beeralu bobbins before seeing the lace pillow—three generations seated side by side under clay-tiled eaves.',
+    createdAt: '2026-09-02',
+    votes: 14,
+    isUser: false,
+  },
+  {
+    id: 'mem-seed-3',
+    name: 'Tharushi Fernando',
+    district: 'Matale',
+    category: 'Family Memory',
+    text: 'We climbed Sigiriya before sunrise after the October rains and watched ancient limestone water fountains quietly fill again along the garden pools while mist peeled off the lion paws.',
+    createdAt: '2026-10-11',
+    votes: 23,
+    isUser: false,
+  },
+  {
+    id: 'mem-seed-4',
+    name: 'Dinesh Jayawardena',
+    district: 'Anuradhapura',
+    category: 'Folklore',
+    text: 'Old tank caretakers near Tisa Wewa still name the wind directions before monsoon sowing, reciting short Sinhala harvest verses passed down without ever touching paper.',
+    createdAt: '2026-11-19',
+    votes: 11,
+    isUser: false,
+  },
+]
+

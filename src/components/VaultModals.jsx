@@ -26,10 +26,10 @@ export function SavedDrawer({ open, onClose, savedPillars, onRemove, onNavigate 
             <div className="flex items-start justify-between border-b border-white/[0.08] pb-5">
               <div>
                 <p className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#D4A15A]">
-                  Personal Vault Dossier
+                  Bookmarked Artifacts · {savedPillars.length}
                 </p>
                 <h2 className="font-display mt-1.5 text-xl font-semibold text-[#F4F4F5]">
-                  Saved Items
+                  Saved Collection
                 </h2>
               </div>
               <button

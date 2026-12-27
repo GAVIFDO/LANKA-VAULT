@@ -4,9 +4,12 @@ import AmbientCanvas from './components/AmbientCanvas'
 import ChroniclesSection from './components/ChroniclesSection'
 import CraftsSection from './components/CraftsSection'
 import Hero from './components/Hero'
+import MemoryWall from './components/MemoryWall'
 import Navbar from './components/Navbar'
 import PillarsSection from './components/PillarsSection'
+import QuizCard from './components/QuizCard'
 import TechCursor from './components/TechCursor'
+import TimelineSection from './components/TimelineSection'
 import { SavedDrawer, SubmitStoryModal } from './components/VaultModals'
 import { ARCHIVE_PILLARS, CHRONICLES, CRAFTS_ARCHIVE } from './data/archiveData'
 
@@ -40,7 +43,7 @@ export default function App() {
   }, [savedIds])
 
   useEffect(() => {
-    const tracked = ['overview', 'archive', 'chronicles', 'crafts']
+    const tracked = ['overview', 'archive', 'chronicles', 'crafts', 'timeline']
 
     const onScroll = () => {
       if (Date.now() < navLockRef.current) return
@@ -107,6 +110,12 @@ export default function App() {
           <PillarsSection savedIds={savedIds} onToggleSave={handleToggleSave} />
           <ChroniclesSection savedIds={savedIds} onToggleSave={handleToggleSave} />
           <CraftsSection savedIds={savedIds} onToggleSave={handleToggleSave} />
+          <TimelineSection />
+          <QuizCard />
+          <MemoryWall
+            savedCount={savedItems.length}
+            onOpenSaved={() => setSavedOpen(true)}
+          />
         </main>
 
         <footer className="relative z-10 border-t border-white/[0.07] bg-[#0A0A0B]/70 backdrop-blur-md">
