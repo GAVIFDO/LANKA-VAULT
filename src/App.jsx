@@ -1,122 +1,139 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { MotionConfig } from 'framer-motion'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import AmbientCanvas from './components/AmbientCanvas'
+import Hero from './components/Hero'
+import Navbar from './components/Navbar'
+import PillarsSection from './components/PillarsSection'
+import TechCursor from './components/TechCursor'
+import { SavedDrawer, SubmitStoryModal } from './components/VaultModals'
+import { ARCHIVE_PILLARS } from './data/archiveData'
 
-function App() {
-  const [count, setCount] = useState(0)
+const STORAGE_KEY = 'lanka-vault-saved-pillars'
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function readSavedIds() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
 }
 
-export default App
+export default function App() {
+  const [activeSection, setActiveSection] = useState('overview')
+  const [savedIds, setSavedIds] = useState(readSavedIds)
+  const [savedOpen, setSavedOpen] = useState(false)
+  const [submitOpen, setSubmitOpen] = useState(false)
+  const navLockRef = useRef(0)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds))
+    } catch {
+      return
+    }
+  }, [savedIds])
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (Date.now() < navLockRef.current) return
+      const archiveEl = document.getElementById('archive')
+      if (!archiveEl) return
+      const archiveTop = archiveEl.getBoundingClientRect().top + window.scrollY
+      const marker = window.scrollY + window.innerHeight * 0.38
+
+      setActiveSection((current) => {
+        if (marker < archiveTop - 80) {
+          return 'overview'
+        }
+        if (current === 'overview') {
+          return 'archive'
+        }
+        return current
+      })
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  const handleNavigate = useCallback((id) => {
+    navLockRef.current = Date.now() + 900
+    setActiveSection(id)
+    const el = document.getElementById(id)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [])
+
+  const handleToggleSave = useCallback((id) => {
+    setSavedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    )
+  }, [])
+
+  const savedPillars = useMemo(
+    () => ARCHIVE_PILLARS.filter((pillar) => savedIds.includes(pillar.id)),
+    [savedIds],
+  )
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-[100svh] bg-[#0A0A0B] text-[#F4F4F5]">
+        <AmbientCanvas />
+        <TechCursor />
+
+        <Navbar
+          activeSection={activeSection}
+          onNavigate={handleNavigate}
+          savedCount={savedIds.length}
+          onOpenSaved={() => setSavedOpen(true)}
+          onOpenSubmit={() => setSubmitOpen(true)}
+        />
+
+        <main className="relative z-10">
+          <Hero onNavigate={handleNavigate} />
+          <PillarsSection savedIds={savedIds} onToggleSave={handleToggleSave} />
+        </main>
+
+        <footer className="relative z-10 border-t border-white/[0.07] bg-[#0A0A0B]/70 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+            <div className="flex flex-col gap-1">
+              <span className="font-display text-xs font-semibold tracking-[0.26em] text-[#F4F4F5]">
+                LANKA VAULT
+              </span>
+              <span className="font-mono-tech text-[10px] tracking-[0.2em] text-[#D4A15A]/80">
+                07.8731° N, 80.7718° E · DIGITAL HERITAGE REPOSITORY
+              </span>
+            </div>
+            <div className="font-mono-tech flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-[#8A8A93]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF4D00] shadow-[0_0_8px_#FF4D00]" />
+                Vault Active
+              </span>
+              <span className="text-white/20">·</span>
+              <span>© 2026 Lanka Vault</span>
+            </div>
+          </div>
+        </footer>
+
+        <SavedDrawer
+          open={savedOpen}
+          onClose={() => setSavedOpen(false)}
+          savedPillars={savedPillars}
+          onRemove={handleToggleSave}
+          onNavigate={handleNavigate}
+        />
+
+        <SubmitStoryModal open={submitOpen} onClose={() => setSubmitOpen(false)} />
+      </div>
+    </MotionConfig>
+  )
+}
