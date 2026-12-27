@@ -10,10 +10,15 @@ import PillarsSection from './components/PillarsSection'
 import QuizCard from './components/QuizCard'
 import TimelineSection from './components/TimelineSection'
 import { SavedDrawer, SubmitStoryModal } from './components/VaultModals'
-import { ARCHIVE_PILLARS, CHRONICLES, CRAFTS_ARCHIVE } from './data/archiveData'
+import {
+  ARCHIVE_PILLARS,
+  CHRONICLES,
+  CRAFTS_ARCHIVE,
+  SEED_MEMORIES,
+} from './data/archiveData'
 
 const STORAGE_KEY = 'lanka-vault-saved-pillars'
-const ALL_SAVABLE_ITEMS = [...ARCHIVE_PILLARS, ...CHRONICLES, ...CRAFTS_ARCHIVE]
+const MEMORIES_STORAGE_KEY = 'lanka-vault-memories-v1'
 
 function readSavedIds() {
   try {
@@ -26,9 +31,21 @@ function readSavedIds() {
   }
 }
 
+function readMemories() {
+  try {
+    const raw = window.localStorage.getItem(MEMORIES_STORAGE_KEY)
+    if (!raw) return SEED_MEMORIES
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : SEED_MEMORIES
+  } catch {
+    return SEED_MEMORIES
+  }
+}
+
 export default function App() {
   const [activeSection, setActiveSection] = useState('overview')
   const [savedIds, setSavedIds] = useState(readSavedIds)
+  const [memories, setMemories] = useState(readMemories)
   const [savedOpen, setSavedOpen] = useState(false)
   const [submitOpen, setSubmitOpen] = useState(false)
   const navLockRef = useRef(0)
@@ -40,6 +57,14 @@ export default function App() {
       return
     }
   }, [savedIds])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(MEMORIES_STORAGE_KEY, JSON.stringify(memories))
+    } catch {
+      return
+    }
+  }, [memories])
 
   useEffect(() => {
     const tracked = ['overview', 'archive', 'chronicles', 'crafts', 'timeline']
@@ -85,10 +110,28 @@ export default function App() {
     )
   }, [])
 
-  const savedItems = useMemo(
-    () => ALL_SAVABLE_ITEMS.filter((entry) => savedIds.includes(entry.id)),
-    [savedIds],
-  )
+  const handleAddMemory = useCallback((entry) => {
+    setMemories((prev) => [entry, ...prev])
+  }, [])
+
+  const handleDeleteMemory = useCallback((id) => {
+    setMemories((prev) => prev.filter((entry) => entry.id !== id))
+    setSavedIds((prev) => prev.filter((item) => item !== id))
+  }, [])
+
+  const savedItems = useMemo(() => {
+    const memoryRecords = memories.map((entry) => ({
+      id: entry.id,
+      catalogId: entry.category.toUpperCase(),
+      title: entry.name,
+      subtitle: entry.text.slice(0, 96) + (entry.text.length > 96 ? '...' : ''),
+      coordinates: entry.district,
+      targetSection: 'memories',
+    }))
+    return [...ARCHIVE_PILLARS, ...CHRONICLES, ...CRAFTS_ARCHIVE, ...memoryRecords].filter(
+      (entry) => savedIds.includes(entry.id),
+    )
+  }, [savedIds, memories])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -109,7 +152,11 @@ export default function App() {
           <TimelineSection />
           <QuizCard />
           <MemoryWall
-            savedCount={savedItems.length}
+            memories={memories}
+            onAddMemory={handleAddMemory}
+            onDeleteMemory={handleDeleteMemory}
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
             onOpenSaved={() => setSavedOpen(true)}
           />
         </main>

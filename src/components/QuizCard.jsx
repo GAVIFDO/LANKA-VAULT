@@ -50,25 +50,25 @@ export default function QuizCard() {
       id="quiz"
       className="border-t border-[#D8CEBD] bg-[#F5F0E6] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-24 lg:px-12"
     >
-      <div className="mx-auto max-w-4xl border border-[#D8CEBD] bg-[#F5F0E6] p-6 sm:p-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D8CEBD] pb-5">
+      <div className="mx-auto max-w-3xl border border-[#D8CEBD] bg-[#ECE4D4] p-6 sm:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9BBA4] pb-5">
           <div>
             <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
               Heritage Knowledge Check · 05 Questions
             </p>
             <h2 className="font-display mt-1.5 text-3xl font-normal text-[#231F1A]">
-              Archive Reading Check
+              Archive Reading Card
             </h2>
           </div>
 
-          <div className="font-mono-tech border border-[#D8CEBD] bg-[#ECE4D4] px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[#231F1A]">
+          <div className="font-mono-tech border border-[#C9BBA4] bg-[#F5F0E6] px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[#231F1A]">
             Score {score} / {total}
           </div>
         </div>
 
-        <div className="mt-5 h-[2px] w-full bg-[#D8CEBD]/70">
+        <div className="mt-5 h-[2px] w-full bg-[#D8CEBD]">
           <motion.div
-            className="h-full origin-left bg-[#A84A2F]"
+            className="h-full origin-left bg-[#9A7B4F]"
             animate={{
               width: `${((completed ? total : step + (answered ? 1 : 0)) / total) * 100}%`,
             }}
@@ -94,7 +94,7 @@ export default function QuizCard() {
               <p className="mx-auto mt-3 max-w-md text-[14.5px] leading-relaxed text-[#6B6255]">
                 {score >= 4
                   ? 'Commanding familiarity with Sri Lanka’s architectural dynasties, crafts, and annual ceremonies.'
-                  : 'Revisit the Chronicles and Living Crafts dossiers above, then replay to verify your recall.'}
+                  : 'Revisit the Chronicles and Crafts Gallery plates above, then replay to verify your recall.'}
               </p>
               <button
                 type="button"
@@ -121,24 +121,24 @@ export default function QuizCard() {
                 <span className="text-[#9A7B4F]">{current.topic}</span>
               </div>
 
-              <h3 className="font-display mt-4 text-2xl font-medium leading-snug text-[#231F1A] sm:text-[28px]">
+              <h3 className="font-display mt-4 text-2xl font-medium leading-snug text-[#231F1A] sm:text-[30px]">
                 {current.question}
               </h3>
 
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-6 flex flex-col gap-2.5">
                 {current.options.map((opt, idx) => {
                   const isPicked = selectedOption === idx
                   const isRightOpt = idx === current.correctIndex
 
                   let styleClass =
-                    'border-[#D8CEBD] bg-[#F5F0E6] text-[#231F1A] hover:border-[#231F1A] hover:bg-[#ECE4D4]/70'
+                    'border-[#C9BBA4] bg-[#F5F0E6] text-[#231F1A] hover:border-[#A84A2F] hover:bg-[#A84A2F]/[0.06]'
                   if (answered) {
                     if (isRightOpt) {
                       styleClass = 'border-[#3B543E] bg-[#4E6B52]/12 text-[#233325]'
                     } else if (isPicked) {
-                      styleClass = 'border-[#A84A2F] bg-[#A84A2F]/12 text-[#7C2F1A]'
+                      styleClass = 'border-[#A84A2F] bg-[#A84A2F]/14 text-[#7C2F1A]'
                     } else {
-                      styleClass = 'border-[#D8CEBD]/70 bg-[#F5F0E6] text-[#6B6255]/60'
+                      styleClass = 'border-[#D8CEBD] bg-[#F5F0E6]/65 text-[#6B6255]/65'
                     }
                   }
 
@@ -148,10 +148,10 @@ export default function QuizCard() {
                       type="button"
                       disabled={answered}
                       onClick={() => handleSelect(idx)}
-                      className={`flex items-center justify-between gap-3 border px-4 py-3.5 text-left text-[13.5px] transition-colors ${styleClass}`}
+                      className={`flex w-full items-center justify-between gap-3 border px-4 py-3.5 text-left text-[14px] transition-colors ${styleClass}`}
                     >
-                      <span className="flex items-center gap-3">
-                        <span className="font-mono-tech text-[10px] text-[#9A7B4F]">
+                      <span className="flex items-center gap-4">
+                        <span className="font-mono-tech text-[10.5px] text-[#9A7B4F]">
                           {String.fromCharCode(65 + idx)}
                         </span>
                         <span>{opt}</span>
@@ -175,20 +175,14 @@ export default function QuizCard() {
                     exit={{ opacity: 0, height: 0, marginTop: 0 }}
                     className="overflow-hidden"
                   >
-                    <div
-                      className={`flex flex-col justify-between gap-4 border p-5 sm:flex-row sm:items-center ${
-                        isCorrect
-                          ? 'border-[#3B543E]/35 bg-[#4E6B52]/8'
-                          : 'border-[#A84A2F]/40 bg-[#A84A2F]/8'
-                      }`}
-                    >
+                    <div className="flex flex-col justify-between gap-4 border border-[#C9BBA4] bg-[#F5F0E6] p-5 sm:flex-row sm:items-center">
                       <div>
                         <p
                           className={`font-mono-tech text-[10px] uppercase tracking-[0.18em] ${
                             isCorrect ? 'text-[#3B543E]' : 'text-[#A84A2F]'
                           }`}
                         >
-                          {isCorrect ? 'Verified Fact' : 'Archival Note'}
+                          {isCorrect ? 'Historical Note · Correct' : 'Historical Note'}
                         </p>
                         <p className="mt-1 text-[13.5px] leading-relaxed text-[#231F1A]/85">
                           {current.fact}
