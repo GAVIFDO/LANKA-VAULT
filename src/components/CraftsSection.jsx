@@ -109,7 +109,25 @@ function CraftSpotlightCard({ entry, saved, onToggleSave, onOpen }) {
             </div>
           </div>
 
-          <CraftMotif motif={entry.motif} />
+          {entry.image ? (
+            <div className="relative h-32 w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0B0E]">
+              <img
+                src={entry.image}
+                alt={entry.imageAlt || entry.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-[#0A0A0B]/40 to-transparent"
+                aria-hidden="true"
+              />
+              <span className="font-mono-tech absolute bottom-2.5 left-3 text-[9.5px] uppercase tracking-[0.2em] text-[#D4A15A]">
+                {entry.era}
+              </span>
+            </div>
+          ) : (
+            <CraftMotif motif={entry.motif} />
+          )}
 
           <p className="font-mono-tech mt-4 text-[10px] uppercase tracking-[0.18em] text-[#8A8A93]">
             {entry.category}
@@ -212,7 +230,25 @@ function StoryReaderModal({ entry, saved, onToggleSave, onClose }) {
             </div>
 
             <div className="mt-5">
-              <CraftMotif motif={entry.motif} />
+              {entry.image ? (
+                <div className="relative h-52 w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0B0E] sm:h-60">
+                  <img
+                    src={entry.image}
+                    alt={entry.imageAlt || entry.title}
+                    className="h-full w-full object-cover"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-[#0A0A0B]/40 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div className="font-mono-tech absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] tracking-[0.18em]">
+                    <span className="text-[#D4A15A]">{entry.coordinates}</span>
+                    <span className="text-[#F4F4F5]/90">{entry.era}</span>
+                  </div>
+                </div>
+              ) : (
+                <CraftMotif motif={entry.motif} />
+              )}
             </div>
 
             <div className="mt-6">

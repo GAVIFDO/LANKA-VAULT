@@ -189,28 +189,47 @@ function ChronicleCard({ item, index, total, progress, saved, onToggleSave }) {
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-[22px] border border-white/[0.09] bg-[#0B0B0E]/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
-            <div className="flex items-center justify-between pb-3">
-              <span className="font-mono-tech inline-flex items-center gap-1.5 text-[10px] tracking-[0.18em] text-[#8A8A93]">
-                <MapPin className="h-3 w-3 text-[#FF4D00]" />
-                {item.district}
-              </span>
-              <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#D4A15A]/80">
-                PLATE {item.number}
-              </span>
-            </div>
+          <div className="group/plate relative overflow-hidden rounded-[22px] border border-white/[0.09] bg-[#0B0B0E]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+            <div className="relative aspect-[16/11] w-full overflow-hidden">
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt={item.imageAlt || item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/plate:scale-105"
+                />
+              ) : (
+                <ChronicleMotif motif={item.motif} />
+              )}
 
-            <div className="aspect-[18/14] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#0A0A0B]">
-              <ChronicleMotif motif={item.motif} />
-            </div>
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-[#0A0A0B]/40 to-transparent"
+                aria-hidden="true"
+              />
 
-            <div className="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-3">
-              <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#8A8A93]">
-                {item.metricLabel}
-              </span>
-              <span className="font-mono-tech text-[11px] font-medium tracking-[0.14em] text-[#F4F4F5]">
-                {item.metricValue}
-              </span>
+              <div className="absolute left-4 right-4 top-3.5 flex items-center justify-between gap-2">
+                <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-white/[0.14] bg-[#0A0A0B]/65 px-2.5 py-1 text-[10px] tracking-[0.16em] text-[#F4F4F5] backdrop-blur-md">
+                  <MapPin className="h-3 w-3 text-[#FF4D00]" />
+                  {item.district}
+                </span>
+                <span className="font-mono-tech rounded-full border border-[#D4A15A]/35 bg-[#0A0A0B]/65 px-2.5 py-1 text-[10px] tracking-[0.18em] text-[#D4A15A] backdrop-blur-md">
+                  PLATE {item.number}
+                </span>
+              </div>
+
+              <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2">
+                <div>
+                  <p className="font-mono-tech text-[9.5px] uppercase tracking-[0.2em] text-[#D4A15A]">
+                    {item.coordinates}
+                  </p>
+                  <p className="font-display mt-0.5 text-sm font-semibold text-[#F4F4F5]">
+                    {item.metricLabel}
+                  </p>
+                </div>
+                <span className="font-mono-tech text-xs font-medium tracking-[0.14em] text-[#F4F4F5]">
+                  {item.metricValue}
+                </span>
+              </div>
             </div>
           </div>
         </motion.div>

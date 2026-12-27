@@ -147,7 +147,7 @@ export function ChronicleMotif({ motif }) {
 
 export function CraftMotif({ motif }) {
   return (
-    <div className="relative h-28 w-full overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0B0B0E]">
+    <div className="relative h-32 w-full overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0B0B0E]">
       <div
         className="absolute inset-0"
         style={{

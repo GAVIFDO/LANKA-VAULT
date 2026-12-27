@@ -124,6 +124,8 @@ export const CHRONICLES = [
     era: '477 CE',
     district: 'Matale District',
     coordinates: '7.9570 N, 80.7603 E',
+    image: '/images/sigiriya.jpg',
+    imageAlt: 'Sigiriya Rock Fortress rising above symmetrical water gardens in Matale District, Sri Lanka',
     motif: 'sigiriya',
     facts: ['477 CE', 'MATALE DISTRICT', '7.9570 N, 80.7603 E', 'UNESCO 1982'],
     historicContext:
@@ -143,6 +145,8 @@ export const CHRONICLES = [
     era: '4th Century BCE',
     district: 'Anuradhapura District',
     coordinates: '8.3500 N, 80.3880 E',
+    image: '/images/anuradhapura.jpg',
+    imageAlt: 'Ruwanwelisaya Stupa and carved elephant wall in Anuradhapura, Sri Lanka',
     motif: 'anuradhapura',
     facts: ['4TH C. BCE', 'HYDRAULIC TANKS', '8.3500 N, 80.3880 E', 'WORLD HERITAGE'],
     historicContext:
@@ -162,6 +166,8 @@ export const CHRONICLES = [
     era: 'Living Procession',
     district: 'Kandy District',
     coordinates: '7.2936 N, 80.6413 E',
+    image: '/images/kandy-perahera.jpg',
+    imageAlt: 'Fire dancers spinning luminous flame spirals during the Kandy Esala Perahera in Sri Lanka',
     motif: 'perahera',
     facts: ['LIVING RITUAL', 'VES DANCERS', '7.2936 N, 80.6413 E', 'NILAME ATTIRE'],
     historicContext:
@@ -181,6 +187,8 @@ export const CHRONICLES = [
     era: '16th–17th Century',
     district: 'Galle District',
     coordinates: '6.0269 N, 80.2170 E',
+    image: '/images/galle-fort.jpg',
+    imageAlt: 'Galle Dutch Fort Lighthouse framed by coconut palms in Sri Lanka',
     motif: 'galle',
     facts: ['16TH–17TH C.', 'COASTAL RAMPARTS', '6.0269 N, 80.2170 E', 'MARITIME HUB'],
     historicContext:
@@ -212,6 +220,8 @@ export const CRAFTS_ARCHIVE = [
     district: 'Ambalangoda, Galle',
     coordinates: '06.2355° N, 80.0538° E',
     status: 'Protected',
+    image: '/images/masks.jpg',
+    imageAlt: 'Traditional carved Kolam and Sanni wooden masks from Ambalangoda, Sri Lanka',
     motif: 'masks',
     era: '18th C. — Living',
     history:
@@ -248,6 +258,8 @@ export const CRAFTS_ARCHIVE = [
     district: 'Pathadumbara, Kandy',
     coordinates: '07.3195° N, 80.6922° E',
     status: 'Endangered',
+    image: '/images/dumbara.jpg',
+    imageAlt: 'Close-up of colorful geometric threads stretched across a traditional Sri Lankan wooden handloom',
     motif: 'dumbara',
     era: '16th C. — Present',
     history:
