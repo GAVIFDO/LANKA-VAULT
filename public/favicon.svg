@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0A0A0B" />
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
-  <path d="M16 47V31C16 21.6 23.2 14.5 32 11.5C40.8 14.5 48 21.6 48 31V47" stroke="#D4A15A" stroke-width="2" stroke-linecap="round" />
-  <path d="M32 21C27.5 26 26 31.2 26 35.5C26 38.8 28.7 41.5 32 41.5C35.3 41.5 38 38.8 38 35.5C38 31.2 36.5 26 32 21Z" stroke="#FF4D00" stroke-width="2" />
-  <path d="M32 41.5C28 41.5 24 39.2 21.5 35.5C24.5 34 28.2 35.2 32 39" stroke="#F4F4F5" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" />
-  <path d="M32 41.5C36 41.5 40 39.2 42.5 35.5C39.5 34 35.8 35.2 32 39" stroke="#F4F4F5" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" />
-  <line x1="14" y1="47" x2="50" y2="47" stroke="#F4F4F5" stroke-opacity="0.55" stroke-width="1.75" stroke-linecap="round" />
+  <rect width="64" height="64" fill="#F5F0E6" />
+  <rect x="4" y="4" width="56" height="56" stroke="#D8CEBD" stroke-width="1.5" />
+  <path d="M18 48V30C18 21.5 24 15 32 13C40 15 46 21.5 46 30V48" stroke="#231F1A" stroke-width="1.75" />
+  <path d="M25 48V33C25 28 28 24.5 32 23.2C36 24.5 39 28 39 33V48" stroke="#A84A2F" stroke-width="1.5" />
+  <line x1="14" y1="48" x2="50" y2="48" stroke="#231F1A" stroke-width="1.75" />
 </svg>

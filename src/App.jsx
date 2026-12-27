@@ -1,6 +1,5 @@
 import { MotionConfig } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import AmbientCanvas from './components/AmbientCanvas'
 import ChroniclesSection from './components/ChroniclesSection'
 import CraftsSection from './components/CraftsSection'
 import Footer from './components/Footer'
@@ -9,7 +8,6 @@ import MemoryWall from './components/MemoryWall'
 import Navbar from './components/Navbar'
 import PillarsSection from './components/PillarsSection'
 import QuizCard from './components/QuizCard'
-import TechCursor from './components/TechCursor'
 import TimelineSection from './components/TimelineSection'
 import { SavedDrawer, SubmitStoryModal } from './components/VaultModals'
 import { ARCHIVE_PILLARS, CHRONICLES, CRAFTS_ARCHIVE } from './data/archiveData'
@@ -94,10 +92,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-[100svh] bg-[#0A0A0B] text-[#F4F4F5]">
-        <AmbientCanvas />
-        <TechCursor />
-
+      <div className="min-h-[100svh] bg-[#F5F0E6] text-[#231F1A]">
         <Navbar
           activeSection={activeSection}
           onNavigate={handleNavigate}
@@ -106,7 +101,7 @@ export default function App() {
           onOpenSubmit={() => setSubmitOpen(true)}
         />
 
-        <main className="relative z-10">
+        <main>
           <Hero onNavigate={handleNavigate} />
           <PillarsSection savedIds={savedIds} onToggleSave={handleToggleSave} />
           <ChroniclesSection savedIds={savedIds} onToggleSave={handleToggleSave} />

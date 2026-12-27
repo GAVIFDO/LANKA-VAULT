@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Bookmark, Heart, MapPin, Plus, Trash2 } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { MEMORY_CATEGORIES, SEED_MEMORIES } from '../data/archiveData'
 
 const MEMORIES_STORAGE_KEY = 'lanka-vault-memories-v1'
@@ -45,7 +45,6 @@ function saveVotedIds(ids) {
 }
 
 export default function MemoryWall({ savedCount, onOpenSaved }) {
-  const sectionRef = useRef(null)
   const [memories, setMemories] = useState(loadMemories)
   const [votedIds, setVotedIds] = useState(loadVotedIds)
   const [activeCategory, setActiveCategory] = useState('All')
@@ -67,14 +66,6 @@ export default function MemoryWall({ savedCount, onOpenSaved }) {
     if (activeCategory === 'All') return memories
     return memories.filter((item) => item.category === activeCategory)
   }, [memories, activeCategory])
-
-  const handlePrismMove = (e) => {
-    const el = sectionRef.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left))
-    el.style.setProperty('--prism-x', `${x}px`)
-  }
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -123,107 +114,58 @@ export default function MemoryWall({ savedCount, onOpenSaved }) {
   return (
     <section
       id="memories"
-      ref={sectionRef}
-      onPointerMove={handlePrismMove}
-      style={{ '--prism-x': '50%' }}
-      className="relative z-10 scroll-mt-24 px-4 pb-28 pt-20 sm:px-6 lg:px-8"
+      className="relative scroll-mt-20 border-t border-[#D8CEBD] bg-[#ECE4D4] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-28 lg:px-12"
     >
-      <div className="pointer-events-none absolute left-0 right-0 top-0" aria-hidden="true">
-        <div className="h-px w-full bg-white/[0.08]" />
-        <div
-          className="absolute left-0 right-0 top-0 h-px"
-          style={{
-            background:
-              'radial-gradient(240px 2px at var(--prism-x) 50%, rgba(255,212,138,0.95) 0%, rgba(255,77,0,0.92) 38%, rgba(255,77,0,0) 100%)',
-          }}
-        />
-        <div
-          className="absolute left-0 right-0 -top-6 h-12"
-          style={{
-            background:
-              'radial-gradient(220px 24px at var(--prism-x) 50%, rgba(255,77,0,0.22) 0%, rgba(212,161,90,0.08) 42%, transparent 72%)',
-          }}
-        />
-      </div>
-
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <motion.div
-          animate={{ x: [22, -26, 22], y: [-14, 24, -14] }}
-          transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute left-[10%] top-[24%] h-[420px] w-[420px] rounded-full blur-[135px]"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(255,77,0,0.14) 0%, rgba(212,161,90,0.05) 48%, transparent 72%)',
-          }}
-        />
-        <motion.div
-          animate={{ x: [-18, 22, -18], y: [18, -16, 18] }}
-          transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-[10%] right-[6%] h-[440px] w-[440px] rounded-full blur-[140px]"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(212,161,90,0.15) 0%, rgba(255,77,0,0.06) 46%, transparent 72%)',
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1380px]">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#D4A15A]">
-              Community Oral Archive · Local Vault Persistence
+            <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.2em] text-[#9A7B4F]">
+              Volume IV / Community Oral Archive
             </p>
-            <h2 className="font-display mt-3 text-[clamp(2rem,4.2vw,3.3rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-[#F4F4F5]">
-              Community Memory Wall
+            <h2 className="font-display mt-3 text-[clamp(2.35rem,4.4vw,3.6rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#231F1A]">
+              Community <span className="italic text-[#A84A2F]">Memory Wall</span>
             </h2>
           </div>
 
           <button
             type="button"
             onClick={onOpenSaved}
-            className="smoked-glass inline-flex w-fit items-center gap-2.5 rounded-full px-5 py-2.5 text-xs font-medium text-[#F4F4F5] transition hover:border-[#FF4D00]/55"
+            className="inline-flex w-fit items-center gap-2.5 border border-[#231F1A] bg-[#F5F0E6] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#231F1A] transition-colors hover:bg-[#1D1A16] hover:text-[#F5F0E6]"
           >
-            <Bookmark
-              className={`h-3.5 w-3.5 ${
-                savedCount > 0 ? 'fill-[#FF4D00] text-[#FF4D00]' : 'text-[#D4A15A]'
-              }`}
-            />
-            <span>Saved Collection</span>
-            <span className="font-mono-tech inline-flex h-[19px] min-w-[19px] items-center justify-center rounded-full bg-[#D4A15A]/20 px-1.5 text-[10px] text-[#D4A15A]">
-              {savedCount}
-            </span>
+            <Bookmark className={`h-3.5 w-3.5 ${savedCount > 0 ? 'fill-[#A84A2F] text-[#A84A2F]' : ''}`} />
+            <span>Saved Collection ({savedCount})</span>
           </button>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
           <form
             onSubmit={handleSubmit}
-            className="smoked-glass h-fit rounded-[26px] p-6"
+            className="h-fit border border-[#D8CEBD] bg-[#F5F0E6] p-6 sm:p-7"
           >
-            <p className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-[#D4A15A]">
+            <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
               Contribute an Entry
             </p>
-            <h3 className="font-display mt-1.5 text-xl font-semibold text-[#F4F4F5]">
+            <h3 className="font-display mt-1.5 text-2xl font-medium text-[#231F1A]">
               Preserve a Memory
             </h3>
 
-            <div className="mt-5 space-y-4">
+            <div className="mt-6 space-y-4">
               <div>
-                <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-[#8A8A93]">
+                <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]">
                   Your Name
                 </label>
                 <input
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g., Kavindi Silva"
-                  className="w-full rounded-xl border border-white/[0.1] bg-[#0A0A0B]/75 px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder:text-[#8A8A93]/55 focus:border-[#FF4D00]/65 focus:outline-none"
+                  placeholder="Kavindi Silva"
+                  className="w-full border border-[#D8CEBD] bg-[#F5F0E6] px-3.5 py-2.5 text-sm text-[#231F1A] placeholder:text-[#6B6255]/55 focus:border-[#A84A2F] focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 <div>
-                  <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-[#8A8A93]">
+                  <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]">
                     District
                   </label>
                   <input
@@ -231,17 +173,17 @@ export default function MemoryWall({ savedCount, onOpenSaved }) {
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                     placeholder="Kandy"
-                    className="w-full rounded-xl border border-white/[0.1] bg-[#0A0A0B]/75 px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder:text-[#8A8A93]/55 focus:border-[#FF4D00]/65 focus:outline-none"
+                    className="w-full border border-[#D8CEBD] bg-[#F5F0E6] px-3.5 py-2.5 text-sm text-[#231F1A] placeholder:text-[#6B6255]/55 focus:border-[#A84A2F] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-[#8A8A93]">
+                  <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]">
                     Category
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full rounded-xl border border-white/[0.1] bg-[#0A0A0B]/90 px-3 py-2.5 text-sm text-[#F4F4F5] focus:border-[#FF4D00]/65 focus:outline-none"
+                    className="w-full border border-[#D8CEBD] bg-[#F5F0E6] px-3 py-2.5 text-sm text-[#231F1A] focus:border-[#A84A2F] focus:outline-none"
                   >
                     <option value="Family Memory">Family Memory</option>
                     <option value="Folklore">Folklore</option>
@@ -252,7 +194,7 @@ export default function MemoryWall({ savedCount, onOpenSaved }) {
               </div>
 
               <div>
-                <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-[#8A8A93]">
+                <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]">
                   Memory or Folklore Note
                 </label>
                 <textarea
@@ -261,25 +203,25 @@ export default function MemoryWall({ savedCount, onOpenSaved }) {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Share a short family ritual, village proverb, or memory passed down at home..."
-                  className="w-full resize-none rounded-xl border border-white/[0.1] bg-[#0A0A0B]/75 px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder:text-[#8A8A93]/55 focus:border-[#FF4D00]/65 focus:outline-none"
+                  className="w-full resize-none border border-[#D8CEBD] bg-[#F5F0E6] px-3.5 py-2.5 text-sm text-[#231F1A] placeholder:text-[#6B6255]/55 focus:border-[#A84A2F] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FF4D00]/65 bg-[#FF4D00]/20 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F4F5] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_0_24px_rgba(255,77,0,0.2)] transition hover:bg-[#FF4D00]/32"
+                className="inline-flex w-full items-center justify-center gap-2 bg-[#1D1A16] px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F0E6] transition-colors hover:bg-[#A84A2F]"
               >
-                <Plus className="h-3.5 w-3.5 text-[#FF8C42]" />
+                <Plus className="h-3.5 w-3.5" />
                 <span>Add to Memory Wall</span>
               </button>
 
               <AnimatePresence>
                 {submittedNotice && (
                   <motion.p
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    className="font-mono-tech text-center text-[10px] uppercase tracking-[0.18em] text-[#D4A15A]"
+                    exit={{ opacity: 0, y: -4 }}
+                    className="font-mono-tech text-center text-[10px] uppercase tracking-[0.16em] text-[#A84A2F]"
                   >
                     Memory archived locally
                   </motion.p>
@@ -290,7 +232,7 @@ export default function MemoryWall({ savedCount, onOpenSaved }) {
 
           <div>
             <div
-              className="mb-6 flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-1.5 backdrop-blur-xl sm:w-fit sm:rounded-full"
+              className="mb-6 flex flex-wrap items-center gap-6 border-b border-[#C9BBA4]"
               role="tablist"
               aria-label="Filter community memories"
             >
@@ -303,18 +245,18 @@ export default function MemoryWall({ savedCount, onOpenSaved }) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(cat)}
-                    className={`relative rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
-                      isActive ? 'text-[#F4F4F5]' : 'text-[#8A8A93] hover:text-[#F4F4F5]'
+                    className={`relative pb-3 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                      isActive ? 'text-[#231F1A]' : 'text-[#6B6255] hover:text-[#231F1A]'
                     }`}
                   >
+                    {cat}
                     {isActive && (
                       <motion.span
-                        layoutId="memory-filter-pill"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 -z-10 rounded-full border border-[#FF4D00]/45 bg-[#FF4D00]/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                        layoutId="memory-filter-underline"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute bottom-[-1px] left-0 right-0 h-[1.5px] bg-[#A84A2F]"
                       />
                     )}
-                    {cat}
                   </button>
                 )
               })}
@@ -328,33 +270,27 @@ export default function MemoryWall({ savedCount, onOpenSaved }) {
                     <motion.article
                       layout
                       key={entry.id}
-                      initial={{ opacity: 0, scale: 0.96, y: 14 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.95, y: 8 }}
-                      transition={{ duration: 0.28 }}
-                      className="smoked-glass flex flex-col justify-between rounded-[22px] p-5"
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ duration: 0.25 }}
+                      className="flex flex-col justify-between border border-[#D8CEBD] bg-[#F5F0E6] p-6"
                     >
                       <div>
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="font-mono-tech rounded-full border border-[#D4A15A]/35 bg-[#D4A15A]/10 px-2.5 py-0.5 text-[9.5px] uppercase tracking-[0.14em] text-[#D4A15A]">
-                            {entry.category}
-                          </span>
-                          <span className="font-mono-tech text-[10px] text-[#8A8A93]">
-                            {entry.createdAt}
-                          </span>
+                        <div className="flex items-start justify-between gap-3 font-mono-tech text-[10px] uppercase tracking-[0.14em]">
+                          <span className="text-[#9A7B4F]">{entry.category}</span>
+                          <span className="text-[#6B6255]">{entry.createdAt}</span>
                         </div>
-                        <p className="mt-4 text-[14px] leading-relaxed text-[#F4F4F5]/86">
+                        <p className="font-serif-editorial mt-4 text-[21px] leading-[1.45] text-[#231F1A]">
                           “{entry.text}”
                         </p>
                       </div>
 
-                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-3.5">
+                      <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#D8CEBD] pt-4">
                         <div>
-                          <p className="font-display text-sm font-semibold text-[#F4F4F5]">
-                            {entry.name}
-                          </p>
-                          <p className="font-mono-tech mt-0.5 inline-flex items-center gap-1 text-[10px] text-[#D4A15A]/85">
-                            <MapPin className="h-3 w-3 text-[#FF4D00]" />
+                          <p className="text-sm font-medium text-[#231F1A]">{entry.name}</p>
+                          <p className="font-mono-tech mt-0.5 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.12em] text-[#6B6255]">
+                            <MapPin className="h-3 w-3 text-[#9A7B4F]" />
                             {entry.district}
                           </p>
                         </div>
@@ -363,10 +299,10 @@ export default function MemoryWall({ savedCount, onOpenSaved }) {
                           <button
                             type="button"
                             onClick={() => handleVote(entry.id)}
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition ${
+                            className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] transition-colors ${
                               hasVoted
-                                ? 'border-[#FF4D00]/60 bg-[#FF4D00]/18 text-[#FF8C42]'
-                                : 'border-white/[0.1] bg-white/[0.03] text-[#8A8A93] hover:border-[#D4A15A]/50 hover:text-[#F4F4F5]'
+                                ? 'border-[#A84A2F] bg-[#A84A2F]/10 text-[#A84A2F]'
+                                : 'border-[#D8CEBD] text-[#6B6255] hover:border-[#231F1A] hover:text-[#231F1A]'
                             }`}
                             aria-label={`Upvote memory by ${entry.name}`}
                           >
@@ -378,7 +314,7 @@ export default function MemoryWall({ savedCount, onOpenSaved }) {
                             <button
                               type="button"
                               onClick={() => handleDelete(entry.id)}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.03] text-[#8A8A93] transition hover:border-[#FF4D00]/55 hover:text-[#FF4D00]"
+                              className="inline-flex h-7 w-7 items-center justify-center border border-[#D8CEBD] text-[#6B6255] transition-colors hover:border-[#A84A2F] hover:text-[#A84A2F]"
                               aria-label={`Delete memory by ${entry.name}`}
                             >
                               <Trash2 className="h-3.5 w-3.5" />

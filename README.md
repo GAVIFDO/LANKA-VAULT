@@ -2,27 +2,25 @@
 
 **Keeping Lanka's stories alive for the next generation.**
 
-LANKA VAULT is an interactive digital archive dedicated to documenting Sri Lanka's monuments, guild craft lineages, oral traditions, and historical eras. Designed as a dark museum-grade interface, it pairs smoked-glass optical depth with archival metadata, regional filtering, and local persistence.
+LANKA VAULT is an interactive digital archive dedicated to documenting Sri Lanka's monuments, guild craft lineages, oral traditions, and historical eras. Designed as an architectural museum monograph, it pairs warm limestone ivory, pale sand, and deep volcanic basalt surfaces with editorial serif typography, archival metadata, and local persistence.
 
 ## Visual System
 
-- **Obsidian Canvas**: `#0A0A0B` matte stone backdrop layered with a `0.03` opacity SVG fractal noise overlay and slow-drifting ambient glow blobs.
-- **Smoked Glass Surfaces**: `rgba(20, 20, 24, 0.48)` with `backdrop-filter: blur(20px) saturate(150%)`, `1px solid rgba(255, 255, 255, 0.09)` borders, and top inset highlights.
-- **Typography**: `Space Grotesk` for display headings, `Inter` for body prose, and `JetBrains Mono` for catalog IDs, years, and GPS coordinates.
-- **Color Accents**: `#F4F4F5` primary ink, `#8A8A93` muted copy, `#FF4D00` ember orange highlights, and `#D4A15A` antique brass gold for dates, coordinates, and archive catalog numbers.
+- **Limestone & Basalt Palette**: `#F5F0E6` ivory canvas, `#ECE4D4` secondary sand surface, and `#1D1A16` volcanic basalt contrast chapters framed by crisp `1px solid #D8CEBD` architectural rules.
+- **Typography**: `Cormorant Garamond` (regular & italic) for display headings and wordmark, `Inter` for body copy, and `JetBrains Mono` for catalog IDs, years, and GPS coordinates.
+- **Color Accents**: `#231F1A` primary ink, `#6B6255` muted stone captions, `#A84A2F` Sigiriya clay terracotta accent, and `#9A7B4F` antique temple brass metadata.
 
 ## Features
 
-- **Ambient Embers & Custom Cursor**: 3-layer drifting fire/oil-lamp canvas embers (`90` desktop, `40` mobile) with additive blending plus a desktop-only beveled metallic orange-and-obsidian cursor with fading spark trail.
-- **Sticky Navigation & Progress**: Smoked-glass top bar with geometric lotus/arch emblem, Framer Motion gliding active pill (`layoutId="nav-active-pill"`), persistent Saved Collection counter, Submit Story modal, and a `2px` scroll-progress indicator.
-- **Heritage Astrolabe Hero**: Centered editorial headline framed by concentric rotating SVG precision rings sharing the exact center point, symmetrical orbit pills, and a floating quick-launch dock.
-- **Kinetic Marquee & 3D-Tilt Pillars**: Scroll-velocity-reactive dual-track marquee above three `preserve-3d` SpotlightCard archive pillars with mouse-tracking ember border glows and bookmarking.
-- **Sticky Stacking Heritage Chronicles**: Four scroll-linked stacking dossiers (Sigiriya Sky Palace, Sacred City of Anuradhapura, Kandy Esala Perahera, Galle Dutch Fort) with custom SVG architectural plates, Historic Context / Preservation Notes toggles, and persistent bookmarks.
-- **Living Crafts & Folklore Archive**: Category-filterable six-entry smoked-glass grid (Ambalangoda Kolam & Sanni Masks, Dumbara Rata Weaving, Kandyan Laksha, Beeralu Lace Making, Traditional Brass Casting, Mahasona & Yakkha Folklore) with a `createPortal` Story Reader Modal showing origin, history, 3-step process, and preservation status.
+- **Editorial Header & Progress**: Single-row museum navbar with minimal geometric arch mark, spaced uppercase navigation with animated terracotta underline (`layoutId="nav-active-underline"`), persistent Saved counter, Contribute button, and a `1.5px` solid terracotta reading line.
+- **Architectural Hero**: Asymmetrical two-column exhibition hero featuring Cormorant Garamond serif headline, sharp rectangular CTAs, tall scroll-parallax Sigiriya gallery plate with offset `1px` frame, and bottom 3-column architectural stats strip.
+- **Editorial Marquee & Exhibition Pillars**: Quiet sand-toned index band above three flat, sharp-edged exhibition cards separated by `1px` vertical dividers with real Wikimedia Commons thumbnails and bookmarking.
+- **Sticky Stacking Heritage Chronicles**: Volcanic basalt contrast chapter presenting four scroll-linked archival plates (Sigiriya Sky Palace, Sacred City of Anuradhapura, Kandy Esala Perahera, Galle Dutch Fort) with Historic Context / Preservation Notes underline toggles and persistent bookmarks.
+- **Living Crafts & Folklore Archive**: Category-filterable six-entry limestone grid (Ambalangoda Kolam & Sanni Masks, Dumbara Rata Weaving, Kandyan Laksha, Beeralu Lace Making, Traditional Brass Casting, Mahasona & Yakkha Folklore) with a `createPortal` Story Reader Modal showing provenance, three-stage process, and preservation status.
 - **Interactive Heritage Timeline & Region Filter**: Five clickable eras from `377 BCE` to the present with animated monuments, breakthroughs, and coordinates cards, paired with a four-region atlas filter (`North Central`, `Central`, `Southern`, `Sabaragamuwa`).
-- **Heritage Knowledge Check**: Compact five-question smoked-glass quiz featuring animated score tracking, instant cultural fact reveals, rank classification, and replay.
-- **Community Memory Wall**: Separated by a cursor-tracking horizontal light-prism hairline divider, supporting category filtering, upvotes, local submission (`localStorage`), deletion for user-submitted notes, and direct access to the Saved Collection drawer.
-- **Footer & Contact**: Smoked-glass contact pills for WhatsApp, Gmail compose with one-click copy feedback, and Instagram, alongside quick anchor links and smooth Back to Top navigation.
+- **Archive Reading Check**: Compact five-question knowledge check featuring progress bar, score tracking, instant archival facts, rank classification, and replay.
+- **Community Memory Wall**: Local-storage-backed oral archive supporting category underline filters, upvotes, user submission and deletion, and direct access to the Saved Collection drawer.
+- **Basalt Footer & Contact**: Sharp-edged contact links for WhatsApp, Gmail compose with one-click copy feedback, and Instagram, alongside quick archive links and smooth Back to Top navigation.
 
 ## Tech Stack
 
@@ -41,6 +39,13 @@ package.json
 vite.config.js
 public/
   favicon.svg
+  images/
+    sigiriya.jpg
+    anuradhapura.jpg
+    kandy-perahera.jpg
+    galle-fort.jpg
+    masks.jpg
+    dumbara.jpg
 src/
   App.jsx
   index.css
@@ -48,7 +53,6 @@ src/
   data/
     archiveData.js
   components/
-    AmbientCanvas.jsx
     ChroniclesSection.jsx
     CraftsSection.jsx
     Footer.jsx
@@ -58,7 +62,6 @@ src/
     Navbar.jsx
     PillarsSection.jsx
     QuizCard.jsx
-    TechCursor.jsx
     TimelineSection.jsx
     VaultModals.jsx
 ```

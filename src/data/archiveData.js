@@ -82,6 +82,8 @@ export const ARCHIVE_PILLARS = [
     tags: ['Sigiriya', 'Anuradhapura', 'Galle Fort'],
     recordCount: '142 Records',
     icon: 'landmark',
+    image: '/images/anuradhapura.jpg',
+    imageAlt: 'Ruwanwelisaya Stupa in Anuradhapura',
     targetSection: 'chronicles',
   },
   {
@@ -96,6 +98,8 @@ export const ARCHIVE_PILLARS = [
     tags: ['Ambalangoda Masks', 'Dumbara Weaving', 'Lacquerwork'],
     recordCount: '96 Records',
     icon: 'sparkles',
+    image: '/images/masks.jpg',
+    imageAlt: 'Traditional carved wooden masks of Ambalangoda',
     targetSection: 'crafts',
   },
   {
@@ -110,6 +114,8 @@ export const ARCHIVE_PILLARS = [
     tags: ['Kandy Perahera', 'Kolam Rituals', 'Folk Verse'],
     recordCount: '118 Records',
     icon: 'flame',
+    image: '/images/kandy-perahera.jpg',
+    imageAlt: 'Fire dancers during Kandy Esala Perahera',
     targetSection: 'timeline',
   },
 ]

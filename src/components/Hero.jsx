@@ -1,334 +1,132 @@
-import { motion } from 'framer-motion'
-import { ArrowUpRight, Compass, Landmark, Sparkles } from 'lucide-react'
-import { DOCK_LINKS, ORBIT_PILLS } from '../data/archiveData'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { ArrowDownRight, ArrowRight } from 'lucide-react'
+import { useRef } from 'react'
 
-const TICKS = Array.from({ length: 72 }, (_, i) => i * 5)
-const CARDINALS = [0, 90, 180, 270]
-const PETALS = Array.from({ length: 8 }, (_, i) => i * 45)
-
-const DOCK_ICONS = {
-  chronicles: Landmark,
-  crafts: Sparkles,
-  timeline: Compass,
-}
-
-function HeritageAstrolabe() {
-  return (
-    <div
-      className="pointer-events-none relative aspect-square w-[min(680px,92vw,74svh)] select-none"
-      aria-hidden="true"
-    >
-      <div
-        className="absolute inset-[10%] rounded-full blur-[70px]"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(255,77,0,0.12) 0%, rgba(212,161,90,0.06) 42%, transparent 72%)',
-        }}
-      />
-
-      <svg
-        viewBox="0 0 800 800"
-        preserveAspectRatio="xMidYMid meet"
-        className="absolute inset-0 h-full w-full"
-        fill="none"
-      >
-        <circle cx="400" cy="400" r="386" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-        <circle cx="400" cy="400" r="362" stroke="rgba(212,161,90,0.16)" strokeWidth="1" />
-        <circle cx="400" cy="400" r="310" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-        <circle cx="400" cy="400" r="256" stroke="rgba(212,161,90,0.2)" strokeWidth="1" />
-
-        {TICKS.map((deg) => {
-          const major = deg % 30 === 0
-          const inner = major ? 348 : 356
-          const outer = major ? 372 : 366
-          return (
-            <line
-              key={deg}
-              x1="400"
-              y1={400 - outer}
-              x2="400"
-              y2={400 - inner}
-              transform={`rotate(${deg} 400 400)`}
-              stroke={major ? 'rgba(212,161,90,0.58)' : 'rgba(244,244,245,0.18)'}
-              strokeWidth={major ? 1.4 : 0.85}
-            />
-          )
-        })}
-
-        {CARDINALS.map((deg) => (
-          <g key={deg} transform={`rotate(${deg} 400 400)`}>
-            <path d="M400 8L405 19L400 30L395 19Z" fill="rgba(255,77,0,0.72)" />
-            <circle cx="400" cy="90" r="2.2" fill="rgba(212,161,90,0.65)" />
-          </g>
-        ))}
-
-        {PETALS.map((deg) => (
-          <path
-            key={deg}
-            d="M400 176C418 228 418 272 400 304C382 272 382 228 400 176Z"
-            transform={`rotate(${deg} 400 400)`}
-            stroke="rgba(212,161,90,0.08)"
-            strokeWidth="1"
-          />
-        ))}
-      </svg>
-
-      <motion.svg
-        viewBox="0 0 800 800"
-        preserveAspectRatio="xMidYMid meet"
-        className="absolute inset-0 h-full w-full"
-        fill="none"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 96, ease: 'linear', repeat: Infinity }}
-        style={{ transformOrigin: '50% 50%' }}
-      >
-        <circle
-          cx="400"
-          cy="400"
-          r="336"
-          stroke="rgba(212,161,90,0.34)"
-          strokeWidth="1.2"
-          strokeDasharray="124 62 42 62"
-        />
-        <circle cx="400" cy="64" r="3.5" fill="#D4A15A" fillOpacity="0.85" />
-        <circle cx="400" cy="736" r="3.5" fill="#D4A15A" fillOpacity="0.85" />
-      </motion.svg>
-
-      <motion.svg
-        viewBox="0 0 800 800"
-        preserveAspectRatio="xMidYMid meet"
-        className="absolute inset-0 h-full w-full"
-        fill="none"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 72, ease: 'linear', repeat: Infinity }}
-        style={{ transformOrigin: '50% 50%' }}
-      >
-        <circle
-          cx="400"
-          cy="400"
-          r="284"
-          stroke="rgba(255,77,0,0.38)"
-          strokeWidth="1.25"
-          strokeDasharray="78 102 26 102"
-        />
-        <circle cx="684" cy="400" r="3" fill="#FF4D00" fillOpacity="0.92" />
-        <circle cx="116" cy="400" r="3" fill="#FF4D00" fillOpacity="0.92" />
-      </motion.svg>
-
-      <div
-        className="absolute inset-[18%] rounded-full"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(10,10,11,0.82) 0%, rgba(10,10,11,0.52) 56%, rgba(10,10,11,0) 100%)',
-        }}
-      />
-    </div>
-  )
-}
-
-function OrbitPill({ pill, delay, onNavigate, align = 'left' }) {
-  const dotColor =
-    pill.accent === 'ember'
-      ? 'bg-[#FF4D00] shadow-[0_0_8px_rgba(255,77,0,0.9)]'
-      : 'bg-[#D4A15A] shadow-[0_0_8px_rgba(212,161,90,0.8)]'
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={`flex items-center gap-3 ${align === 'right' ? 'flex-row-reverse' : 'flex-row'}`}
-    >
-      <motion.a
-        href={pill.href}
-        onClick={(e) => {
-          e.preventDefault()
-          onNavigate(pill.href.replace('#', ''))
-        }}
-        animate={{ y: [-3.5, 3.5, -3.5] }}
-        transition={{
-          duration: 5.4 + delay * 2,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="smoked-glass group inline-flex w-full max-w-[168px] items-center justify-between gap-2.5 rounded-full px-4 py-2.5 transition hover:border-[#FF4D00]/45 hover:bg-white/[0.06]"
-      >
-        <span className="flex items-center gap-2">
-          <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotColor}`} />
-          <span className="font-mono-tech text-[10px] font-medium tracking-[0.2em] text-[#F4F4F5]">
-            {pill.label}
-          </span>
-        </span>
-        <span className="font-mono-tech text-[9px] text-[#D4A15A]/80 transition-colors group-hover:text-[#FF4D00]">
-          {pill.index}
-        </span>
-      </motion.a>
-      <span
-        className={`hidden h-px w-8 xl:block ${
-          align === 'left'
-            ? 'bg-gradient-to-r from-white/15 to-transparent'
-            : 'bg-gradient-to-l from-white/15 to-transparent'
-        }`}
-        aria-hidden="true"
-      />
-    </motion.div>
-  )
-}
+const STATS = [
+  { value: '04', label: 'Historic Eras' },
+  { value: '06', label: 'Living Crafts' },
+  { value: '12+', label: 'Preserved Stories' },
+]
 
 export default function Hero({ onNavigate }) {
-  const leftPills = ORBIT_PILLS.filter((p) => p.side === 'left')
-  const rightPills = ORBIT_PILLS.filter((p) => p.side === 'right')
+  const plateRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: plateRef,
+    offset: ['start start', 'end start'],
+  })
+  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
 
   return (
     <section
       id="overview"
-      className="relative z-10 flex min-h-[100svh] flex-col justify-between overflow-x-clip px-4 pb-8 pt-[104px] sm:px-6 lg:px-8 lg:pb-10"
+      className="relative bg-[#F5F0E6] pt-[75.5px] text-[#231F1A]"
     >
-      <div className="hero-dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-
-      <div className="relative mx-auto flex w-full max-w-[1220px] flex-1 items-center justify-center py-4 lg:py-0">
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <HeritageAstrolabe />
-        </div>
-
-        <div className="relative z-10 grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[204px_minmax(0,1fr)_204px] lg:gap-4">
-          <div className="hidden h-[240px] flex-col justify-between lg:flex">
-            {leftPills.map((pill, idx) => (
-              <OrbitPill
-                key={pill.id}
-                pill={pill}
-                delay={0.45 + idx * 0.14}
-                onNavigate={onNavigate}
-                align="left"
-              />
-            ))}
-          </div>
-
-          <div className="mx-auto flex max-w-[660px] flex-col items-center px-2 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
+      <div className="mx-auto max-w-[1380px] px-5 pb-12 pt-12 sm:px-8 sm:pt-16 lg:px-12 lg:pb-16 lg:pt-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-16">
+          <div className="flex flex-col items-start">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="smoked-glass mb-7 inline-flex items-center gap-2.5 rounded-full px-4 py-1.5"
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#9A7B4F]"
             >
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF4D00] shadow-[0_0_8px_#FF4D00]" />
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-[#D4A15A]">
-                LV-0001 · 07.9570° N, 80.7603° E
-              </span>
-            </motion.div>
+              Archive No. 001 / Sri Lanka
+            </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-balance text-[clamp(2.45rem,5.2vw,4.7rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-[#F4F4F5]"
+              transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display mt-6 text-[clamp(3.15rem,6.4vw,5.7rem)] font-normal leading-[0.98] tracking-[-0.02em] text-[#231F1A]"
             >
-              Preserving Lanka&apos;s{' '}
-              <span className="molten-text inline-block">living heritage.</span>
+              Timeless Stone,
+              <br />
+              <span className="italic text-[#A84A2F]">Living Craft.</span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-[500px] text-[15px] leading-relaxed text-[#8A8A93] sm:text-base"
+              transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-7 max-w-[490px] text-[15.5px] leading-[1.7] text-[#6B6255]"
             >
-              An obsidian digital sanctuary documenting Sri Lanka&apos;s stone citadels,
-              guild craft lineages, and living oral traditions across two millennia.
+              An architectural monograph preserving Sri Lanka&apos;s rock citadels, hydraulic
+              kingdoms, ancestral looms, and oral traditions in quiet enduring record.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="font-mono-tech mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.22em] text-[#D4A15A]/85"
+              transition={{ duration: 0.65, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-10 flex flex-wrap items-center gap-4"
             >
-              <span>2,500+ Years</span>
-              <span className="h-1 w-1 rounded-full bg-white/20" aria-hidden="true" />
-              <span>356 Cataloged Records</span>
-              <span className="hidden h-1 w-1 rounded-full bg-white/20 sm:inline-block" aria-hidden="true" />
-              <span className="w-full sm:w-auto">9 Provinces</span>
+              <button
+                type="button"
+                onClick={() => onNavigate('chronicles')}
+                className="group inline-flex items-center gap-3 bg-[#1D1A16] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F0E6] transition-colors hover:bg-[#A84A2F]"
+              >
+                <span>Explore Chronicles</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('timeline')}
+                className="group inline-flex items-center gap-3 border border-[#231F1A]/40 px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#231F1A] transition-colors hover:border-[#231F1A] hover:bg-[#ECE4D4]"
+              >
+                <span>View Timeline</span>
+                <ArrowDownRight className="h-3.5 w-3.5 text-[#6B6255] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-[#A84A2F]" />
+              </button>
             </motion.div>
-
-            <div className="mt-8 grid w-full max-w-[360px] grid-cols-2 gap-3 lg:hidden">
-              {ORBIT_PILLS.map((pill) => {
-                const dotColor =
-                  pill.accent === 'ember'
-                    ? 'bg-[#FF4D00] shadow-[0_0_8px_rgba(255,77,0,0.9)]'
-                    : 'bg-[#D4A15A] shadow-[0_0_8px_rgba(212,161,90,0.8)]'
-                return (
-                  <a
-                    key={pill.id}
-                    href={pill.href}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      onNavigate(pill.href.replace('#', ''))
-                    }}
-                    className="smoked-glass inline-flex items-center justify-between rounded-full px-3.5 py-2.5"
-                  >
-                    <span className="flex items-center gap-2">
-                      <span className={`h-1.5 w-1.5 rounded-full ${dotColor}`} />
-                      <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[#F4F4F5]">
-                        {pill.label}
-                      </span>
-                    </span>
-                    <span className="font-mono-tech text-[9px] text-[#D4A15A]/75">
-                      {pill.index}
-                    </span>
-                  </a>
-                )
-              })}
-            </div>
           </div>
 
-          <div className="hidden h-[240px] flex-col items-end justify-between lg:flex">
-            {rightPills.map((pill, idx) => (
-              <OrbitPill
-                key={pill.id}
-                pill={pill}
-                delay={0.52 + idx * 0.14}
-                onNavigate={onNavigate}
-                align="right"
+          <motion.figure
+            ref={plateRef}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-full"
+          >
+            <div className="relative pr-3 pb-3 sm:pr-4 sm:pb-4">
+              <div
+                className="pointer-events-none absolute bottom-0 left-3 right-0 top-3 border border-[#D8CEBD] sm:left-4 sm:top-4"
+                aria-hidden="true"
               />
-            ))}
-          </div>
+              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#D8CEBD] bg-[#ECE4D4] lg:aspect-[5/6] lg:max-h-[600px]">
+                <motion.img
+                  src="/images/sigiriya.jpg"
+                  alt="Sigiriya Rock Fortress rising above ancient water gardens in Sri Lanka"
+                  style={{ y: imageY }}
+                  className="h-[112%] w-full -translate-y-[5%] object-cover object-center"
+                />
+              </div>
+            </div>
+
+            <figcaption className="font-mono-tech mt-3.5 flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.14em] text-[#6B6255]">
+              <span>Plate 01 · Sigiriya Rock Fortress · 477 CE</span>
+              <span className="text-[#9A7B4F]">7.9570° N, 80.7603° E</span>
+            </figcaption>
+          </motion.figure>
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mx-auto mt-6 w-full max-w-fit"
-      >
-        <div className="smoked-glass flex flex-wrap items-center justify-center gap-1 rounded-2xl p-1.5 sm:flex-nowrap sm:rounded-full">
-          {DOCK_LINKS.map((item, idx) => {
-            const Icon = DOCK_ICONS[item.id]
-            return (
-              <div key={item.id} className="flex items-center">
-                {idx > 0 && (
-                  <span
-                    className="mx-1 hidden h-5 w-px bg-white/[0.09] sm:block"
-                    aria-hidden="true"
-                  />
-                )}
-                <a
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    onNavigate(item.id)
-                  }}
-                  className="group inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-[12.5px] font-medium text-[#8A8A93] transition hover:bg-white/[0.07] hover:text-[#F4F4F5]"
-                >
-                  <Icon className="h-3.5 w-3.5 text-[#D4A15A] transition-colors group-hover:text-[#FF4D00]" />
-                  <span className="whitespace-nowrap">{item.label}</span>
-                  <ArrowUpRight className="h-3 w-3 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FF4D00] group-hover:opacity-100" />
-                </a>
-              </div>
-            )
-          })}
+      <div className="border-t border-[#D8CEBD]">
+        <div className="mx-auto grid max-w-[1380px] grid-cols-1 divide-y divide-[#D8CEBD] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {STATS.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex items-baseline justify-between px-5 py-6 sm:justify-start sm:gap-4 sm:px-8 lg:px-12"
+            >
+              <span className="font-display text-3xl font-medium tracking-[-0.02em] text-[#231F1A] sm:text-4xl">
+                {stat.value}
+              </span>
+              <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.18em] text-[#6B6255]">
+                {stat.label}
+              </span>
+            </div>
+          ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

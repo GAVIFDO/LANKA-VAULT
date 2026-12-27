@@ -1,17 +1,11 @@
-import {
-  ArrowUp,
-  Check,
-  Copy,
-  Mail,
-  MessageCircle,
-} from 'lucide-react'
+import { ArrowUp, Check, Copy, Mail, MessageCircle } from 'lucide-react'
 import { useState } from 'react'
 
 const FOOTER_LINKS = [
   { id: 'overview', label: 'Overview', href: '#overview' },
-  { id: 'archive', label: 'Archive Pillars', href: '#archive' },
+  { id: 'archive', label: 'Archive', href: '#archive' },
   { id: 'chronicles', label: 'Chronicles', href: '#chronicles' },
-  { id: 'crafts', label: 'Living Crafts', href: '#crafts' },
+  { id: 'crafts', label: 'Crafts', href: '#crafts' },
   { id: 'timeline', label: 'Timeline', href: '#timeline' },
   { id: 'memories', label: 'Memory Wall', href: '#memories' },
 ]
@@ -22,60 +16,27 @@ const EMAIL_COMPOSE_URL =
 const WHATSAPP_URL = 'https://wa.me/94719537757'
 const INSTAGRAM_URL = 'https://www.instagram.com/gaviya_fdo/'
 
-function FooterEmblem() {
+function FooterArchMark() {
   return (
     <svg
-      width="36"
-      height="36"
-      viewBox="0 0 40 40"
+      width="26"
+      height="28"
+      viewBox="0 0 24 26"
       fill="none"
       className="shrink-0"
       aria-hidden="true"
     >
-      <rect
-        x="1"
-        y="1"
-        width="38"
-        height="38"
-        rx="10"
-        fill="rgba(20,20,24,0.72)"
-        stroke="rgba(255,255,255,0.12)"
+      <path
+        d="M3 24V12C3 6.5 7 3 12 2C17 3 21 6.5 21 12V24"
+        stroke="#F5F0E6"
+        strokeWidth="1.25"
       />
       <path
-        d="M10 30V19.5C10 13.6 14.5 9 20 7C25.5 9 30 13.6 30 19.5V30"
-        stroke="#D4A15A"
-        strokeWidth="1.5"
-        strokeLinecap="round"
+        d="M8 24V14.5C8 10.8 9.8 8.4 12 7.6C14.2 8.4 16 10.8 16 14.5V24"
+        stroke="#A84A2F"
+        strokeWidth="1.15"
       />
-      <path
-        d="M20 13.2C17.2 16.4 16.2 19.8 16.2 22.4C16.2 24.5 17.9 26.2 20 26.2C22.1 26.2 23.8 24.5 23.8 22.4C23.8 19.8 22.8 16.4 20 13.2Z"
-        stroke="#FF4D00"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M20 26.2C17.4 26.2 14.9 24.8 13.3 22.5C15.2 21.6 17.6 22.3 20 24.6"
-        stroke="#F4F4F5"
-        strokeOpacity="0.72"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M20 26.2C22.6 26.2 25.1 24.8 26.7 22.5C24.8 21.6 22.4 22.3 20 24.6"
-        stroke="#F4F4F5"
-        strokeOpacity="0.72"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <line
-        x1="8.5"
-        y1="30"
-        x2="31.5"
-        y2="30"
-        stroke="rgba(244,244,245,0.52)"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-      />
+      <line x1="1" y1="24" x2="23" y2="24" stroke="#F5F0E6" strokeWidth="1.25" />
     </svg>
   )
 }
@@ -107,64 +68,54 @@ export default function Footer({ onNavigate }) {
   }
 
   return (
-    <footer className="relative z-10 overflow-x-clip border-t border-white/[0.08] bg-[#0A0A0B]/80 backdrop-blur-xl">
-      <div
-        className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[min(640px,92vw)] -translate-x-1/2 rounded-full blur-[110px]"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(255,77,0,0.12) 0%, rgba(212,161,90,0.05) 48%, transparent 74%)',
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-8 pt-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start">
+    <footer className="border-t border-[#D8CEBD]/20 bg-[#1D1A16] text-[#F5F0E6]">
+      <div className="mx-auto max-w-[1380px] px-5 pb-8 pt-16 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
           <div>
             <div className="flex items-center gap-3.5">
-              <FooterEmblem />
+              <FooterArchMark />
               <div>
-                <p className="font-display text-lg font-semibold tracking-[0.22em] text-[#F4F4F5]">
-                  LANKA VAULT
+                <p className="font-display text-2xl font-medium uppercase tracking-[0.22em] text-[#F5F0E6]">
+                  Lanka Vault
                 </p>
-                <p className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-[#D4A15A]/80">
-                  07.8731° N, 80.7718° E · Living Heritage Archive
+                <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4B88E]/80">
+                  07.8731° N, 80.7718° E · Architectural Monograph
                 </p>
               </div>
             </div>
 
-            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[#8A8A93]">
+            <p className="font-serif-editorial mt-5 max-w-md text-xl italic text-[#D8CEBD]/85">
               Keeping Lanka&apos;s stories alive for the next generation.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="smoked-glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[#F4F4F5] transition hover:border-[#FF4D00]/55 hover:text-white"
+                className="inline-flex items-center gap-2 border border-[#D8CEBD]/25 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F5F0E6] transition-colors hover:border-[#A84A2F] hover:text-[#D4B88E]"
               >
-                <MessageCircle className="h-3.5 w-3.5 text-[#FF8C42]" />
+                <MessageCircle className="h-3.5 w-3.5 text-[#A84A2F]" />
                 <span>WhatsApp</span>
               </a>
 
-              <div className="smoked-glass inline-flex max-w-full items-center gap-1 rounded-full p-1 pr-1.5">
+              <div className="inline-flex items-center border border-[#D8CEBD]/25">
                 <a
                   href={EMAIL_COMPOSE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium text-[#F4F4F5] transition hover:text-[#FF8C42]"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F5F0E6] transition-colors hover:text-[#D4B88E]"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#D4A15A]" />
+                  <Mail className="h-3.5 w-3.5 text-[#D4B88E]" />
                   <span>Email</span>
                 </a>
-                <span className="h-4 w-px bg-white/[0.1]" aria-hidden="true" />
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className={`font-mono-tech inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] transition ${
+                  className={`font-mono-tech inline-flex items-center gap-1.5 border-l border-[#D8CEBD]/25 px-3 py-2 text-[10px] uppercase tracking-[0.14em] transition-colors ${
                     copied
-                      ? 'bg-emerald-400/15 text-emerald-300'
-                      : 'text-[#8A8A93] hover:bg-white/[0.06] hover:text-[#F4F4F5]'
+                      ? 'bg-[#4E6B52]/25 text-[#B7D4BA]'
+                      : 'text-[#D8CEBD]/75 hover:bg-[#F5F0E6]/10 hover:text-[#F5F0E6]'
                   }`}
                   aria-label="Copy email address"
                 >
@@ -186,35 +137,35 @@ export default function Footer({ onNavigate }) {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="smoked-glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[#F4F4F5] transition hover:border-[#D4A15A]/55 hover:text-white"
+                className="inline-flex items-center gap-2 border border-[#D8CEBD]/25 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F5F0E6] transition-colors hover:border-[#D4B88E] hover:text-[#D4B88E]"
               >
                 <svg
-                  width="14"
-                  height="14"
+                  width="13"
+                  height="13"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#D4A15A"
-                  strokeWidth="1.9"
+                  stroke="#D4B88E"
+                  strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
                   <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                   <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="0.8" fill="#D4A15A" stroke="none" />
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="#D4B88E" stroke="none" />
                 </svg>
                 <span>Instagram</span>
               </a>
             </div>
           </div>
 
-          <div className="flex flex-col items-start gap-6 lg:items-end">
+          <div className="flex flex-col items-start gap-7 lg:items-end">
             <div className="w-full lg:text-right">
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-[#D4A15A]">
-                Archive Navigation
+              <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#D4B88E]">
+                Contents
               </p>
               <nav
-                className="mt-4 flex flex-wrap gap-x-5 gap-y-2.5 lg:justify-end"
+                className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 lg:justify-end"
                 aria-label="Footer"
               >
                 {FOOTER_LINKS.map((link) => (
@@ -225,7 +176,7 @@ export default function Footer({ onNavigate }) {
                       e.preventDefault()
                       onNavigate(link.id)
                     }}
-                    className="text-[13px] font-medium text-[#8A8A93] transition-colors hover:text-[#F4F4F5]"
+                    className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#D8CEBD]/75 transition-colors hover:text-[#F5F0E6]"
                   >
                     {link.label}
                   </a>
@@ -236,26 +187,21 @@ export default function Footer({ onNavigate }) {
             <button
               type="button"
               onClick={handleBackToTop}
-              className="smoked-glass group inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-medium text-[#F4F4F5] transition hover:border-[#FF4D00]/60"
+              className="group inline-flex items-center gap-2.5 border border-[#D8CEBD]/30 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F0E6] transition-colors hover:border-[#F5F0E6] hover:bg-[#F5F0E6] hover:text-[#1D1A16]"
             >
               <span>Back to Top</span>
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] transition-colors group-hover:border-[#FF4D00]/55 group-hover:bg-[#FF4D00]/18">
-                <ArrowUp className="h-3.5 w-3.5 text-[#FF8C42] transition-transform group-hover:-translate-y-0.5" />
-              </span>
+              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
             </button>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-center sm:flex-row sm:text-left">
-          <p className="font-mono-tech text-[11px] tracking-[0.16em] text-[#8A8A93]">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-[#D8CEBD]/20 pt-6 text-center sm:flex-row sm:text-left">
+          <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-[#D8CEBD]/70">
             © 2026 LANKA VAULT.
           </p>
-          <p className="inline-flex items-center gap-2.5 text-[12px] text-[#8A8A93]">
+          <p className="inline-flex items-center gap-2.5 text-[12px] text-[#D8CEBD]/80">
             <span>Designed &amp; Developed by Gaviru Fernando</span>
-            <span
-              className="h-2 w-2 rounded-full bg-[#FF4D00] shadow-[0_0_10px_#FF4D00]"
-              aria-hidden="true"
-            />
+            <span className="h-2 w-2 rounded-full bg-[#A84A2F]" aria-hidden="true" />
           </p>
         </div>
       </div>
