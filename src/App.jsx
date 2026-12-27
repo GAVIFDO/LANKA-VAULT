@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AmbientCanvas from './components/AmbientCanvas'
 import ChroniclesSection from './components/ChroniclesSection'
 import CraftsSection from './components/CraftsSection'
+import Footer from './components/Footer'
 import Hero from './components/Hero'
 import MemoryWall from './components/MemoryWall'
 import Navbar from './components/Navbar'
@@ -118,26 +119,7 @@ export default function App() {
           />
         </main>
 
-        <footer className="relative z-10 border-t border-white/[0.07] bg-[#0A0A0B]/70 backdrop-blur-md">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
-            <div className="flex flex-col gap-1">
-              <span className="font-display text-xs font-semibold tracking-[0.26em] text-[#F4F4F5]">
-                LANKA VAULT
-              </span>
-              <span className="font-mono-tech text-[10px] tracking-[0.2em] text-[#D4A15A]/80">
-                07.8731° N, 80.7718° E · DIGITAL HERITAGE REPOSITORY
-              </span>
-            </div>
-            <div className="font-mono-tech flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-[#8A8A93]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF4D00] shadow-[0_0_8px_#FF4D00]" />
-                Vault Active
-              </span>
-              <span className="text-white/20">·</span>
-              <span>© 2026 Lanka Vault</span>
-            </div>
-          </div>
-        </footer>
+        <Footer onNavigate={handleNavigate} />
 
         <SavedDrawer
           open={savedOpen}

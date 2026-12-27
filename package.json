@@ -1,7 +1,9 @@
 {
   "name": "lanka-vault",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "LANKA VAULT Sri Lankan cultural heritage digital archive",
+  "author": "Gaviru Fernando",
   "type": "module",
   "scripts": {
     "dev": "vite",
