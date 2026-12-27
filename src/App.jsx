@@ -1,14 +1,17 @@
 import { MotionConfig } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AmbientCanvas from './components/AmbientCanvas'
+import ChroniclesSection from './components/ChroniclesSection'
+import CraftsSection from './components/CraftsSection'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import PillarsSection from './components/PillarsSection'
 import TechCursor from './components/TechCursor'
 import { SavedDrawer, SubmitStoryModal } from './components/VaultModals'
-import { ARCHIVE_PILLARS } from './data/archiveData'
+import { ARCHIVE_PILLARS, CHRONICLES, CRAFTS_ARCHIVE } from './data/archiveData'
 
 const STORAGE_KEY = 'lanka-vault-saved-pillars'
+const ALL_SAVABLE_ITEMS = [...ARCHIVE_PILLARS, ...CHRONICLES, ...CRAFTS_ARCHIVE]
 
 function readSavedIds() {
   try {
@@ -37,22 +40,23 @@ export default function App() {
   }, [savedIds])
 
   useEffect(() => {
+    const tracked = ['overview', 'archive', 'chronicles', 'crafts']
+
     const onScroll = () => {
       if (Date.now() < navLockRef.current) return
-      const archiveEl = document.getElementById('archive')
-      if (!archiveEl) return
-      const archiveTop = archiveEl.getBoundingClientRect().top + window.scrollY
-      const marker = window.scrollY + window.innerHeight * 0.38
+      const marker = window.scrollY + window.innerHeight * 0.34
+      let current = 'overview'
 
-      setActiveSection((current) => {
-        if (marker < archiveTop - 80) {
-          return 'overview'
+      for (const id of tracked) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        const top = el.getBoundingClientRect().top + window.scrollY
+        if (top <= marker) {
+          current = id
         }
-        if (current === 'overview') {
-          return 'archive'
-        }
-        return current
-      })
+      }
+
+      setActiveSection(current)
     }
 
     onScroll()
@@ -79,8 +83,8 @@ export default function App() {
     )
   }, [])
 
-  const savedPillars = useMemo(
-    () => ARCHIVE_PILLARS.filter((pillar) => savedIds.includes(pillar.id)),
+  const savedItems = useMemo(
+    () => ALL_SAVABLE_ITEMS.filter((entry) => savedIds.includes(entry.id)),
     [savedIds],
   )
 
@@ -93,7 +97,7 @@ export default function App() {
         <Navbar
           activeSection={activeSection}
           onNavigate={handleNavigate}
-          savedCount={savedIds.length}
+          savedCount={savedItems.length}
           onOpenSaved={() => setSavedOpen(true)}
           onOpenSubmit={() => setSubmitOpen(true)}
         />
@@ -101,6 +105,8 @@ export default function App() {
         <main className="relative z-10">
           <Hero onNavigate={handleNavigate} />
           <PillarsSection savedIds={savedIds} onToggleSave={handleToggleSave} />
+          <ChroniclesSection savedIds={savedIds} onToggleSave={handleToggleSave} />
+          <CraftsSection savedIds={savedIds} onToggleSave={handleToggleSave} />
         </main>
 
         <footer className="relative z-10 border-t border-white/[0.07] bg-[#0A0A0B]/70 backdrop-blur-md">
@@ -127,7 +133,7 @@ export default function App() {
         <SavedDrawer
           open={savedOpen}
           onClose={() => setSavedOpen(false)}
-          savedPillars={savedPillars}
+          savedPillars={savedItems}
           onRemove={handleToggleSave}
           onNavigate={handleNavigate}
         />

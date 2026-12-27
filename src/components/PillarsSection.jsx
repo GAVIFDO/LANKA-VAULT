@@ -114,7 +114,7 @@ function SpotlightCard({ pillar, index, saved, onToggleSave }) {
 
   return (
     <motion.div
-      id={pillar.id}
+      id={pillar.id === 'timeline' ? 'timeline' : `pillar-${pillar.id}`}
       initial={{ opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}

@@ -86,7 +86,7 @@ export function SavedDrawer({ open, onClose, savedPillars, onRemove, onNavigate 
                         type="button"
                         onClick={() => {
                           onClose()
-                          onNavigate(item.id)
+                          onNavigate(item.targetSection || item.id)
                         }}
                         className="inline-flex items-center gap-1 text-xs font-medium text-[#F4F4F5] transition hover:text-[#FF4D00]"
                       >
