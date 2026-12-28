@@ -13,7 +13,7 @@ LANKA VAULT is a web archive covering Sri Lankan monuments, traditional crafts, 
 
 ## Features
 
-- Navigation bar with reading progress line, section active underline, `Saved (N)` counter, and `Contribute` modal.
+- Navigation bar with reading progress line, section active underline, archive catalog search (`Ctrl+K`, `Cmd+K`, or `/`), `Saved (N)` counter, and `Contribute` modal.
 - Asymmetrical hero with a Sigiriya Rock Fortress plate, scroll parallax, and summary counts.
 - Three-column archive pillars linking to monuments, crafts, and festivals.
 - Interactive 3D satellite terrain map (`maplibre-gl`) using Esri World Imagery, Esri Reference Boundaries and Places, and AWS Terrarium DEM elevation tiles with six location pins, `flyTo` transitions, tilt toggle, auto orbit, reset view, and preview cards linking to chronicles, craft modals, and Google Maps.
@@ -82,6 +82,7 @@ src/
     Navbar.jsx
     PillarsSection.jsx
     QuizCard.jsx
+    SearchModal.jsx
     TimelineSection.jsx
     VaultModals.jsx
 ```

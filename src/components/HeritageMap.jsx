@@ -43,7 +43,7 @@ function buildPin(site, onClick) {
   return btn
 }
 
-function HeritageMap({ onOpenChronicle, onOpenCraft }) {
+function HeritageMap({ onOpenChronicle, onOpenCraft, focusReq }) {
   const boxRef = useRef(null)
   const mapRef = useRef(null)
   const pinElsRef = useRef({})
@@ -81,6 +81,13 @@ function HeritageMap({ onOpenChronicle, onOpenCraft }) {
       el.classList.toggle('is-active', id === activeId)
     })
   }, [activeId])
+
+  useEffect(() => {
+    if (!focusReq?.id) return
+    const target = MAP_SITES.find((item) => item.id === focusReq.id)
+    if (!target) return
+    queueMicrotask(() => focusSite(target))
+  }, [focusReq, focusSite])
 
   useEffect(() => {
     const el = boxRef.current

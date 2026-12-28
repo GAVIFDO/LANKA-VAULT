@@ -3,9 +3,12 @@ import { MapPin } from 'lucide-react'
 import { useState } from 'react'
 import { ERAS, REGIONS, REGION_NAMES } from '../data/timeline'
 
-function TimelineSection() {
-  const [eraId, setEraId] = useState(ERAS[0].id)
+function TimelineSection({ eraId: propEraId, onSelectEra }) {
+  const [localEraId, setLocalEraId] = useState(ERAS[0].id)
   const [regionName, setRegionName] = useState(REGION_NAMES[0])
+
+  const eraId = propEraId !== undefined ? propEraId : localEraId
+  const setEraId = (id) => (onSelectEra ? onSelectEra(id) : setLocalEraId(id))
 
   const era = ERAS.find((item) => item.id === eraId) || ERAS[0]
   const region = REGIONS[regionName]

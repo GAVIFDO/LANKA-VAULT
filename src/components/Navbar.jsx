@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, Search, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NAV_LINKS } from '../data/nav'
 
@@ -13,7 +13,7 @@ function ArchMark() {
   )
 }
 
-function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit }) {
+function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit, onOpenSearch }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -100,11 +100,21 @@ function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit }) {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3.5">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="vault-icon-btn h-8 w-8 sm:h-9 sm:w-9"
+              aria-label="Search archive catalog (Ctrl+K)"
+              title="Search archive (Ctrl+K)"
+            >
+              <Search className="h-3.5 w-3.5" />
+            </button>
+
             <button
               type="button"
               onClick={onOpenSaved}
-              className="font-mono-tech whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-[#231F1A] transition-colors hover:text-[#A84A2F]"
+              className="font-mono-tech whitespace-nowrap text-[10.5px] uppercase tracking-[0.1em] text-[#231F1A] transition-colors hover:text-[#A84A2F] sm:text-[11px] sm:tracking-[0.12em]"
               aria-label={`Open saved items (${savedCount})`}
             >
               Saved ({savedCount})
