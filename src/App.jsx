@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import ChroniclesSection from './components/ChroniclesSection'
 import CraftsSection from './components/CraftsSection'
 import Footer from './components/Footer'
+import HeritageMap from './components/HeritageMap'
 import Hero from './components/Hero'
 import MemoryWall from './components/MemoryWall'
 import Navbar from './components/Navbar'
@@ -48,6 +49,7 @@ export default function App() {
   const [memories, setMemories] = useState(readMemories)
   const [savedOpen, setSavedOpen] = useState(false)
   const [submitOpen, setSubmitOpen] = useState(false)
+  const [selectedCraftId, setSelectedCraftId] = useState(null)
   const navLockRef = useRef(0)
 
   useEffect(() => {
@@ -67,7 +69,7 @@ export default function App() {
   }, [memories])
 
   useEffect(() => {
-    const tracked = ['overview', 'archive', 'chronicles', 'crafts', 'timeline']
+    const tracked = ['overview', 'archive', 'atlas', 'chronicles', 'crafts', 'timeline']
 
     const onScroll = () => {
       if (Date.now() < navLockRef.current) return
@@ -102,6 +104,25 @@ export default function App() {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
+  }, [])
+
+  const handleOpenChronicle = useCallback((chronicleId) => {
+    navLockRef.current = Date.now() + 900
+    setActiveSection('chronicles')
+    const el = document.getElementById(chronicleId)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [])
+
+  const handleOpenCraft = useCallback((craftId) => {
+    navLockRef.current = Date.now() + 900
+    setActiveSection('crafts')
+    const el = document.getElementById('crafts')
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    setSelectedCraftId(craftId)
   }, [])
 
   const handleToggleSave = useCallback((id) => {
@@ -147,8 +168,17 @@ export default function App() {
         <main>
           <Hero onNavigate={handleNavigate} />
           <PillarsSection savedIds={savedIds} onToggleSave={handleToggleSave} />
+          <HeritageMap
+            onOpenChronicle={handleOpenChronicle}
+            onOpenCraft={handleOpenCraft}
+          />
           <ChroniclesSection savedIds={savedIds} onToggleSave={handleToggleSave} />
-          <CraftsSection savedIds={savedIds} onToggleSave={handleToggleSave} />
+          <CraftsSection
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            selectedCraftId={selectedCraftId}
+            onSelectCraft={setSelectedCraftId}
+          />
           <TimelineSection />
           <QuizCard />
           <MemoryWall

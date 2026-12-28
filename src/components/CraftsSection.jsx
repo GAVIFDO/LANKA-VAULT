@@ -265,9 +265,36 @@ function StoryReaderModal({ entry, saved, onToggleSave, onClose }) {
   )
 }
 
-export default function CraftsSection({ savedIds, onToggleSave }) {
+export default function CraftsSection({
+  savedIds,
+  onToggleSave,
+  selectedCraftId,
+  onSelectCraft,
+}) {
   const [activeCategory, setActiveCategory] = useState('All')
-  const [selectedEntry, setSelectedEntry] = useState(null)
+  const [localSelectedId, setLocalSelectedId] = useState(null)
+
+  const effectiveSelectedId = selectedCraftId !== undefined ? selectedCraftId : localSelectedId
+  const selectedEntry = useMemo(
+    () => CRAFTS_ARCHIVE.find((item) => item.id === effectiveSelectedId) || null,
+    [effectiveSelectedId],
+  )
+
+  const handleOpen = (entry) => {
+    if (onSelectCraft) {
+      onSelectCraft(entry.id)
+    } else {
+      setLocalSelectedId(entry.id)
+    }
+  }
+
+  const handleClose = () => {
+    if (onSelectCraft) {
+      onSelectCraft(null)
+    } else {
+      setLocalSelectedId(null)
+    }
+  }
 
   const filteredEntries = useMemo(() => {
     if (activeCategory === 'All') return CRAFTS_ARCHIVE
@@ -337,7 +364,7 @@ export default function CraftsSection({ savedIds, onToggleSave }) {
                 entry={entry}
                 saved={savedIds.includes(entry.id)}
                 onToggleSave={onToggleSave}
-                onOpen={setSelectedEntry}
+                onOpen={handleOpen}
               />
             ))}
           </AnimatePresence>
@@ -348,7 +375,7 @@ export default function CraftsSection({ savedIds, onToggleSave }) {
         entry={selectedEntry}
         saved={selectedEntry ? savedIds.includes(selectedEntry.id) : false}
         onToggleSave={onToggleSave}
-        onClose={() => setSelectedEntry(null)}
+        onClose={handleClose}
       />
     </section>
   )
