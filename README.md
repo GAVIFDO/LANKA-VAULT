@@ -1,28 +1,30 @@
 # LANKA VAULT
 
-Preserving Sri Lanka's built and living heritage.
+Digital archive of Sri Lankan heritage.
 
-LANKA VAULT is a web archive covering Sri Lankan monuments, traditional crafts, historical eras, festivals, and short community notes. It runs as a client-side React application with browser `localStorage` persistence for bookmarks, upvotes, and submitted memories.
+LANKA VAULT documents Sri Lankan historic monuments, traditional crafts, folklore, annual festivals, historical eras, Sinhala cultural terms, and short community memories. It runs as a client-side React application and persists bookmarks, upvotes, submitted memories, and explorer progress in browser `localStorage`.
 
-## Design System
+## Theme Alignment
 
-- Surfaces: limestone ivory (`#F5F0E6`), pale sand (`#ECE4D4`), and volcanic basalt (`#1D1A16`) separated by `1px` stone rules (`#D8CEBD`).
-- Text and accents: espresso ink (`#231F1A`), muted stone (`#6B6255`), terracotta (`#A84A2F`), and antique brass (`#9A7B4F`, `#C9A875`).
-- Typography: `Cormorant Garamond` for display headings, `Inter` for body text, and `JetBrains Mono` for catalog numbers, dates, and GPS coordinates.
-- Layout: sharp rectangular frames and hairline dividers with minimal hover and scroll transitions.
+- Surfaces: limestone ivory (`#F5F0E6`), warm sand (`#ECE4D4`), and volcanic basalt (`#1D1A16`) divided by `1px` stone rules (`#D8CEBD`, `#C9BBA4`).
+- Text and accents: espresso ink (`#231F1A`), muted stone (`#6B6255`), terracotta (`#A84A2F`), antique brass (`#9A7B4F`, `#C9A875`), and darkened brass text (`#7C6037`) for small labels on light surfaces.
+- Typography: `Cormorant Garamond` for display headings, `Inter` for body prose, `JetBrains Mono` for catalog numbers, dates, and coordinates, and `Noto Serif Sinhala` for Sinhala script.
+- Layout: sharp rectangular plates, locked image aspect ratios (`4:5` hero, `16:10` chronicles and timeline, `4:3` crafts, `16:9` map placard), subtle scroll reveals, visible keyboard focus rings, and an ink-friendly black-on-white `@media print` sheet for craft entries.
 
 ## Features
 
-- Navigation bar with reading progress line, section active underline, archive catalog search (`Ctrl+K`, `Cmd+K`, or `/`), `Saved (N)` counter, and `Contribute` modal.
-- Asymmetrical hero with a Sigiriya Rock Fortress plate, scroll parallax, and summary counts.
-- Three-column archive pillars linking to monuments, crafts, and festivals.
-- Interactive 3D satellite terrain map (`maplibre-gl`) using Esri World Imagery, Esri Reference Boundaries and Places, and AWS Terrarium DEM elevation tiles with six location pins, `flyTo` transitions, tilt toggle, auto orbit, reset view, and preview cards linking to chronicles, craft modals, and Google Maps.
-- Four alternating heritage chronicle spreads (Sigiriya, Anuradhapura, Kandy Esala Perahera, Galle Dutch Fort) with Historic Context and Preservation Notes tabs, archival vs. present-day comparison sliders on Sigiriya and Galle Fort, and a Web Speech API audio guide.
-- Filterable six-entry crafts and folklore gallery on a dark basalt band with a split-layout reading modal showing provenance, three-step process, preservation status, audio guide narration, previous/next plate navigation, and a print-ready placard layout.
-- Bilingual cultural glossary pairing eight Sinhala script terms (`Noto Serif Sinhala`) with phonetic pronunciation, short gallery notes, and Web Speech API listening triggers.
-- Five-era timeline (377 BCE to present) with coordinates card and four-region site and festival index.
-- Five-question heritage reading check with instant factual notes, score tally, and replay.
-- Community memory ledger with local submission, category filter tabs, upvotes, delete for user-added entries, and bookmarking synced to the Saved Collection / Explorer Passport drawer (progress bar and four collector stamps stored in `localStorage`).
+- Navigation bar with reading progress line, section active underline, archive search button (`Ctrl+K`, `Cmd+K`, or `/`), `Saved (N)` drawer trigger, `Contribute` modal, and a bordered mobile dropdown menu.
+- Archive catalog search modal filtering across all 21 Chronicles, Crafts, Folklore, 3D Atlas, and Timeline entries with `ArrowUp`/`ArrowDown`/`Enter`/`Escape` navigation, quick terms, empty state messaging, and direct section/modal/map routing.
+- Asymmetrical hero displaying the Sigiriya Rock Fortress plate with scroll parallax, summary counts, and links to Chronicles and Timeline.
+- Three-column archive pillars indexing historic monuments, traditional crafts, and folklore and festivals.
+- Interactive 3D satellite terrain map (`maplibre-gl`) built with Esri World Imagery, Esri Reference Boundaries and Places, and AWS Terrarium DEM elevation tiles, featuring six location pins, `flyTo` transitions, 3D tilt toggle, auto orbit, reset view, and preview cards linking to chronicles, craft modals, and Google Maps.
+- Four alternating heritage chronicle chapters (Sigiriya, Anuradhapura, Kandy Esala Perahera, Galle Dutch Fort) with `Historic Context` and `Preservation Notes` tabs, draggable archival vs. present-day comparison sliders on Sigiriya and Galle Fort, bookmarking, and Web Speech API audio narration.
+- Filterable six-entry crafts and folklore gallery on a dark basalt band with a split-layout Story Reader Modal showing provenance, three-step traditional process, preservation status, audio guide narration, `Previous Plate`/`Next Plate` navigation (plus arrow keys), and a `Print Entry` button.
+- Bilingual cultural glossary presenting eight Sinhala terms in `Noto Serif Sinhala` alongside transliterations, phonetic guides, concise English definitions, and pronunciation audio triggers.
+- Five-era timeline (377 BCE to present) with era plates, coordinates card, and four-province site and festival index.
+- Five-question heritage reading check with instant factual notes, score tally, and replay control.
+- Community memory ledger with local submission, category filter tabs, upvotes, delete for user-added entries, and bookmarking.
+- Saved Collection and Explorer Passport drawer switching between bookmarked plates and an exploration tracker with a `12`-plate brass progress bar, four rectangular collector stamps (`Stone Chronicler`, `Craft Archivist`, `Island Cartographer`, `Heritage Scholar`), and a `Reset Progress` control.
 - Footer with WhatsApp, Gmail compose with copy-to-clipboard button, Instagram, quick anchor links, and Back to Top control.
 
 ## Tech Stack
@@ -35,7 +37,7 @@ LANKA VAULT is a web archive covering Sri Lankan monuments, traditional crafts, 
 - Lucide React (`lucide-react`)
 - Oxlint (`oxlint`)
 
-## Folder Structure
+## File Guide
 
 ```text
 index.html
@@ -44,17 +46,17 @@ vite.config.js
 public/
   favicon.svg
   images/
-    sigiriya.jpg
     anuradhapura.jpg
-    kandy-perahera.jpg
-    galle-fort.jpg
-    masks.jpg
-    dumbara.jpg
-    laksha.jpg
     beeralu.jpg
     brass.jpg
+    dumbara.jpg
     folklore.jpg
+    galle-fort.jpg
+    kandy-perahera.jpg
+    laksha.jpg
+    masks.jpg
     polonnaruwa.jpg
+    sigiriya.jpg
 src/
   App.jsx
   index.css
@@ -91,14 +93,14 @@ src/
     VaultModals.jsx
 ```
 
-## Local Setup
+## Local Setup & Deployment
 
 ```bash
 npm install
 npm run dev
 ```
 
-Available scripts:
+Scripts:
 
 ```bash
 npm run lint
@@ -106,9 +108,11 @@ npm run build
 npm run preview
 ```
 
+Production builds output static files to `dist/` and deploy directly on Vercel with Vite auto-detection (no environment variables required).
+
 ## Image Credits
 
-All photographs in `public/images/` were downloaded from Wikimedia Commons under open licenses:
+All photographs in `public/images/` come from Wikimedia Commons under open licenses:
 
 | Local File | Wikimedia Commons Title | Author | License | Source URL |
 | --- | --- | --- | --- | --- |
