@@ -254,8 +254,8 @@ function HeritageMap({ onOpenChronicle, onOpenCraft }) {
             </h2>
           </div>
           <p className="max-w-md text-[14.5px] leading-relaxed text-[#6B6255]">
-            Navigate elevated satellite terrain spanning ancient dry-zone plains to the central
-            highlands. Select any diamond marker or index row to fly over the landmark.
+            Satellite imagery over Sri Lanka’s elevation model, marking six monuments and
+            craft hubs. Select a pin or list row to inspect the site.
           </p>
         </div>
 

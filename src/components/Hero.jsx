@@ -42,8 +42,8 @@ function Hero({ onNav }) {
               transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
               className="mt-7 max-w-[490px] text-[15.5px] leading-[1.7] text-[#6B6255]"
             >
-              An architectural monograph preserving Sri Lanka&apos;s rock citadels, hydraulic
-              kingdoms, ancestral looms, and oral traditions in quiet enduring record.
+              A digital archive documenting Sri Lanka’s rock citadels, brick stupas,
+              handloom workshops, and annual temple processions.
             </motion.p>
 
             <motion.div

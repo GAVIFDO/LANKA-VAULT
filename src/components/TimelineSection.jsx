@@ -24,8 +24,8 @@ function TimelineSection() {
             </h2>
           </div>
           <p className="max-w-md text-[14.5px] leading-relaxed text-[#6B6255]">
-            Five historical horizons arranged along an architectural axis, paired below with a
-            regional ledger of preserved sites and living festivals.
+            Five periods from 377 BCE to the present, followed by a province-by-province list
+            of preserved sites and annual festivals.
           </p>
         </div>
 

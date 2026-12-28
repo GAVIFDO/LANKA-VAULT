@@ -152,8 +152,8 @@ function ChroniclesSection({ savedIds, toggleSave }) {
             </h2>
           </div>
           <p className="max-w-md text-[14.5px] leading-relaxed text-[#6B6255]">
-            Four architectural and ceremonial chapters arranged as alternating editorial spreads.
-            Switch each chapter to compare historical provenance with active conservation notes.
+            Four sites and traditions shown with dates, coordinates, and field notes. Switch
+            each chapter between historical context and current conservation work.
           </p>
         </div>
 

@@ -78,8 +78,8 @@ function QuizCard() {
               </h3>
               <p className="mx-auto mt-3 max-w-md text-[14.5px] leading-relaxed text-[#6B6255]">
                 {score >= 4
-                  ? 'Commanding familiarity with Sri Lanka’s architectural dynasties, crafts, and annual ceremonies.'
-                  : 'Revisit the Chronicles and Crafts Gallery plates above, then replay to verify your recall.'}
+                  ? 'Strong recall of Sri Lankan monuments, craft materials, and festival history.'
+                  : 'Read through the Chronicles and Crafts notes above, then try again.'}
               </p>
               <button type="button" onClick={replay} className="vault-btn mt-8 py-3">
                 <RotateCcw className="h-3.5 w-3.5" />

@@ -36,8 +36,8 @@ function PillarsSection({ savedIds, toggleSave }) {
             </h2>
           </div>
           <p className="max-w-md text-[14.5px] leading-relaxed text-[#6B6255]">
-            Architectural monuments, regional craft guilds, and ceremonial performance catalogs
-            organized for slow study and long-term preservation.
+            Site dossiers, craft guild notes, and festival records organized by historical
+            subject and district.
           </p>
         </div>
 

@@ -20,12 +20,12 @@ export const PILLARS = [
   {
     id: 'chronicles',
     catalogId: 'LV-MON-001',
-    era: '477 CE — 1663 CE',
+    era: '477 CE to 1663 CE',
     coordinates: '07.9570° N, 80.7603° E',
     title: 'Historic Monuments',
-    subtitle: 'Stone citadels, stupas & coastal bastions',
+    subtitle: 'Citadels, brick stupas, and stone ramparts',
     description:
-      'High-resolution architectural dossiers cataloging rock fortresses, hydraulic kingdoms, terraced monasteries, and coral-stone fortifications carved across nine provinces.',
+      'Site records covering Sigiriya’s rock palace, Anuradhapura’s brick stupas and reservoirs, and the coastal coral-stone ramparts of Galle.',
     recordCount: '142 Records',
     image: '/images/anuradhapura.jpg',
     imageAlt: 'Ruwanwelisaya Stupa in Anuradhapura',
@@ -34,12 +34,12 @@ export const PILLARS = [
   {
     id: 'crafts',
     catalogId: 'LV-CRF-002',
-    era: '15th C. — PRESENT',
+    era: '15th C. to Present',
     coordinates: '06.2355° N, 80.0538° E',
     title: 'Traditional Crafts',
-    subtitle: 'Guild lineages, looms & timber carving',
+    subtitle: 'Mask carving, pit looms, and brass casting',
     description:
-      'Material studies preserving natural pigment formulas, handloom motifs, brass casting methods, and ceremonial mask-carving workshops passed through island families.',
+      'Workshop notes on Ambalangoda kaduru masks, Dumbara handloom patterns, Matale lacquerware, and lost-wax brass foundries in Pilimatalawa.',
     recordCount: '96 Records',
     image: '/images/masks.jpg',
     imageAlt: 'Traditional carved wooden masks of Ambalangoda',
@@ -48,12 +48,12 @@ export const PILLARS = [
   {
     id: 'timeline',
     catalogId: 'LV-FLK-003',
-    era: '300 BCE — LIVING',
+    era: '300 BCE to Present',
     coordinates: '07.2936° N, 80.6413° E',
     title: 'Folklore & Festivals',
-    subtitle: 'Processions, ritual drums & oral verse',
+    subtitle: 'Processions, Kandyan drums, and oral verse',
     description:
-      'Chronological soundscapes and field notes tracing Esala Perahera pageantry, Kolam dance drama, healing chants, and seasonal harvest legends spoken in Sinhala and Tamil.',
+      'Dated notes on the Kandy Esala Perahera, southern Kolam dance theater, Yak Bera drum cycles, and regional harvest songs in Sinhala and Tamil.',
     recordCount: '118 Records',
     image: '/images/kandy-perahera.jpg',
     imageAlt: 'Fire dancers during Kandy Esala Perahera',

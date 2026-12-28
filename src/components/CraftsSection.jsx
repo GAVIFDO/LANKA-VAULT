@@ -281,8 +281,8 @@ function CraftsSection({ savedIds, toggleSave, craftId, onSelectCraft }) {
             </h2>
           </div>
           <p className="max-w-md text-[14.5px] leading-relaxed text-[#D8CEBD]/75">
-            Step inside the dark exhibition room cataloging six Sri Lankan guilds and folklore
-            lineages. Select any plate to inspect its full printed placard.
+            Six Sri Lankan craft guilds and folklore traditions. Filter by discipline and open
+            any plate to read its history and three-step making process.
           </p>
         </div>
 

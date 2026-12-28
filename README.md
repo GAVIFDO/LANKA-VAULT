@@ -1,37 +1,40 @@
 # LANKA VAULT
 
-**Keeping Lanka's stories alive for the next generation.**
+Preserving Sri Lanka's built and living heritage.
 
-LANKA VAULT is an interactive digital archive dedicated to documenting Sri Lanka's monuments, guild craft lineages, oral traditions, and historical eras. Designed as an architectural museum monograph, it pairs warm limestone ivory, pale sand, and deep volcanic basalt surfaces with editorial serif typography, archival metadata, and local persistence.
+LANKA VAULT is a web archive covering Sri Lankan monuments, traditional crafts, historical eras, festivals, and short community notes. It runs as a client-side React application with browser `localStorage` persistence for bookmarks, upvotes, and submitted memories.
 
-## Visual System
+## Design System
 
-- **Limestone & Basalt Palette**: `#F5F0E6` ivory canvas, `#ECE4D4` secondary sand surface, and `#1D1A16` volcanic basalt contrast chapters framed by crisp `1px solid #D8CEBD` architectural rules.
-- **Typography**: `Cormorant Garamond` (regular & italic) for display headings and wordmark, `Inter` for body copy, and `JetBrains Mono` for catalog IDs, years, and GPS coordinates.
-- **Color Accents**: `#231F1A` primary ink, `#6B6255` muted stone captions, `#A84A2F` Sigiriya clay terracotta accent, and `#9A7B4F` antique temple brass metadata.
+- Surfaces: limestone ivory (`#F5F0E6`), pale sand (`#ECE4D4`), and volcanic basalt (`#1D1A16`) separated by `1px` stone rules (`#D8CEBD`).
+- Text and accents: espresso ink (`#231F1A`), muted stone (`#6B6255`), terracotta (`#A84A2F`), and antique brass (`#9A7B4F`, `#C9A875`).
+- Typography: `Cormorant Garamond` for display headings, `Inter` for body text, and `JetBrains Mono` for catalog numbers, dates, and GPS coordinates.
+- Layout: sharp rectangular frames and hairline dividers with minimal hover and scroll transitions.
 
 ## Features
 
-- **Editorial Header & Progress**: Single-row museum navbar with minimal geometric arch mark, spaced uppercase navigation with animated terracotta underline (`layoutId="nav-active-underline"`), persistent Saved counter, Contribute button, and a `1.5px` solid terracotta reading line.
-- **Architectural Hero**: Asymmetrical two-column exhibition hero featuring Cormorant Garamond serif headline, sharp rectangular CTAs, tall scroll-parallax Sigiriya gallery plate with offset `1px` frame, and bottom 3-column architectural stats strip.
-- **Editorial Marquee & Exhibition Pillars**: Quiet sand-toned index band above three flat, sharp-edged exhibition cards separated by `1px` vertical dividers with real Wikimedia Commons thumbnails and bookmarking.
-- **Sticky Stacking Heritage Chronicles**: Volcanic basalt contrast chapter presenting four scroll-linked archival plates (Sigiriya Sky Palace, Sacred City of Anuradhapura, Kandy Esala Perahera, Galle Dutch Fort) with Historic Context / Preservation Notes underline toggles and persistent bookmarks.
-- **Living Crafts & Folklore Archive**: Category-filterable six-entry limestone grid (Ambalangoda Kolam & Sanni Masks, Dumbara Rata Weaving, Kandyan Laksha, Beeralu Lace Making, Traditional Brass Casting, Mahasona & Yakkha Folklore) with a `createPortal` Story Reader Modal showing provenance, three-stage process, and preservation status.
-- **Interactive Heritage Timeline & Region Filter**: Five clickable eras from `377 BCE` to the present with animated monuments, breakthroughs, and coordinates cards, paired with a four-region atlas filter (`North Central`, `Central`, `Southern`, `Sabaragamuwa`).
-- **Archive Reading Check**: Compact five-question knowledge check featuring progress bar, score tracking, instant archival facts, rank classification, and replay.
-- **Community Memory Wall**: Local-storage-backed oral archive supporting category underline filters, upvotes, user submission and deletion, and direct access to the Saved Collection drawer.
-- **Basalt Footer & Contact**: Sharp-edged contact links for WhatsApp, Gmail compose with one-click copy feedback, and Instagram, alongside quick archive links and smooth Back to Top navigation.
+- Navigation bar with reading progress line, section active underline, `Saved (N)` counter, and `Contribute` modal.
+- Asymmetrical hero with a Sigiriya Rock Fortress plate, scroll parallax, and summary counts.
+- Three-column archive pillars linking to monuments, crafts, and festivals.
+- Interactive 3D satellite terrain map (`maplibre-gl`) using Esri World Imagery, Esri Reference Boundaries and Places, and AWS Terrarium DEM elevation tiles with six location pins, `flyTo` transitions, tilt toggle, auto orbit, reset view, and preview cards linking to chronicles, craft modals, and Google Maps.
+- Four alternating heritage chronicle spreads (Sigiriya, Anuradhapura, Kandy Esala Perahera, Galle Dutch Fort) with Historic Context and Preservation Notes tabs.
+- Filterable six-entry crafts and folklore gallery on a dark basalt band with a split-layout reading modal showing provenance, three-step process, and preservation status.
+- Five-era timeline (377 BCE to present) with coordinates card and four-region site and festival index.
+- Five-question heritage reading check with instant factual notes, score tally, and replay.
+- Community memory ledger with local submission, category filter tabs, upvotes, delete for user-added entries, and bookmarking synced to the Saved Collection drawer.
+- Footer with WhatsApp, Gmail compose with copy-to-clipboard button, Instagram, quick anchor links, and Back to Top control.
 
 ## Tech Stack
 
-- **React 19** (`react`, `react-dom`)
-- **Vite 8** (`vite`, `@vitejs/plugin-react`)
-- **Tailwind CSS v4** (`tailwindcss`, `@tailwindcss/vite`)
-- **Framer Motion** (`framer-motion`)
-- **Lucide React** (`lucide-react`)
-- **Oxlint** (`oxlint`)
+- React 19 (`react`, `react-dom`)
+- Vite 8 (`vite`, `@vitejs/plugin-react`)
+- Tailwind CSS v4 (`tailwindcss`, `@tailwindcss/vite`)
+- Framer Motion (`framer-motion`)
+- MapLibre GL (`maplibre-gl`)
+- Lucide React (`lucide-react`)
+- Oxlint (`oxlint`)
 
-## File Guide
+## Folder Structure
 
 ```text
 index.html
@@ -83,7 +86,7 @@ npm install
 npm run dev
 ```
 
-Build and lint commands:
+Available scripts:
 
 ```bash
 npm run lint
@@ -93,7 +96,7 @@ npm run preview
 
 ## Image Credits
 
-All heritage photographs stored under `public/images/` were sourced from Wikimedia Commons and verified under their respective open licenses:
+All photographs in `public/images/` were downloaded from Wikimedia Commons under open licenses:
 
 | Local File | Wikimedia Commons Title | Author | License | Source URL |
 | --- | --- | --- | --- | --- |
@@ -106,7 +109,7 @@ All heritage photographs stored under `public/images/` were sourced from Wikimed
 
 ## Creator
 
-Designed & Developed by **Gaviru Fernando**.
+Designed and developed by Gaviru Fernando.
 
 - GitHub: https://github.com/GAVIFDO/LANKA-VAULT
 - Email: `imgavirufdo@gmail.com`
