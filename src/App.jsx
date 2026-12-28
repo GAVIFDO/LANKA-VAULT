@@ -1,5 +1,5 @@
 import { MotionConfig } from 'framer-motion'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import ChroniclesSection from './components/ChroniclesSection'
 import CraftsSection from './components/CraftsSection'
 import Footer from './components/Footer'
@@ -11,146 +11,52 @@ import PillarsSection from './components/PillarsSection'
 import QuizCard from './components/QuizCard'
 import TimelineSection from './components/TimelineSection'
 import { SavedDrawer, SubmitStoryModal } from './components/VaultModals'
-import {
-  ARCHIVE_PILLARS,
-  CHRONICLES,
-  CRAFTS_ARCHIVE,
-  SEED_MEMORIES,
-} from './data/archiveData'
+import { CRAFTS } from './data/crafts'
+import { SEED_MEMORIES } from './data/memories'
+import { PILLARS } from './data/nav'
+import { CHRONICLES } from './data/sites'
+import { useSaved } from './hooks/useSaved'
+import { useScrollSpy } from './hooks/useScrollSpy'
+import { useStorage } from './hooks/useStorage'
 
-const STORAGE_KEY = 'lanka-vault-saved-pillars'
-const MEMORIES_STORAGE_KEY = 'lanka-vault-memories-v1'
+const TRACKED_IDS = ['overview', 'archive', 'atlas', 'chronicles', 'crafts', 'timeline']
+const isMemoryList = (v) => Array.isArray(v) && v.length > 0
 
-function readSavedIds() {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return []
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed : []
-  } catch {
-    return []
-  }
-}
-
-function readMemories() {
-  try {
-    const raw = window.localStorage.getItem(MEMORIES_STORAGE_KEY)
-    if (!raw) return SEED_MEMORIES
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : SEED_MEMORIES
-  } catch {
-    return SEED_MEMORIES
-  }
-}
-
-export default function App() {
-  const [activeSection, setActiveSection] = useState('overview')
-  const [savedIds, setSavedIds] = useState(readSavedIds)
-  const [memories, setMemories] = useState(readMemories)
+function App() {
+  const { activeId, goTo } = useScrollSpy(TRACKED_IDS)
+  const { savedIds, toggleSave, dropSaved } = useSaved()
+  const [memories, setMemories] = useStorage('lanka-vault-memories-v1', SEED_MEMORIES, isMemoryList)
   const [savedOpen, setSavedOpen] = useState(false)
   const [submitOpen, setSubmitOpen] = useState(false)
-  const [selectedCraftId, setSelectedCraftId] = useState(null)
-  const navLockRef = useRef(0)
+  const [craftId, setCraftId] = useState(null)
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds))
-    } catch {
-      return
-    }
-  }, [savedIds])
+  const openChronicle = useCallback((id) => goTo('chronicles', id), [goTo])
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(MEMORIES_STORAGE_KEY, JSON.stringify(memories))
-    } catch {
-      return
-    }
-  }, [memories])
+  const openCraft = useCallback((id) => {
+    goTo('crafts')
+    setCraftId(id)
+  }, [goTo])
 
-  useEffect(() => {
-    const tracked = ['overview', 'archive', 'atlas', 'chronicles', 'crafts', 'timeline']
-
-    const onScroll = () => {
-      if (Date.now() < navLockRef.current) return
-      const marker = window.scrollY + window.innerHeight * 0.34
-      let current = 'overview'
-
-      for (const id of tracked) {
-        const el = document.getElementById(id)
-        if (!el) continue
-        const top = el.getBoundingClientRect().top + window.scrollY
-        if (top <= marker) {
-          current = id
-        }
-      }
-
-      setActiveSection(current)
-    }
-
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [])
-
-  const handleNavigate = useCallback((id) => {
-    navLockRef.current = Date.now() + 900
-    setActiveSection(id)
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }, [])
-
-  const handleOpenChronicle = useCallback((chronicleId) => {
-    navLockRef.current = Date.now() + 900
-    setActiveSection('chronicles')
-    const el = document.getElementById(chronicleId)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }, [])
-
-  const handleOpenCraft = useCallback((craftId) => {
-    navLockRef.current = Date.now() + 900
-    setActiveSection('crafts')
-    const el = document.getElementById('crafts')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-    setSelectedCraftId(craftId)
-  }, [])
-
-  const handleToggleSave = useCallback((id) => {
-    setSavedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    )
-  }, [])
-
-  const handleAddMemory = useCallback((entry) => {
+  const addMemory = useCallback((entry) => {
     setMemories((prev) => [entry, ...prev])
-  }, [])
+  }, [setMemories])
 
-  const handleDeleteMemory = useCallback((id) => {
-    setMemories((prev) => prev.filter((entry) => entry.id !== id))
-    setSavedIds((prev) => prev.filter((item) => item !== id))
-  }, [])
+  const removeMemory = useCallback((id) => {
+    setMemories((prev) => prev.filter((item) => item.id !== id))
+    dropSaved(id)
+  }, [setMemories, dropSaved])
 
   const savedItems = useMemo(() => {
-    const memoryRecords = memories.map((entry) => ({
-      id: entry.id,
-      catalogId: entry.category.toUpperCase(),
-      title: entry.name,
-      subtitle: entry.text.slice(0, 96) + (entry.text.length > 96 ? '...' : ''),
-      coordinates: entry.district,
-      targetSection: 'memories',
+    const memoryItems = memories.map((item) => ({
+      id: item.id,
+      catalogId: item.category.toUpperCase(),
+      title: item.name,
+      subtitle: item.text.length > 96 ? `${item.text.slice(0, 96)}...` : item.text,
+      coordinates: item.district,
+      target: 'memories',
     }))
-    return [...ARCHIVE_PILLARS, ...CHRONICLES, ...CRAFTS_ARCHIVE, ...memoryRecords].filter(
-      (entry) => savedIds.includes(entry.id),
+    return [...PILLARS, ...CHRONICLES, ...CRAFTS, ...memoryItems].filter((item) =>
+      savedIds.includes(item.id),
     )
   }, [savedIds, memories])
 
@@ -158,47 +64,44 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-[100svh] bg-[#F5F0E6] text-[#231F1A]">
         <Navbar
-          activeSection={activeSection}
-          onNavigate={handleNavigate}
+          activeId={activeId}
+          onNav={goTo}
           savedCount={savedItems.length}
           onOpenSaved={() => setSavedOpen(true)}
           onOpenSubmit={() => setSubmitOpen(true)}
         />
 
         <main>
-          <Hero onNavigate={handleNavigate} />
-          <PillarsSection savedIds={savedIds} onToggleSave={handleToggleSave} />
-          <HeritageMap
-            onOpenChronicle={handleOpenChronicle}
-            onOpenCraft={handleOpenCraft}
-          />
-          <ChroniclesSection savedIds={savedIds} onToggleSave={handleToggleSave} />
+          <Hero onNav={goTo} />
+          <PillarsSection savedIds={savedIds} toggleSave={toggleSave} />
+          <HeritageMap onOpenChronicle={openChronicle} onOpenCraft={openCraft} />
+          <ChroniclesSection savedIds={savedIds} toggleSave={toggleSave} />
           <CraftsSection
             savedIds={savedIds}
-            onToggleSave={handleToggleSave}
-            selectedCraftId={selectedCraftId}
-            onSelectCraft={setSelectedCraftId}
+            toggleSave={toggleSave}
+            craftId={craftId}
+            onSelectCraft={setCraftId}
           />
           <TimelineSection />
           <QuizCard />
           <MemoryWall
             memories={memories}
-            onAddMemory={handleAddMemory}
-            onDeleteMemory={handleDeleteMemory}
+            onAdd={addMemory}
+            onDelete={removeMemory}
             savedIds={savedIds}
-            onToggleSave={handleToggleSave}
+            toggleSave={toggleSave}
             onOpenSaved={() => setSavedOpen(true)}
           />
         </main>
 
-        <Footer onNavigate={handleNavigate} />
+        <Footer onNav={goTo} />
 
         <SavedDrawer
           open={savedOpen}
           onClose={() => setSavedOpen(false)}
-          savedPillars={savedItems}
-          onRemove={handleToggleSave}
-          onNavigate={handleNavigate}
+          items={savedItems}
+          onRemove={toggleSave}
+          onNav={goTo}
         />
 
         <SubmitStoryModal open={submitOpen} onClose={() => setSubmitOpen(false)} />
@@ -206,3 +109,5 @@ export default function App() {
     </MotionConfig>
   )
 }
+
+export default App

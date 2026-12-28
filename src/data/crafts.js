@@ -1,0 +1,236 @@
+export const CRAFT_TABS = [
+  'All',
+  'Crafts',
+  'Folklore',
+  'Performing Arts',
+  'Heritage Sites',
+]
+
+export const STATUS_LABELS = {
+  Protected: 'PROTECTED',
+  Endangered: 'ENDANGERED',
+  Thriving: 'LIVING',
+}
+
+export const CRAFTS = [
+  {
+    id: 'crf-masks',
+    catalogId: 'LV-ARC-101',
+    title: 'Ambalangoda Kolam & Sanni Masks',
+    subtitle: 'Carved kaduru timber faces of satire & healing',
+    category: 'Performing Arts',
+    filters: ['Performing Arts', 'Crafts', 'Heritage Sites'],
+    district: 'Ambalangoda, Galle',
+    coordinates: '06.2355° N, 80.0538° E',
+    status: 'Protected',
+    image: '/images/masks.jpg',
+    imageAlt: 'Traditional carved Kolam and Sanni wooden masks from Ambalangoda, Sri Lanka',
+    motif: 'masks',
+    era: '18th C. — Living',
+    history:
+      'Born along Sri Lanka’s southern coast, Ambalangoda’s master carvers shape lightweight kaduru wood into expressive Kolam theater personas and eighteen classical Sanni masks used in night-long Daha Ata Sanniya healing rituals that blend folk comedy, drumming, and psychological catharsis.',
+    steps: [
+      {
+        step: '01',
+        title: 'Seasoning Kaduru Timber',
+        detail:
+          'Soft Vel-Kaduru logs from marshland trees are felled, split, and smoked over low hearth fires for weeks until insect-resistant and featherlight for dancers.',
+      },
+      {
+        step: '02',
+        title: 'Chisel & Expression Carving',
+        detail:
+          'Artisans hollow the interior to fit the performer’s brow before carving flared nostrils, tiered cobra hoods, and bold fangs dictated by ancestral verse proportions.',
+      },
+      {
+        step: '03',
+        title: 'Mineral Pigment & Lacquer Seal',
+        detail:
+          'Natural ochres, charcoal soot, cinnabar reds, and lime whites are layered with fine brushes and sealed under dummala tree resin for luminous firelit sheen.',
+      },
+    ],
+    target: 'crafts',
+  },
+  {
+    id: 'crf-dumbara',
+    catalogId: 'LV-ARC-102',
+    title: 'Dumbara Rata Weaving',
+    subtitle: 'Geometric cotton looms from the Knuckles foothills',
+    category: 'Crafts',
+    filters: ['Crafts', 'Heritage Sites'],
+    district: 'Pathadumbara, Kandy',
+    coordinates: '07.3195° N, 80.6922° E',
+    status: 'Endangered',
+    image: '/images/dumbara.jpg',
+    imageAlt: 'Close-up of colorful geometric threads stretched across a traditional Sri Lankan wooden handloom',
+    motif: 'dumbara',
+    era: '16th C. — Present',
+    history:
+      'Once reserved for Kandyan royal courts and ceremonial temple hangings, Dumbara Rata textiles are woven exclusively with hand-manipulated wooden pick-up sticks instead of jacquard punch cards, producing crisp stepped motifs of swans, trees, lotus wheels, and guardian lions.',
+    steps: [
+      {
+        step: '01',
+        title: 'Hana Fiber & Cotton Dyeing',
+        detail:
+          'Threads of unbleached cotton or wild agave hana fiber are steeped in decoctions of tree bark, jackwood shavings, and indigo leaves for muted earthy tones.',
+      },
+      {
+        step: '02',
+        title: 'Geometric Warp Tensioning',
+        detail:
+          'Weavers string taut monochrome warps onto a timber pit loom, spacing every thread precisely by eye to lock the symmetry of the finished band.',
+      },
+      {
+        step: '03',
+        title: 'Hand-Picked Motif Insertion',
+        detail:
+          'Using a slender kadiya picking stick, supplementary weft threads are woven across individual warp groups line by line to build relief-like geometric icons.',
+      },
+    ],
+    target: 'crafts',
+  },
+  {
+    id: 'crf-laksha',
+    catalogId: 'LV-ARC-103',
+    title: 'Kandyan Laksha (Lacquerware)',
+    subtitle: 'Fingernail-drawn lac threads gleaming over lathe wood',
+    category: 'Crafts',
+    filters: ['Crafts'],
+    district: 'Hapuvida, Matale',
+    coordinates: '07.4675° N, 80.6234° E',
+    status: 'Endangered',
+    motif: 'laksha',
+    era: '14th C. — Present',
+    history:
+      'Centuries-old workshops in Hapuvida preserve two distinct Kandyan Laksha methods: lathe-turned banding (pattal) and delicate fingernail inlay (niyapotha weda). Crimson, saffron, obsidian black, and emerald resin from the keppetiya lac insect transform ceremonial staffs, bowls, and sesatha fans into jewel-like relics.',
+    steps: [
+      {
+        step: '01',
+        title: 'Harvesting & Refining Resin',
+        detail:
+          'Raw stick-lac collected from rain-tree twigs is washed, warmed over glowing coals, and pounded with natural mineral pigments into pliable glossy ribbons.',
+      },
+      {
+        step: '02',
+        title: 'Lathe Bonding & Heat Polish',
+        detail:
+          'As a seasoned timber vessel spins on a bow lathe, artisans press lac sticks against the surface so friction heat fuses flawless concentric bands.',
+      },
+      {
+        step: '03',
+        title: 'Niyapotha Filigree Detailing',
+        detail:
+          'Heated hair-thin threads of yellow and gold lac are laid directly across warm black bases and nipped cleanly with a sharp thumbnail to draw liyawela vines.',
+      },
+    ],
+    target: 'crafts',
+  },
+  {
+    id: 'crf-beeralu',
+    catalogId: 'LV-ARC-104',
+    title: 'Beeralu Lace Making',
+    subtitle: 'Rhythmic coastal bobbin lace woven by hand',
+    category: 'Crafts',
+    filters: ['Crafts'],
+    district: 'Weligama, Matara',
+    coordinates: '05.9750° N, 80.4297° E',
+    status: 'Thriving',
+    motif: 'beeralu',
+    era: '16th C. — Living',
+    history:
+      'Introduced through early Indian Ocean maritime contact and adapted over generations by women across Weligama and Galle, Beeralu bobbin lace transforms fine cotton thread into airy floral scallops echoing island seashells, jasmine blossoms, and rippling southern tides.',
+    steps: [
+      {
+        step: '01',
+        title: 'Pinning the Parchment Grid',
+        detail:
+          'A pricked paper pattern is mounted across a firm cylindrical kapok pillow while dozens of turned wooden bobbins (beeralu) are wound evenly with cotton thread.',
+      },
+      {
+        step: '02',
+        title: 'Crossing & Twisting Bobbins',
+        detail:
+          'Moving pairs swiftly in rhythmic arcs, makers twist and cross threads around brass guide pins, creating unmistakable soft wooden clinks along coastal verandahs.',
+      },
+      {
+        step: '03',
+        title: 'Release & Edge Finishing',
+        detail:
+          'Once a lace length completes its repeat, pins are shifted forward carefully to preserve open tension before laundering and pressing the delicate trim.',
+      },
+    ],
+    target: 'crafts',
+  },
+  {
+    id: 'crf-brass',
+    catalogId: 'LV-ARC-105',
+    title: 'Traditional Brass Casting',
+    subtitle: 'Lost-wax oil lamps, trays & temple bells',
+    category: 'Crafts',
+    filters: ['Crafts', 'Heritage Sites'],
+    district: 'Pilimatalawa, Kandy',
+    coordinates: '07.2662° N, 80.5625° E',
+    status: 'Thriving',
+    motif: 'brass',
+    era: '15th C. — Living',
+    history:
+      'Along the historic foundry road of Pilimatalawa, metalworking guilds cast Sri Lanka’s iconic hanging oil lamps (pahana), ceremonial trays, temple finials, and bell-metal vessels using lost-wax molding unchanged for half a millennium, pairing tactile weight with engraved lotus scrollwork.',
+    steps: [
+      {
+        step: '01',
+        title: 'Beeswax Model Sculpting',
+        detail:
+          'Artisans hand-roll pure beeswax into roosters, lotus petals, and lamp stems over a clay core before incising fine borders with heated iron styluses.',
+      },
+      {
+        step: '02',
+        title: 'Clay Investment & Pour',
+        detail:
+          'Repeated slips of river clay and rice husk encase the model. Firing melts out the wax, leaving a hollow chamber filled instantly with molten copper-zinc alloy.',
+      },
+      {
+        step: '03',
+        title: 'Chiseling & Mirror Burnish',
+        detail:
+          'After cooling, the clay shell is cracked open, casting sprues are filed flush, and deep chasing chisels sharpen the brass surface to a warm antique luster.',
+      },
+    ],
+    target: 'crafts',
+  },
+  {
+    id: 'crf-mahasona',
+    catalogId: 'LV-ARC-106',
+    title: 'Mahasona & Yakkha Folklore',
+    subtitle: 'Mythic nocturnal guardians & Thovil oral verse',
+    category: 'Folklore',
+    filters: ['Folklore', 'Performing Arts'],
+    district: 'Southern & Sabaragamuwa',
+    coordinates: '06.0535° N, 80.2210° E',
+    status: 'Protected',
+    motif: 'folklore',
+    era: 'Ancient Oral Canon',
+    history:
+      'Rooted in pre-Buddhist island cosmology, Sri Lanka’s Yakkha ballads portray Mahasona—the towering cemetery spirit crowned with a bear’s head—as a figure woven into Mahason Samayama healing ceremonies, warning communities against solitude at dusk while turning fear into shared rhythm and dramatic verse.',
+    steps: [
+      {
+        step: '01',
+        title: 'Gathering the Village Arena',
+        detail:
+          'Woven coconut-leaf arches (vidiya) enclose a lantern-lit courtyard where families gather from sunset until dawn, grounding the ritual in collective presence.',
+      },
+      {
+        step: '02',
+        title: 'Invocation & Yak Bera Cycles',
+        detail:
+          'Low-country drum ensembles escalate through accelerating tala cycles as the edura chants rhythmic kavi poetry narrating Mahasona’s legendary origins and duel with Gotaimbara.',
+      },
+      {
+        step: '03',
+        title: 'Symbolic Release at Dawn',
+        detail:
+          'Before first light, masked dancers enact the spirit’s banishment through fiery resin flashes and comic banter, restoring equilibrium to both patient and audience.',
+      },
+    ],
+    target: 'crafts',
+  },
+]

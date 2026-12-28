@@ -8,6 +8,7 @@
   --muted: #6B6255;
   --terracotta: #A84A2F;
   --brass: #9A7B4F;
+  --brass-light: #C9A875;
   --rule: #D8CEBD;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -51,13 +52,13 @@
   }
 
   ::selection {
-    background-color: #A84A2F;
-    color: #F5F0E6;
+    background-color: var(--terracotta);
+    color: var(--bg-ivory);
   }
 
   ::-moz-selection {
-    background-color: #A84A2F;
-    color: #F5F0E6;
+    background-color: var(--terracotta);
+    color: var(--bg-ivory);
   }
 
   ::-webkit-scrollbar {
@@ -66,16 +67,163 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #F5F0E6;
+    background: var(--bg-ivory);
   }
 
   ::-webkit-scrollbar-thumb {
     background: #C9BBA4;
-    border: 2px solid #F5F0E6;
+    border: 2px solid var(--bg-ivory);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #A84A2F;
+    background: var(--terracotta);
+  }
+}
+
+@layer components {
+  .vault-rule {
+    border-color: var(--rule);
+  }
+
+  .vault-card {
+    border: 1px solid var(--rule);
+    background-color: var(--bg-ivory);
+  }
+
+  .vault-card-dark {
+    border: 1px solid rgba(216, 206, 189, 0.2);
+    background-color: var(--bg-basalt);
+  }
+
+  .vault-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--bg-basalt);
+    color: var(--bg-ivory);
+    padding: 0.625rem 1.5rem;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .vault-btn:hover {
+    background-color: var(--terracotta);
+  }
+
+  .vault-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 0.625rem 1.25rem;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+
+  .vault-btn-outline:hover {
+    background-color: var(--bg-basalt);
+    color: var(--bg-ivory);
+  }
+
+  .vault-btn-dark-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    border: 1px solid rgba(216, 206, 189, 0.35);
+    color: var(--bg-ivory);
+    padding: 0.625rem 1.25rem;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+
+  .vault-btn-dark-outline:hover {
+    border-color: var(--bg-ivory);
+    background-color: var(--bg-ivory);
+    color: var(--bg-basalt);
+  }
+
+  .vault-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+  }
+
+  .vault-icon-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .vault-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--brass);
+  }
+
+  .vault-input {
+    width: 100%;
+    border: 1px solid var(--rule);
+    background-color: var(--bg-ivory);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--ink);
+  }
+
+  .vault-input::placeholder {
+    color: rgba(107, 98, 85, 0.55);
+  }
+
+  .vault-input:focus {
+    outline: none;
+    border-color: var(--terracotta);
+  }
+
+  .vault-tab {
+    position: relative;
+    padding-bottom: 0.75rem;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    transition: color 200ms ease;
+  }
+
+  .vault-tab:hover,
+  .vault-tab.is-active {
+    color: var(--ink);
+  }
+
+  .vault-tab-dark {
+    position: relative;
+    padding-bottom: 0.75rem;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(216, 206, 189, 0.55);
+    transition: color 200ms ease;
+  }
+
+  .vault-tab-dark:hover,
+  .vault-tab-dark.is-active {
+    color: var(--bg-ivory);
   }
 }
 
@@ -89,10 +237,6 @@
 
 .font-mono-tech {
   font-family: var(--font-mono);
-}
-
-.editorial-rule-x {
-  border-color: var(--rule);
 }
 
 .marquee-mask {

@@ -1,13 +1,13 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Bookmark } from 'lucide-react'
-import { ARCHIVE_PILLARS, MARQUEE_TEXT } from '../data/archiveData'
+import { MARQUEE_TEXT, PILLARS } from '../data/nav'
 
-export default function PillarsSection({ savedIds, onToggleSave }) {
-  const repeated = `${MARQUEE_TEXT}${MARQUEE_TEXT}${MARQUEE_TEXT}`
+function PillarsSection({ savedIds, toggleSave }) {
+  const ticker = `${MARQUEE_TEXT}${MARQUEE_TEXT}${MARQUEE_TEXT}`
 
   return (
     <section className="bg-[#F5F0E6] text-[#231F1A]">
-      <div className="overflow-hidden border-y border-[#D8CEBD] bg-[#ECE4D4] py-4">
+      <div className="vault-rule overflow-hidden border-y bg-[#ECE4D4] py-4">
         <div className="marquee-mask w-full overflow-hidden">
           <motion.div
             animate={{ x: ['0%', '-50%'] }}
@@ -15,13 +15,13 @@ export default function PillarsSection({ savedIds, onToggleSave }) {
             className="flex w-max whitespace-nowrap"
           >
             <span className="font-display pr-2 text-lg font-medium uppercase tracking-[0.2em] text-[#231F1A]/80 sm:text-xl">
-              {repeated}
+              {ticker}
             </span>
             <span
               className="font-display pr-2 text-lg font-medium uppercase tracking-[0.2em] text-[#231F1A]/80 sm:text-xl"
               aria-hidden="true"
             >
-              {repeated}
+              {ticker}
             </span>
           </motion.div>
         </div>
@@ -30,9 +30,7 @@ export default function PillarsSection({ savedIds, onToggleSave }) {
       <div id="archive" className="mx-auto max-w-[1380px] scroll-mt-24 px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-              Index / Three Curatorial Pillars
-            </p>
+            <p className="vault-label text-[10.5px]">Index / Three Curatorial Pillars</p>
             <h2 className="font-display mt-3 text-[clamp(2.25rem,4.2vw,3.5rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#231F1A]">
               Foundations of the Collection
             </h2>
@@ -43,13 +41,13 @@ export default function PillarsSection({ savedIds, onToggleSave }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 divide-y divide-[#D8CEBD] border-y border-[#D8CEBD] md:grid-cols-3 md:divide-x md:divide-y-0">
-          {ARCHIVE_PILLARS.map((pillar, idx) => {
-            const saved = savedIds.includes(pillar.id)
+        <div className="vault-rule grid grid-cols-1 divide-y divide-[#D8CEBD] border-y md:grid-cols-3 md:divide-x md:divide-y-0">
+          {PILLARS.map((item, idx) => {
+            const isSaved = savedIds.includes(item.id)
             return (
               <motion.article
-                id={`pillar-${pillar.id}`}
-                key={pillar.id}
+                id={`pillar-${item.id}`}
+                key={item.id}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
@@ -58,55 +56,53 @@ export default function PillarsSection({ savedIds, onToggleSave }) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.18em] text-[#9A7B4F]">
-                      {pillar.catalogId}
+                    <span className="vault-label text-[10.5px] tracking-[0.18em]">
+                      {item.catalogId}
                     </span>
                     <button
                       type="button"
-                      onClick={() => onToggleSave(pillar.id)}
-                      className={`inline-flex items-center gap-1.5 text-[10.5px] font-mono-tech uppercase tracking-[0.14em] transition-colors ${
-                        saved ? 'text-[#A84A2F]' : 'text-[#6B6255] hover:text-[#231F1A]'
+                      onClick={() => toggleSave(item.id)}
+                      className={`font-mono-tech inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] transition-colors ${
+                        isSaved ? 'text-[#A84A2F]' : 'text-[#6B6255] hover:text-[#231F1A]'
                       }`}
                       aria-label={
-                        saved ? `Remove ${pillar.title} from saved items` : `Save ${pillar.title}`
+                        isSaved ? `Remove ${item.title} from saved items` : `Save ${item.title}`
                       }
                     >
-                      <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
-                      <span>{saved ? 'Saved' : 'Save'}</span>
+                      <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
+                      <span>{isSaved ? 'Saved' : 'Save'}</span>
                     </button>
                   </div>
 
-                  {pillar.image && (
-                    <div className="mt-5 aspect-[16/10] w-full overflow-hidden border border-[#D8CEBD] bg-[#ECE4D4]">
-                      <img
-                        src={pillar.image}
-                        alt={pillar.imageAlt || pillar.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                    </div>
-                  )}
+                  <div className="vault-rule mt-5 aspect-[16/10] w-full overflow-hidden border bg-[#ECE4D4]">
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </div>
 
                   <h3 className="font-display mt-6 text-[28px] font-medium leading-[1.12] tracking-[-0.015em] text-[#231F1A]">
-                    {pillar.title}
+                    {item.title}
                   </h3>
-                  <p className="mt-1.5 font-serif-editorial text-lg italic text-[#9A7B4F]">
-                    {pillar.subtitle}
+                  <p className="font-serif-editorial mt-1.5 text-lg italic text-[#9A7B4F]">
+                    {item.subtitle}
                   </p>
                   <p className="mt-4 text-[14px] leading-[1.68] text-[#6B6255]">
-                    {pillar.description}
+                    {item.description}
                   </p>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between border-t border-[#D8CEBD] pt-4">
+                <div className="vault-rule mt-8 flex items-center justify-between border-t pt-4">
                   <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#6B6255]">
-                    {pillar.coordinates}
+                    {item.coordinates}
                   </span>
                   <a
-                    href={`#${pillar.targetSection}`}
+                    href={`#${item.target}`}
                     className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#231F1A] transition-colors group-hover:text-[#A84A2F]"
                   >
-                    <span>{pillar.recordCount}</span>
+                    <span>{item.recordCount}</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </a>
                 </div>
@@ -118,3 +114,5 @@ export default function PillarsSection({ savedIds, onToggleSave }) {
     </section>
   )
 }
+
+export default PillarsSection

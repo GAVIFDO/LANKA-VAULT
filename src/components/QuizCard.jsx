@@ -1,61 +1,50 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
 import { useState } from 'react'
-import { QUIZ_QUESTIONS } from '../data/archiveData'
+import { QUIZ, getRank } from '../data/quiz'
 
-function getRank(score, total) {
-  if (score === total) return 'Vault Keeper'
-  if (score >= total - 1) return 'Senior Archivist'
-  if (score >= 3) return 'Field Scholar'
-  return 'Curious Pilgrim'
-}
-
-export default function QuizCard() {
+function QuizCard() {
   const [step, setStep] = useState(0)
-  const [selectedOption, setSelectedOption] = useState(null)
+  const [picked, setPicked] = useState(null)
   const [score, setScore] = useState(0)
-  const [completed, setCompleted] = useState(false)
+  const [done, setDone] = useState(false)
 
-  const current = QUIZ_QUESTIONS[step]
-  const total = QUIZ_QUESTIONS.length
-  const answered = selectedOption !== null
-  const isCorrect = selectedOption === current.correctIndex
+  const q = QUIZ[step]
+  const total = QUIZ.length
+  const answered = picked !== null
+  const correct = picked === q.correctIndex
 
-  const handleSelect = (idx) => {
+  const choose = (idx) => {
     if (answered) return
-    setSelectedOption(idx)
-    if (idx === current.correctIndex) {
-      setScore((prev) => prev + 1)
-    }
+    setPicked(idx)
+    if (idx === q.correctIndex) setScore((n) => n + 1)
   }
 
-  const handleNext = () => {
+  const next = () => {
     if (step + 1 >= total) {
-      setCompleted(true)
+      setDone(true)
     } else {
-      setStep((prev) => prev + 1)
-      setSelectedOption(null)
+      setStep((n) => n + 1)
+      setPicked(null)
     }
   }
 
-  const handleReplay = () => {
+  const replay = () => {
     setStep(0)
-    setSelectedOption(null)
+    setPicked(null)
     setScore(0)
-    setCompleted(false)
+    setDone(false)
   }
 
   return (
     <section
       id="quiz"
-      className="border-t border-[#D8CEBD] bg-[#F5F0E6] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-24 lg:px-12"
+      className="vault-rule border-t bg-[#F5F0E6] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-24 lg:px-12"
     >
-      <div className="mx-auto max-w-3xl border border-[#D8CEBD] bg-[#ECE4D4] p-6 sm:p-10">
+      <div className="vault-rule mx-auto max-w-3xl border bg-[#ECE4D4] p-6 sm:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9BBA4] pb-5">
           <div>
-            <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-              Heritage Knowledge Check · 05 Questions
-            </p>
+            <p className="vault-label">Heritage Knowledge Check · 05 Questions</p>
             <h2 className="font-display mt-1.5 text-3xl font-normal text-[#231F1A]">
               Archive Reading Card
             </h2>
@@ -69,15 +58,13 @@ export default function QuizCard() {
         <div className="mt-5 h-[2px] w-full bg-[#D8CEBD]">
           <motion.div
             className="h-full origin-left bg-[#9A7B4F]"
-            animate={{
-              width: `${((completed ? total : step + (answered ? 1 : 0)) / total) * 100}%`,
-            }}
+            animate={{ width: `${((done ? total : step + (answered ? 1 : 0)) / total) * 100}%` }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           />
         </div>
 
         <AnimatePresence mode="wait">
-          {completed ? (
+          {done ? (
             <motion.div
               key="summary"
               initial={{ opacity: 0, y: 12 }}
@@ -85,9 +72,7 @@ export default function QuizCard() {
               exit={{ opacity: 0, y: -10 }}
               className="py-10 text-center"
             >
-              <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.22em] text-[#9A7B4F]">
-                Classification · {getRank(score, total)}
-              </p>
+              <p className="vault-label text-[10.5px]">Classification · {getRank(score, total)}</p>
               <h3 className="font-display mt-3 text-4xl font-normal text-[#231F1A]">
                 {score} of {total} Verified
               </h3>
@@ -96,18 +81,14 @@ export default function QuizCard() {
                   ? 'Commanding familiarity with Sri Lanka’s architectural dynasties, crafts, and annual ceremonies.'
                   : 'Revisit the Chronicles and Crafts Gallery plates above, then replay to verify your recall.'}
               </p>
-              <button
-                type="button"
-                onClick={handleReplay}
-                className="mt-8 inline-flex items-center gap-2 bg-[#1D1A16] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F0E6] transition-colors hover:bg-[#A84A2F]"
-              >
+              <button type="button" onClick={replay} className="vault-btn mt-8 py-3">
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Replay Quiz</span>
               </button>
             </motion.div>
           ) : (
             <motion.div
-              key={current.id}
+              key={q.id}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -116,30 +97,26 @@ export default function QuizCard() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px] uppercase tracking-[0.18em]">
                 <span className="text-[#6B6255]">
-                  Question 0{step + 1} / 0{total} · {current.catalog}
+                  Question 0{step + 1} / 0{total} · {q.catalog}
                 </span>
-                <span className="text-[#9A7B4F]">{current.topic}</span>
+                <span className="text-[#9A7B4F]">{q.topic}</span>
               </div>
 
               <h3 className="font-display mt-4 text-2xl font-medium leading-snug text-[#231F1A] sm:text-[30px]">
-                {current.question}
+                {q.question}
               </h3>
 
               <div className="mt-6 flex flex-col gap-2.5">
-                {current.options.map((opt, idx) => {
-                  const isPicked = selectedOption === idx
-                  const isRightOpt = idx === current.correctIndex
+                {q.options.map((opt, idx) => {
+                  const active = picked === idx
+                  const right = idx === q.correctIndex
 
-                  let styleClass =
+                  let cls =
                     'border-[#C9BBA4] bg-[#F5F0E6] text-[#231F1A] hover:border-[#A84A2F] hover:bg-[#A84A2F]/[0.06]'
                   if (answered) {
-                    if (isRightOpt) {
-                      styleClass = 'border-[#3B543E] bg-[#4E6B52]/12 text-[#233325]'
-                    } else if (isPicked) {
-                      styleClass = 'border-[#A84A2F] bg-[#A84A2F]/14 text-[#7C2F1A]'
-                    } else {
-                      styleClass = 'border-[#D8CEBD] bg-[#F5F0E6]/65 text-[#6B6255]/65'
-                    }
+                    if (right) cls = 'border-[#3B543E] bg-[#4E6B52]/12 text-[#233325]'
+                    else if (active) cls = 'border-[#A84A2F] bg-[#A84A2F]/14 text-[#7C2F1A]'
+                    else cls = 'border-[#D8CEBD] bg-[#F5F0E6]/65 text-[#6B6255]/65'
                   }
 
                   return (
@@ -147,8 +124,8 @@ export default function QuizCard() {
                       key={opt}
                       type="button"
                       disabled={answered}
-                      onClick={() => handleSelect(idx)}
-                      className={`flex w-full items-center justify-between gap-3 border px-4 py-3.5 text-left text-[14px] transition-colors ${styleClass}`}
+                      onClick={() => choose(idx)}
+                      className={`flex w-full items-center justify-between gap-3 border px-4 py-3.5 text-left text-[14px] transition-colors ${cls}`}
                     >
                       <span className="flex items-center gap-4">
                         <span className="font-mono-tech text-[10.5px] text-[#9A7B4F]">
@@ -156,10 +133,8 @@ export default function QuizCard() {
                         </span>
                         <span>{opt}</span>
                       </span>
-                      {answered && isRightOpt && (
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#3B543E]" />
-                      )}
-                      {answered && isPicked && !isRightOpt && (
+                      {answered && right && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#3B543E]" />}
+                      {answered && active && !right && (
                         <XCircle className="h-4 w-4 shrink-0 text-[#A84A2F]" />
                       )}
                     </button>
@@ -179,20 +154,16 @@ export default function QuizCard() {
                       <div>
                         <p
                           className={`font-mono-tech text-[10px] uppercase tracking-[0.18em] ${
-                            isCorrect ? 'text-[#3B543E]' : 'text-[#A84A2F]'
+                            correct ? 'text-[#3B543E]' : 'text-[#A84A2F]'
                           }`}
                         >
-                          {isCorrect ? 'Historical Note · Correct' : 'Historical Note'}
+                          {correct ? 'Historical Note · Correct' : 'Historical Note'}
                         </p>
                         <p className="mt-1 text-[13.5px] leading-relaxed text-[#231F1A]/85">
-                          {current.fact}
+                          {q.fact}
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={handleNext}
-                        className="inline-flex shrink-0 items-center justify-center gap-2 bg-[#1D1A16] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F0E6] transition-colors hover:bg-[#A84A2F]"
-                      >
+                      <button type="button" onClick={next} className="vault-btn shrink-0 px-5">
                         <span>{step + 1 === total ? 'Final Tally' : 'Next'}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
@@ -207,3 +178,5 @@ export default function QuizCard() {
     </section>
   )
 }
+
+export default QuizCard

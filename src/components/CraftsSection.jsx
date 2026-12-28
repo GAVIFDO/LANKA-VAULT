@@ -2,30 +2,22 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Bookmark, MapPin, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { CRAFTS_ARCHIVE, CRAFT_CATEGORIES } from '../data/archiveData'
+import { CRAFTS, CRAFT_TABS, STATUS_LABELS } from '../data/crafts'
 import { CraftMotif } from './HeritageMotifs'
 
-const STATUS_LABEL = {
-  Protected: 'PROTECTED',
-  Endangered: 'ENDANGERED',
-  Thriving: 'LIVING',
-}
-
-const DARK_STATUS_STYLES = {
+const DARK_STATUS = {
   Protected: 'border-[#C9A875]/45 text-[#C9A875]',
   Endangered: 'border-[#A84A2F]/65 text-[#D87556]',
   Thriving: 'border-[#8FAE92]/45 text-[#A9C4AB]',
 }
 
-const LIGHT_STATUS_STYLES = {
+const LIGHT_STATUS = {
   Protected: 'border-[#9A7B4F]/45 bg-[#9A7B4F]/10 text-[#765C36]',
   Endangered: 'border-[#A84A2F]/45 bg-[#A84A2F]/10 text-[#8F3A22]',
   Thriving: 'border-[#4E6B52]/40 bg-[#4E6B52]/10 text-[#3B543E]',
 }
 
-function CraftGalleryCard({ entry, saved, onToggleSave, onOpen }) {
-  const statusText = STATUS_LABEL[entry.status] || entry.status.toUpperCase()
-
+function CraftCard({ item, saved, toggleSave, onOpen }) {
   return (
     <motion.div
       layout
@@ -38,70 +30,70 @@ function CraftGalleryCard({ entry, saved, onToggleSave, onOpen }) {
       <article
         role="button"
         tabIndex={0}
-        onClick={() => onOpen(entry)}
+        onClick={() => onOpen(item.id)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault()
-            onOpen(entry)
+            onOpen(item.id)
           }
         }}
-        className="group flex h-full cursor-pointer flex-col justify-between border border-[#D8CEBD]/20 bg-[#1D1A16] p-5 text-left transition-colors hover:border-[#C9A875]/55 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A875]"
+        className="vault-card-dark group flex h-full cursor-pointer flex-col justify-between p-5 text-left transition-colors hover:border-[#C9A875]/55 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A875]"
       >
         <div>
           <div className="mb-4 flex items-center justify-between gap-2">
             <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#C9A875]">
-              {entry.catalogId}
+              {item.catalogId}
             </span>
             <div className="flex items-center gap-3">
               <span
                 className={`font-mono-tech border px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] ${
-                  DARK_STATUS_STYLES[entry.status] || DARK_STATUS_STYLES.Protected
+                  DARK_STATUS[item.status] || DARK_STATUS.Protected
                 }`}
               >
-                {statusText}
+                {STATUS_LABELS[item.status] || item.status.toUpperCase()}
               </span>
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation()
-                  onToggleSave(entry.id)
+                  toggleSave(item.id)
                 }}
                 className={`transition-colors ${
                   saved ? 'text-[#A84A2F]' : 'text-[#D8CEBD]/60 hover:text-[#F5F0E6]'
                 }`}
-                aria-label={saved ? `Remove ${entry.title} from saved items` : `Save ${entry.title}`}
+                aria-label={saved ? `Remove ${item.title} from saved items` : `Save ${item.title}`}
               >
                 <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
               </button>
             </div>
           </div>
 
-          {entry.image ? (
+          {item.image ? (
             <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D8CEBD]/20 bg-[#15120F]">
               <img
-                src={entry.image}
-                alt={entry.imageAlt || entry.title}
+                src={item.image}
+                alt={item.imageAlt}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </div>
           ) : (
-            <CraftMotif motif={entry.motif} dark />
+            <CraftMotif motif={item.motif} dark />
           )}
 
           <p className="font-mono-tech mt-5 text-[9.5px] uppercase tracking-[0.18em] text-[#D8CEBD]/60">
-            {entry.category}
+            {item.category}
           </p>
           <h3 className="font-display mt-1.5 text-[25px] font-normal leading-[1.14] tracking-[-0.015em] text-[#F5F0E6]">
-            {entry.title}
+            {item.title}
           </h3>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-[#D8CEBD]/70">{entry.subtitle}</p>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-[#D8CEBD]/70">{item.subtitle}</p>
         </div>
 
         <div className="mt-6 flex items-center justify-between border-t border-[#D8CEBD]/18 pt-4">
           <span className="font-mono-tech inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#C9A875]">
             <MapPin className="h-3 w-3 text-[#A84A2F]" />
-            {entry.district}
+            {item.district}
           </span>
           <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#F5F0E6] transition-colors group-hover:text-[#C9A875]">
             View Plate
@@ -113,19 +105,19 @@ function CraftGalleryCard({ entry, saved, onToggleSave, onOpen }) {
   )
 }
 
-function StoryReaderModal({ entry, saved, onToggleSave, onClose }) {
+function CraftModal({ item, saved, toggleSave, onClose }) {
   useEffect(() => {
-    if (!entry) return undefined
-    const onKeyDown = (e) => {
+    if (!item) return undefined
+    const onKey = (e) => {
       if (e.key === 'Escape') onClose()
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [entry, onClose])
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [item, onClose])
 
   return createPortal(
     <AnimatePresence>
-      {entry && (
+      {item && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
           role="dialog"
@@ -146,51 +138,45 @@ function StoryReaderModal({ entry, saved, onToggleSave, onClose }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 grid max-h-[90svh] w-full max-w-4xl grid-cols-1 overflow-y-auto border border-[#D8CEBD] bg-[#F5F0E6] text-[#231F1A] md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:overflow-hidden"
+            className="vault-card relative z-10 grid max-h-[90svh] w-full max-w-4xl grid-cols-1 overflow-y-auto text-[#231F1A] md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:overflow-hidden"
           >
-            <div className="relative border-b border-[#D8CEBD] bg-[#ECE4D4] md:border-b-0 md:border-r">
-              {entry.image ? (
+            <div className="vault-rule relative border-b bg-[#ECE4D4] md:border-b-0 md:border-r">
+              {item.image ? (
                 <div className="relative h-64 w-full md:h-full md:min-h-[520px]">
-                  <img
-                    src={entry.image}
-                    alt={entry.imageAlt || entry.title}
-                    className="h-full w-full object-cover"
-                  />
+                  <img src={item.image} alt={item.imageAlt} className="h-full w-full object-cover" />
                   <div
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/70 via-transparent to-transparent"
                     aria-hidden="true"
                   />
                   <div className="font-mono-tech absolute bottom-4 left-5 right-5 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#F5F0E6]">
-                    <span>{entry.district}</span>
-                    <span>{entry.era}</span>
+                    <span>{item.district}</span>
+                    <span>{item.era}</span>
                   </div>
                 </div>
               ) : (
                 <div className="h-64 md:h-full md:min-h-[520px]">
-                  <CraftMotif motif={entry.motif} tall />
+                  <CraftMotif motif={item.motif} tall />
                 </div>
               )}
             </div>
 
             <div className="flex max-h-[90svh] flex-col justify-between overflow-y-auto p-6 sm:p-9">
               <div>
-                <div className="flex items-start justify-between gap-4 border-b border-[#D8CEBD] pb-4">
+                <div className="vault-rule flex items-start justify-between gap-4 border-b pb-4">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-                      {entry.catalogId}
-                    </span>
+                    <span className="vault-label">{item.catalogId}</span>
                     <span
                       className={`font-mono-tech border px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] ${
-                        LIGHT_STATUS_STYLES[entry.status] || LIGHT_STATUS_STYLES.Protected
+                        LIGHT_STATUS[item.status] || LIGHT_STATUS.Protected
                       }`}
                     >
-                      {STATUS_LABEL[entry.status] || entry.status.toUpperCase()}
+                      {STATUS_LABELS[item.status] || item.status.toUpperCase()}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-[#D8CEBD] text-[#6B6255] transition-colors hover:border-[#231F1A] hover:text-[#231F1A]"
+                    className="vault-icon-btn h-8 w-8 shrink-0"
                     aria-label="Close modal"
                   >
                     <X className="h-4 w-4" />
@@ -201,22 +187,18 @@ function StoryReaderModal({ entry, saved, onToggleSave, onClose }) {
                   id="story-reader-title"
                   className="font-display mt-5 text-3xl font-normal leading-[1.08] tracking-[-0.015em] text-[#231F1A] sm:text-4xl"
                 >
-                  {entry.title}
+                  {item.title}
                 </h2>
                 <p className="font-mono-tech mt-2 text-[10px] uppercase tracking-[0.14em] text-[#6B6255]">
-                  {entry.district} · {entry.coordinates}
+                  {item.district} · {item.coordinates}
                 </p>
 
-                <p className="mt-5 text-[14px] leading-[1.72] text-[#231F1A]/85">
-                  {entry.history}
-                </p>
+                <p className="mt-5 text-[14px] leading-[1.72] text-[#231F1A]/85">{item.history}</p>
 
                 <div className="mt-7">
-                  <p className="font-mono-tech mb-3 text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-                    Three-Step Traditional Process
-                  </p>
-                  <div className="divide-y divide-[#D8CEBD] border-y border-[#D8CEBD]">
-                    {entry.steps.map((s) => (
+                  <p className="vault-label mb-3">Three-Step Traditional Process</p>
+                  <div className="vault-rule divide-y divide-[#D8CEBD] border-y">
+                    {item.steps.map((s) => (
                       <div key={s.step} className="flex gap-4 py-3.5">
                         <span className="font-mono-tech pt-0.5 text-[10.5px] text-[#A84A2F]">
                           {s.step}
@@ -238,12 +220,12 @@ function StoryReaderModal({ entry, saved, onToggleSave, onClose }) {
               <div className="mt-7 flex flex-wrap items-center justify-between gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => onToggleSave(entry.id)}
-                  className={`inline-flex items-center gap-2 border px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                  onClick={() => toggleSave(item.id)}
+                  className={
                     saved
-                      ? 'border-[#A84A2F] bg-[#A84A2F] text-[#F5F0E6]'
-                      : 'border-[#231F1A] text-[#231F1A] hover:bg-[#1D1A16] hover:text-[#F5F0E6]'
-                  }`}
+                      ? 'inline-flex items-center gap-2 border border-[#A84A2F] bg-[#A84A2F] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F0E6]'
+                      : 'vault-btn-outline'
+                  }
                 >
                   <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
                   <span>{saved ? 'Saved to Collection' : 'Bookmark Story'}</span>
@@ -265,41 +247,23 @@ function StoryReaderModal({ entry, saved, onToggleSave, onClose }) {
   )
 }
 
-export default function CraftsSection({
-  savedIds,
-  onToggleSave,
-  selectedCraftId,
-  onSelectCraft,
-}) {
-  const [activeCategory, setActiveCategory] = useState('All')
-  const [localSelectedId, setLocalSelectedId] = useState(null)
+function CraftsSection({ savedIds, toggleSave, craftId, onSelectCraft }) {
+  const [tab, setTab] = useState('All')
+  const [localId, setLocalId] = useState(null)
 
-  const effectiveSelectedId = selectedCraftId !== undefined ? selectedCraftId : localSelectedId
-  const selectedEntry = useMemo(
-    () => CRAFTS_ARCHIVE.find((item) => item.id === effectiveSelectedId) || null,
-    [effectiveSelectedId],
+  const currentId = craftId !== undefined ? craftId : localId
+  const activeItem = useMemo(
+    () => CRAFTS.find((c) => c.id === currentId) || null,
+    [currentId],
   )
 
-  const handleOpen = (entry) => {
-    if (onSelectCraft) {
-      onSelectCraft(entry.id)
-    } else {
-      setLocalSelectedId(entry.id)
-    }
-  }
+  const list = useMemo(
+    () => (tab === 'All' ? CRAFTS : CRAFTS.filter((c) => c.filters.includes(tab))),
+    [tab],
+  )
 
-  const handleClose = () => {
-    if (onSelectCraft) {
-      onSelectCraft(null)
-    } else {
-      setLocalSelectedId(null)
-    }
-  }
-
-  const filteredEntries = useMemo(() => {
-    if (activeCategory === 'All') return CRAFTS_ARCHIVE
-    return CRAFTS_ARCHIVE.filter((entry) => entry.filters.includes(activeCategory))
-  }, [activeCategory])
+  const openModal = (id) => (onSelectCraft ? onSelectCraft(id) : setLocalId(id))
+  const closeModal = () => (onSelectCraft ? onSelectCraft(null) : setLocalId(null))
 
   return (
     <section
@@ -327,21 +291,19 @@ export default function CraftsSection({
           role="tablist"
           aria-label="Filter crafts and folklore archive"
         >
-          {CRAFT_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category
+          {CRAFT_TABS.map((name) => {
+            const active = tab === name
             return (
               <button
-                key={category}
+                key={name}
                 type="button"
                 role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveCategory(category)}
-                className={`relative pb-3 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
-                  isActive ? 'text-[#F5F0E6]' : 'text-[#D8CEBD]/55 hover:text-[#F5F0E6]'
-                }`}
+                aria-selected={active}
+                onClick={() => setTab(name)}
+                className={`vault-tab-dark ${active ? 'is-active' : ''}`}
               >
-                {category}
-                {isActive && (
+                {name}
+                {active && (
                   <motion.span
                     layoutId="crafts-gallery-underline"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
@@ -353,30 +315,29 @@ export default function CraftsSection({
           })}
         </div>
 
-        <motion.div
-          layout
-          className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3"
-        >
+        <motion.div layout className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {filteredEntries.map((entry) => (
-              <CraftGalleryCard
-                key={entry.id}
-                entry={entry}
-                saved={savedIds.includes(entry.id)}
-                onToggleSave={onToggleSave}
-                onOpen={handleOpen}
+            {list.map((item) => (
+              <CraftCard
+                key={item.id}
+                item={item}
+                saved={savedIds.includes(item.id)}
+                toggleSave={toggleSave}
+                onOpen={openModal}
               />
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
 
-      <StoryReaderModal
-        entry={selectedEntry}
-        saved={selectedEntry ? savedIds.includes(selectedEntry.id) : false}
-        onToggleSave={onToggleSave}
-        onClose={handleClose}
+      <CraftModal
+        item={activeItem}
+        saved={activeItem ? savedIds.includes(activeItem.id) : false}
+        toggleSave={toggleSave}
+        onClose={closeModal}
       />
     </section>
   )
 }
+
+export default CraftsSection

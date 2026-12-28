@@ -51,11 +51,21 @@ src/
   index.css
   main.jsx
   data/
-    archiveData.js
+    crafts.js
+    memories.js
+    nav.js
+    quiz.js
+    sites.js
+    timeline.js
+  hooks/
+    useSaved.js
+    useScrollSpy.js
+    useStorage.js
   components/
     ChroniclesSection.jsx
     CraftsSection.jsx
     Footer.jsx
+    HeritageMap.jsx
     HeritageMotifs.jsx
     Hero.jsx
     MemoryWall.jsx

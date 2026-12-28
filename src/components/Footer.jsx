@@ -1,46 +1,28 @@
 import { ArrowUp, Check, Copy } from 'lucide-react'
 import { useState } from 'react'
+import { CONTACT, FOOTER_LINKS } from '../data/nav'
 
-const FOOTER_LINKS = [
-  { id: 'overview', label: 'Overview', href: '#overview' },
-  { id: 'archive', label: 'Archive', href: '#archive' },
-  { id: 'chronicles', label: 'Chronicles', href: '#chronicles' },
-  { id: 'crafts', label: 'Crafts', href: '#crafts' },
-  { id: 'timeline', label: 'Timeline', href: '#timeline' },
-  { id: 'memories', label: 'Memory Ledger', href: '#memories' },
-]
-
-const EMAIL_ADDRESS = 'imgavirufdo@gmail.com'
-const EMAIL_COMPOSE_URL =
-  'https://mail.google.com/mail/?view=cm&fs=1&to=imgavirufdo@gmail.com&su=LANKA%20VAULT%20Heritage%20Project'
-const WHATSAPP_URL = 'https://wa.me/94719537757'
-const INSTAGRAM_URL = 'https://www.instagram.com/gaviya_fdo/'
-
-export default function Footer({ onNavigate }) {
+function Footer({ onNav }) {
   const [copied, setCopied] = useState(false)
 
-  const handleCopyEmail = async () => {
+  const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(EMAIL_ADDRESS)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2200)
+      await navigator.clipboard.writeText(CONTACT.email)
     } catch {
-      const textarea = document.createElement('textarea')
-      textarea.value = EMAIL_ADDRESS
-      textarea.style.position = 'fixed'
-      textarea.style.opacity = '0'
-      document.body.appendChild(textarea)
-      textarea.select()
+      const area = document.createElement('textarea')
+      area.value = CONTACT.email
+      area.style.position = 'fixed'
+      area.style.opacity = '0'
+      document.body.appendChild(area)
+      area.select()
       document.execCommand('copy')
-      document.body.removeChild(textarea)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2200)
+      document.body.removeChild(area)
     }
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 2200)
   }
 
-  const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
   return (
     <footer className="border-t border-[#C9A875]/45 bg-[#1D1A16] text-[#F5F0E6]">
@@ -56,7 +38,7 @@ export default function Footer({ onNavigate }) {
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[12px] tracking-[0.12em]">
               <a
-                href={WHATSAPP_URL}
+                href={CONTACT.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border-b border-[#D8CEBD]/35 pb-0.5 uppercase text-[#F5F0E6] transition-colors hover:border-[#C9A875] hover:text-[#C9A875]"
@@ -66,7 +48,7 @@ export default function Footer({ onNavigate }) {
 
               <span className="inline-flex items-center gap-2.5">
                 <a
-                  href={EMAIL_COMPOSE_URL}
+                  href={CONTACT.emailUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="border-b border-[#D8CEBD]/35 pb-0.5 uppercase text-[#F5F0E6] transition-colors hover:border-[#C9A875] hover:text-[#C9A875]"
@@ -75,7 +57,7 @@ export default function Footer({ onNavigate }) {
                 </a>
                 <button
                   type="button"
-                  onClick={handleCopyEmail}
+                  onClick={copyEmail}
                   className={`font-mono-tech inline-flex items-center gap-1 border px-2 py-0.5 text-[9.5px] uppercase tracking-[0.14em] transition-colors ${
                     copied
                       ? 'border-[#8FAE92]/60 text-[#A9C4AB]'
@@ -98,7 +80,7 @@ export default function Footer({ onNavigate }) {
               </span>
 
               <a
-                href={INSTAGRAM_URL}
+                href={CONTACT.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border-b border-[#D8CEBD]/35 pb-0.5 uppercase text-[#F5F0E6] transition-colors hover:border-[#C9A875] hover:text-[#C9A875]"
@@ -113,17 +95,14 @@ export default function Footer({ onNavigate }) {
               <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C9A875]">
                 Contents
               </p>
-              <nav
-                className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 lg:justify-end"
-                aria-label="Footer"
-              >
+              <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 lg:justify-end" aria-label="Footer">
                 {FOOTER_LINKS.map((link) => (
                   <a
                     key={link.id}
                     href={link.href}
                     onClick={(e) => {
                       e.preventDefault()
-                      onNavigate(link.id)
+                      onNav(link.id)
                     }}
                     className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#D8CEBD]/75 transition-colors hover:text-[#F5F0E6]"
                   >
@@ -133,11 +112,7 @@ export default function Footer({ onNavigate }) {
               </nav>
             </div>
 
-            <button
-              type="button"
-              onClick={handleBackToTop}
-              className="group inline-flex items-center gap-2.5 border border-[#D8CEBD]/35 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F0E6] transition-colors hover:border-[#F5F0E6] hover:bg-[#F5F0E6] hover:text-[#1D1A16]"
-            >
+            <button type="button" onClick={scrollTop} className="vault-btn-dark-outline group">
               <span>Back to Top</span>
               <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
             </button>
@@ -156,3 +131,5 @@ export default function Footer({ onNavigate }) {
     </footer>
   )
 }
+
+export default Footer

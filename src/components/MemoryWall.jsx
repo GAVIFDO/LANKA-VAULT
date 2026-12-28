@@ -1,51 +1,31 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Bookmark, Heart, MapPin, Plus, Trash2 } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
-import { MEMORY_CATEGORIES } from '../data/archiveData'
+import { useMemo, useState } from 'react'
+import { MEMORY_TABS } from '../data/memories'
+import { useStorage } from '../hooks/useStorage'
 
-export default function MemoryWall({
-  memories,
-  onAddMemory,
-  onDeleteMemory,
-  savedIds,
-  onToggleSave,
-  onOpenSaved,
-}) {
-  const [votedIds, setVotedIds] = useState(() => {
-    try {
-      const raw = window.localStorage.getItem('lanka-vault-memory-votes-v1')
-      const parsed = raw ? JSON.parse(raw) : []
-      return Array.isArray(parsed) ? parsed : []
-    } catch {
-      return []
-    }
-  })
-  const [localVoteDeltas, setLocalVoteDeltas] = useState({})
-  const [activeCategory, setActiveCategory] = useState('All')
+const isArray = (v) => Array.isArray(v)
+
+function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSaved }) {
+  const [votedIds, setVotedIds] = useStorage('lanka-vault-memory-votes-v1', [], isArray)
+  const [voteDeltas, setVoteDeltas] = useState({})
+  const [tab, setTab] = useState('All')
   const [name, setName] = useState('')
   const [district, setDistrict] = useState('')
   const [category, setCategory] = useState('Family Memory')
   const [text, setText] = useState('')
-  const [submittedNotice, setSubmittedNotice] = useState(false)
+  const [notice, setNotice] = useState(false)
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem('lanka-vault-memory-votes-v1', JSON.stringify(votedIds))
-    } catch {
-      return
-    }
-  }, [votedIds])
+  const list = useMemo(
+    () => (tab === 'All' ? memories : memories.filter((item) => item.category === tab)),
+    [memories, tab],
+  )
 
-  const filteredMemories = useMemo(() => {
-    if (activeCategory === 'All') return memories
-    return memories.filter((item) => item.category === activeCategory)
-  }, [memories, activeCategory])
-
-  const handleSubmit = (e) => {
+  const onSubmit = (e) => {
     e.preventDefault()
     if (!name.trim() || !text.trim()) return
 
-    const newEntry = {
+    const item = {
       id: `mem-user-${Date.now()}`,
       name: name.trim(),
       district: district.trim() || 'Colombo',
@@ -56,25 +36,20 @@ export default function MemoryWall({
       isUser: true,
     }
 
-    onAddMemory(newEntry)
-    setVotedIds((prev) => (prev.includes(newEntry.id) ? prev : [...prev, newEntry.id]))
+    onAdd(item)
+    setVotedIds((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]))
     setName('')
     setDistrict('')
     setText('')
-    setActiveCategory('All')
-    setSubmittedNotice(true)
-    window.setTimeout(() => setSubmittedNotice(false), 3200)
+    setTab('All')
+    setNotice(true)
+    window.setTimeout(() => setNotice(false), 3200)
   }
 
-  const handleVote = (id) => {
-    const alreadyVoted = votedIds.includes(id)
-    setVotedIds((prev) =>
-      alreadyVoted ? prev.filter((item) => item !== id) : [...prev, id],
-    )
-    setLocalVoteDeltas((prev) => ({
-      ...prev,
-      [id]: (prev[id] || 0) + (alreadyVoted ? -1 : 1),
-    }))
+  const toggleVote = (id) => {
+    const voted = votedIds.includes(id)
+    setVotedIds((prev) => (voted ? prev.filter((item) => item !== id) : [...prev, id]))
+    setVoteDeltas((prev) => ({ ...prev, [id]: (prev[id] || 0) + (voted ? -1 : 1) }))
   }
 
   return (
@@ -91,19 +66,13 @@ export default function MemoryWall({
 
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-              Volume IV / Editorial Guestbook
-            </p>
+            <p className="vault-label text-[10.5px]">Volume IV / Editorial Guestbook</p>
             <h2 className="font-display mt-3 text-[clamp(2.4rem,4.5vw,3.7rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#231F1A]">
               Community <span className="italic text-[#A84A2F]">Memory Ledger</span>
             </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenSaved}
-            className="inline-flex w-fit items-center gap-2.5 border border-[#231F1A] bg-[#F5F0E6] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#231F1A] transition-colors hover:bg-[#1D1A16] hover:text-[#F5F0E6]"
-          >
+          <button type="button" onClick={onOpenSaved} className="vault-btn-outline w-fit bg-[#F5F0E6]">
             <Bookmark
               className={`h-3.5 w-3.5 ${savedIds.length > 0 ? 'fill-[#A84A2F] text-[#A84A2F]' : ''}`}
             />
@@ -112,13 +81,8 @@ export default function MemoryWall({
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
-          <form
-            onSubmit={handleSubmit}
-            className="h-fit border border-[#D8CEBD] bg-[#ECE4D4]/65 p-6 sm:p-7"
-          >
-            <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-              Inscribe an Entry
-            </p>
+          <form onSubmit={onSubmit} className="vault-rule h-fit border bg-[#ECE4D4]/65 p-6 sm:p-7">
+            <p className="vault-label">Inscribe an Entry</p>
             <h3 className="font-display mt-1.5 text-2xl font-medium text-[#231F1A]">
               Preserve a Memory
             </h3>
@@ -133,7 +97,7 @@ export default function MemoryWall({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Kavindi Silva"
-                  className="w-full border border-[#D8CEBD] bg-[#F5F0E6] px-3.5 py-2.5 text-sm text-[#231F1A] placeholder:text-[#6B6255]/55 focus:border-[#A84A2F] focus:outline-none"
+                  className="vault-input"
                 />
               </div>
 
@@ -147,7 +111,7 @@ export default function MemoryWall({
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                     placeholder="Kandy"
-                    className="w-full border border-[#D8CEBD] bg-[#F5F0E6] px-3.5 py-2.5 text-sm text-[#231F1A] placeholder:text-[#6B6255]/55 focus:border-[#A84A2F] focus:outline-none"
+                    className="vault-input"
                   />
                 </div>
                 <div>
@@ -157,7 +121,7 @@ export default function MemoryWall({
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full border border-[#D8CEBD] bg-[#F5F0E6] px-3 py-2.5 text-sm text-[#231F1A] focus:border-[#A84A2F] focus:outline-none"
+                    className="vault-input"
                   >
                     <option value="Family Memory">Family Memory</option>
                     <option value="Folklore">Folklore</option>
@@ -177,20 +141,17 @@ export default function MemoryWall({
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Share a short family ritual, village proverb, or memory passed down at home..."
-                  className="w-full resize-none border border-[#D8CEBD] bg-[#F5F0E6] px-3.5 py-2.5 text-sm text-[#231F1A] placeholder:text-[#6B6255]/55 focus:border-[#A84A2F] focus:outline-none"
+                  className="vault-input resize-none"
                 />
               </div>
 
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 bg-[#1D1A16] px-5 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F0E6] transition-colors hover:bg-[#A84A2F]"
-              >
+              <button type="submit" className="vault-btn w-full py-3">
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add to Ledger</span>
               </button>
 
               <AnimatePresence>
-                {submittedNotice && (
+                {notice && (
                   <motion.p
                     initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -206,25 +167,23 @@ export default function MemoryWall({
 
           <div>
             <div
-              className="mb-7 flex flex-wrap items-center gap-6 border-b border-[#D8CEBD]"
+              className="vault-rule mb-7 flex flex-wrap items-center gap-6 border-b"
               role="tablist"
               aria-label="Filter community memories"
             >
-              {MEMORY_CATEGORIES.map((cat) => {
-                const isActive = activeCategory === cat
+              {MEMORY_TABS.map((cat) => {
+                const active = tab === cat
                 return (
                   <button
                     key={cat}
                     type="button"
                     role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`relative pb-3 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
-                      isActive ? 'text-[#231F1A]' : 'text-[#6B6255] hover:text-[#231F1A]'
-                    }`}
+                    aria-selected={active}
+                    onClick={() => setTab(cat)}
+                    className={`vault-tab ${active ? 'is-active' : ''}`}
                   >
                     {cat}
-                    {isActive && (
+                    {active && (
                       <motion.span
                         layoutId="memory-ledger-underline"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
@@ -238,77 +197,77 @@ export default function MemoryWall({
 
             <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <AnimatePresence mode="popLayout">
-                {filteredMemories.map((entry) => {
-                  const hasVoted = votedIds.includes(entry.id)
-                  const isSaved = savedIds.includes(entry.id)
-                  const voteCount = Math.max(0, entry.votes + (localVoteDeltas[entry.id] || 0))
+                {list.map((item) => {
+                  const voted = votedIds.includes(item.id)
+                  const saved = savedIds.includes(item.id)
+                  const votes = Math.max(0, item.votes + (voteDeltas[item.id] || 0))
                   return (
                     <motion.article
                       layout
-                      key={entry.id}
+                      key={item.id}
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.25 }}
-                      className="flex flex-col justify-between border border-[#D8CEBD] bg-[#ECE4D4]/38 p-6"
+                      className="vault-rule flex flex-col justify-between border bg-[#ECE4D4]/38 p-6"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3 font-mono-tech text-[10px] uppercase tracking-[0.14em]">
-                          <span className="text-[#9A7B4F]">{entry.category}</span>
-                          <span className="text-[#6B6255]">{entry.createdAt}</span>
+                          <span className="text-[#9A7B4F]">{item.category}</span>
+                          <span className="text-[#6B6255]">{item.createdAt}</span>
                         </div>
                         <p className="font-serif-editorial mt-4 text-[21px] italic leading-[1.48] text-[#231F1A]">
-                          “{entry.text}”
+                          “{item.text}”
                         </p>
                       </div>
 
-                      <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#D8CEBD] pt-4">
+                      <div className="vault-rule mt-6 flex items-center justify-between gap-3 border-t pt-4">
                         <div>
-                          <p className="text-sm font-medium text-[#231F1A]">{entry.name}</p>
+                          <p className="text-sm font-medium text-[#231F1A]">{item.name}</p>
                           <p className="font-mono-tech mt-0.5 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.12em] text-[#6B6255]">
                             <MapPin className="h-3 w-3 text-[#9A7B4F]" />
-                            {entry.district}
+                            {item.district}
                           </p>
                         </div>
 
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
-                            onClick={() => handleVote(entry.id)}
+                            onClick={() => toggleVote(item.id)}
                             className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] transition-colors ${
-                              hasVoted
+                              voted
                                 ? 'border-[#A84A2F] bg-[#A84A2F]/10 text-[#A84A2F]'
                                 : 'border-[#D8CEBD] text-[#6B6255] hover:border-[#231F1A] hover:text-[#231F1A]'
                             }`}
-                            aria-label={`Upvote memory by ${entry.name}`}
+                            aria-label={`Upvote memory by ${item.name}`}
                           >
-                            <Heart className={`h-3 w-3 ${hasVoted ? 'fill-current' : ''}`} />
-                            <span className="font-mono-tech text-[10px]">{voteCount}</span>
+                            <Heart className={`h-3 w-3 ${voted ? 'fill-current' : ''}`} />
+                            <span className="font-mono-tech text-[10px]">{votes}</span>
                           </button>
 
                           <button
                             type="button"
-                            onClick={() => onToggleSave(entry.id)}
-                            className={`inline-flex h-7 w-7 items-center justify-center border transition-colors ${
-                              isSaved
-                                ? 'border-[#A84A2F] bg-[#A84A2F]/10 text-[#A84A2F]'
-                                : 'border-[#D8CEBD] text-[#6B6255] hover:border-[#231F1A] hover:text-[#231F1A]'
+                            onClick={() => toggleSave(item.id)}
+                            className={`h-7 w-7 ${
+                              saved
+                                ? 'inline-flex items-center justify-center border border-[#A84A2F] bg-[#A84A2F]/10 text-[#A84A2F]'
+                                : 'vault-icon-btn'
                             }`}
                             aria-label={
-                              isSaved
-                                ? `Remove memory by ${entry.name} from saved collection`
-                                : `Bookmark memory by ${entry.name}`
+                              saved
+                                ? `Remove memory by ${item.name} from saved collection`
+                                : `Bookmark memory by ${item.name}`
                             }
                           >
-                            <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
+                            <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
                           </button>
 
-                          {entry.isUser && (
+                          {item.isUser && (
                             <button
                               type="button"
-                              onClick={() => onDeleteMemory(entry.id)}
-                              className="inline-flex h-7 w-7 items-center justify-center border border-[#D8CEBD] text-[#6B6255] transition-colors hover:border-[#A84A2F] hover:text-[#A84A2F]"
-                              aria-label={`Delete memory by ${entry.name}`}
+                              onClick={() => onDelete(item.id)}
+                              className="vault-icon-btn h-7 w-7 hover:border-[#A84A2F] hover:text-[#A84A2F]"
+                              aria-label={`Delete memory by ${item.name}`}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -326,3 +285,5 @@ export default function MemoryWall({
     </section>
   )
 }
+
+export default MemoryWall

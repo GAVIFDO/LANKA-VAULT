@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Bookmark, CheckCircle2, Trash2, X } from 'lucide-react'
 import { useState } from 'react'
 
-export function SavedDrawer({ open, onClose, savedPillars, onRemove, onNavigate }) {
+export function SavedDrawer({ open, onClose, items, onRemove, onNav }) {
   return (
     <AnimatePresence>
       {open && (
@@ -26,13 +26,11 @@ export function SavedDrawer({ open, onClose, savedPillars, onRemove, onNavigate 
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 34 }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#D8CEBD] bg-[#F5F0E6] p-6 text-[#231F1A]"
+            className="vault-rule relative z-10 flex h-full w-full max-w-md flex-col border-l bg-[#F5F0E6] p-6 text-[#231F1A]"
           >
-            <div className="flex items-start justify-between border-b border-[#D8CEBD] pb-5">
+            <div className="vault-rule flex items-start justify-between border-b pb-5">
               <div>
-                <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-                  Bookmarked Artifacts · {savedPillars.length}
-                </p>
+                <p className="vault-label">Bookmarked Artifacts · {items.length}</p>
                 <h2 className="font-display mt-1 text-3xl font-normal text-[#231F1A]">
                   Saved Collection
                 </h2>
@@ -40,7 +38,7 @@ export function SavedDrawer({ open, onClose, savedPillars, onRemove, onNavigate 
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-9 w-9 items-center justify-center border border-[#D8CEBD] text-[#6B6255] transition-colors hover:border-[#231F1A] hover:text-[#231F1A]"
+                className="vault-icon-btn h-9 w-9"
                 aria-label="Close drawer"
               >
                 <X className="h-4 w-4" />
@@ -48,8 +46,8 @@ export function SavedDrawer({ open, onClose, savedPillars, onRemove, onNavigate 
             </div>
 
             <div className="mt-5 flex-1 divide-y divide-[#D8CEBD] overflow-y-auto pr-1">
-              {savedPillars.length === 0 ? (
-                <div className="flex flex-col items-center justify-center border border-dashed border-[#D8CEBD] px-6 py-16 text-center">
+              {items.length === 0 ? (
+                <div className="vault-rule flex flex-col items-center justify-center border border-dashed px-6 py-16 text-center">
                   <Bookmark className="h-6 w-6 text-[#9A7B4F]" />
                   <p className="font-display mt-4 text-2xl font-normal text-[#231F1A]">
                     Your collection is empty
@@ -60,12 +58,10 @@ export function SavedDrawer({ open, onClose, savedPillars, onRemove, onNavigate 
                   </p>
                 </div>
               ) : (
-                savedPillars.map((item) => (
+                items.map((item) => (
                   <div key={item.id} className="py-5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#9A7B4F]">
-                        {item.catalogId}
-                      </span>
+                      <span className="vault-label tracking-[0.18em]">{item.catalogId}</span>
                       <button
                         type="button"
                         onClick={() => onRemove(item.id)}
@@ -80,14 +76,12 @@ export function SavedDrawer({ open, onClose, savedPillars, onRemove, onNavigate 
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-[#6B6255]">{item.subtitle}</p>
                     <div className="mt-3 flex items-center justify-between">
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#9A7B4F]">
-                        {item.coordinates}
-                      </span>
+                      <span className="vault-label tracking-[0.12em]">{item.coordinates}</span>
                       <button
                         type="button"
                         onClick={() => {
                           onClose()
-                          onNavigate(item.targetSection || item.id)
+                          onNav(item.target || item.id)
                         }}
                         className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#231F1A] transition-colors hover:text-[#A84A2F]"
                       >
@@ -113,7 +107,7 @@ export function SubmitStoryModal({ open, onClose }) {
   const [notes, setNotes] = useState('')
   const [receipt, setReceipt] = useState('')
 
-  const resetAndClose = () => {
+  const reset = () => {
     setReceipt('')
     setTitle('')
     setRegion('')
@@ -121,11 +115,10 @@ export function SubmitStoryModal({ open, onClose }) {
     onClose()
   }
 
-  const handleSubmit = (e) => {
+  const onSubmit = (e) => {
     e.preventDefault()
     if (!title.trim() || !notes.trim()) return
-    const code = Math.floor(1000 + Math.random() * 9000)
-    setReceipt(`LV-SUB-${code}`)
+    setReceipt(`LV-SUB-${Math.floor(1000 + Math.random() * 9000)}`)
   }
 
   return (
@@ -143,7 +136,7 @@ export function SubmitStoryModal({ open, onClose }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={resetAndClose}
+            onClick={reset}
             className="absolute inset-0 bg-[#1D1A16]/70 backdrop-blur-[2px]"
           />
           <motion.div
@@ -151,21 +144,19 @@ export function SubmitStoryModal({ open, onClose }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-lg border border-[#D8CEBD] bg-[#F5F0E6] p-6 text-[#231F1A] sm:p-9"
+            className="vault-card relative z-10 w-full max-w-lg p-6 text-[#231F1A] sm:p-9"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#D8CEBD] pb-5">
+            <div className="vault-rule flex items-start justify-between gap-4 border-b pb-5">
               <div>
-                <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-                  Field Submission
-                </p>
+                <p className="vault-label">Field Submission</p>
                 <h2 className="font-display mt-1 text-3xl font-normal text-[#231F1A]">
                   Contribute a Record
                 </h2>
               </div>
               <button
                 type="button"
-                onClick={resetAndClose}
-                className="inline-flex h-9 w-9 items-center justify-center border border-[#D8CEBD] text-[#6B6255] transition-colors hover:border-[#231F1A] hover:text-[#231F1A]"
+                onClick={reset}
+                className="vault-icon-btn h-9 w-9"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -185,17 +176,13 @@ export function SubmitStoryModal({ open, onClose }) {
                   {receipt}
                 </p>
                 <div className="mt-8">
-                  <button
-                    type="button"
-                    onClick={resetAndClose}
-                    className="bg-[#1D1A16] px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F0E6] transition-colors hover:bg-[#A84A2F]"
-                  >
+                  <button type="button" onClick={reset} className="vault-btn">
                     Return to Archive
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <form onSubmit={onSubmit} className="mt-6 space-y-4">
                 <div>
                   <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#6B6255]">
                     Artifact or Story Title
@@ -205,7 +192,7 @@ export function SubmitStoryModal({ open, onClose }) {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Ambalangoda Kolam Carving Lineage"
-                    className="w-full border border-[#D8CEBD] bg-[#F5F0E6] px-3.5 py-2.5 text-sm text-[#231F1A] placeholder:text-[#6B6255]/55 focus:border-[#A84A2F] focus:outline-none"
+                    className="vault-input"
                   />
                 </div>
 
@@ -217,7 +204,7 @@ export function SubmitStoryModal({ open, onClose }) {
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full border border-[#D8CEBD] bg-[#F5F0E6] px-3.5 py-2.5 text-sm text-[#231F1A] focus:border-[#A84A2F] focus:outline-none"
+                      className="vault-input"
                     >
                       <option value="Monument">Historic Monument</option>
                       <option value="Craft">Traditional Craft</option>
@@ -233,7 +220,7 @@ export function SubmitStoryModal({ open, onClose }) {
                       value={region}
                       onChange={(e) => setRegion(e.target.value)}
                       placeholder="Central Province"
-                      className="w-full border border-[#D8CEBD] bg-[#F5F0E6] px-3.5 py-2.5 text-sm text-[#231F1A] placeholder:text-[#6B6255]/55 focus:border-[#A84A2F] focus:outline-none"
+                      className="vault-input"
                     />
                   </div>
                 </div>
@@ -248,22 +235,19 @@ export function SubmitStoryModal({ open, onClose }) {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Share provenance, family oral history, materials, or historical dates..."
-                    className="w-full resize-none border border-[#D8CEBD] bg-[#F5F0E6] px-3.5 py-2.5 text-sm text-[#231F1A] placeholder:text-[#6B6255]/55 focus:border-[#A84A2F] focus:outline-none"
+                    className="vault-input resize-none"
                   />
                 </div>
 
                 <div className="flex items-center justify-end gap-4 pt-2">
                   <button
                     type="button"
-                    onClick={resetAndClose}
+                    onClick={reset}
                     className="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-[#6B6255] transition-colors hover:text-[#231F1A]"
                   >
                     Cancel
                   </button>
-                  <button
-                    type="submit"
-                    className="bg-[#1D1A16] px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F0E6] transition-colors hover:bg-[#A84A2F]"
-                  >
+                  <button type="submit" className="vault-btn">
                     Submit Record
                   </button>
                 </div>

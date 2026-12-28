@@ -1,0 +1,50 @@
+export const MEMORY_TABS = [
+  'All',
+  'Family Memory',
+  'Folklore',
+  'Craft Guild',
+  'Festival',
+]
+
+export const SEED_MEMORIES = [
+  {
+    id: 'mem-seed-1',
+    name: 'Nadeesha Perera',
+    district: 'Kandy',
+    category: 'Festival',
+    text: 'My grandfather always placed a brass oil lamp on the verandah edge the moment distant Geta Bera drums echoed down from the Esala Perahera route, telling us every beat carried a century of hill-country stories.',
+    createdAt: '2026-08-14',
+    votes: 18,
+    isUser: false,
+  },
+  {
+    id: 'mem-seed-2',
+    name: 'Rohan Wijesekera',
+    district: 'Galle',
+    category: 'Craft Guild',
+    text: 'Walking through Weligama in the morning, you could still hear the wooden clink of Beeralu bobbins before seeing the lace pillow—three generations seated side by side under clay-tiled eaves.',
+    createdAt: '2026-09-02',
+    votes: 14,
+    isUser: false,
+  },
+  {
+    id: 'mem-seed-3',
+    name: 'Tharushi Fernando',
+    district: 'Matale',
+    category: 'Family Memory',
+    text: 'We climbed Sigiriya before sunrise after the October rains and watched ancient limestone water fountains quietly fill again along the garden pools while mist peeled off the lion paws.',
+    createdAt: '2026-10-11',
+    votes: 23,
+    isUser: false,
+  },
+  {
+    id: 'mem-seed-4',
+    name: 'Dinesh Jayawardena',
+    district: 'Anuradhapura',
+    category: 'Folklore',
+    text: 'Old tank caretakers near Tisa Wewa still name the wind directions before monsoon sowing, reciting short Sinhala harvest verses passed down without ever touching paper.',
+    createdAt: '2026-11-19',
+    votes: 11,
+    isUser: false,
+  },
+]

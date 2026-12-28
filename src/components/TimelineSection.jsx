@@ -1,14 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { MapPin } from 'lucide-react'
 import { useState } from 'react'
-import { REGION_DATA, REGION_KEYS, TIMELINE_ERAS } from '../data/archiveData'
+import { ERAS, REGIONS, REGION_NAMES } from '../data/timeline'
 
-export default function TimelineSection() {
-  const [activeEraId, setActiveEraId] = useState(TIMELINE_ERAS[0].id)
-  const [activeRegion, setActiveRegion] = useState(REGION_KEYS[0])
+function TimelineSection() {
+  const [eraId, setEraId] = useState(ERAS[0].id)
+  const [regionName, setRegionName] = useState(REGION_NAMES[0])
 
-  const activeEra = TIMELINE_ERAS.find((e) => e.id === activeEraId) || TIMELINE_ERAS[0]
-  const regionInfo = REGION_DATA[activeRegion]
+  const era = ERAS.find((item) => item.id === eraId) || ERAS[0]
+  const region = REGIONS[regionName]
 
   return (
     <section
@@ -16,11 +16,9 @@ export default function TimelineSection() {
       className="relative scroll-mt-20 bg-[#F5F0E6] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-28 lg:px-12"
     >
       <div className="mx-auto max-w-[1380px]">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#D8CEBD] pb-8 lg:flex-row lg:items-end">
+        <div className="vault-rule flex flex-col justify-between gap-6 border-b pb-8 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-              Volume III / Chronological Ledger
-            </p>
+            <p className="vault-label text-[10.5px]">Volume III / Chronological Ledger</p>
             <h2 className="font-display mt-3 text-[clamp(2.4rem,4.5vw,3.7rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#231F1A]">
               Archival <span className="italic text-[#A84A2F]">Timeline</span>
             </h2>
@@ -46,21 +44,21 @@ export default function TimelineSection() {
             role="tablist"
             aria-label="Heritage timeline eras"
           >
-            {TIMELINE_ERAS.map((era) => {
-              const isActive = era.id === activeEraId
+            {ERAS.map((item) => {
+              const active = item.id === eraId
               return (
                 <button
-                  key={era.id}
+                  key={item.id}
                   type="button"
                   role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveEraId(era.id)}
+                  aria-selected={active}
+                  onClick={() => setEraId(item.id)}
                   className="group relative flex items-start gap-4 text-left md:flex-col md:gap-4"
                 >
                   <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center bg-[#F5F0E6]">
                     <span
                       className={`h-2.5 w-2.5 rotate-45 border transition-colors ${
-                        isActive
+                        active
                           ? 'border-[#A84A2F] bg-[#A84A2F]'
                           : 'border-[#9A7B4F] bg-[#F5F0E6] group-hover:border-[#A84A2F] group-hover:bg-[#9A7B4F]/25'
                       }`}
@@ -68,14 +66,14 @@ export default function TimelineSection() {
                   </span>
                   <div className="border-b border-transparent pb-2 md:w-full md:border-b-0">
                     <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#9A7B4F]">
-                      {era.index} · {era.shortSpan}
+                      {item.num} · {item.shortSpan}
                     </p>
                     <p
                       className={`font-display mt-1 text-xl font-medium leading-snug transition-colors ${
-                        isActive ? 'text-[#231F1A]' : 'text-[#6B6255] group-hover:text-[#231F1A]'
+                        active ? 'text-[#231F1A]' : 'text-[#6B6255] group-hover:text-[#231F1A]'
                       }`}
                     >
-                      {era.label}
+                      {item.label}
                     </p>
                   </div>
                 </button>
@@ -84,10 +82,10 @@ export default function TimelineSection() {
           </div>
         </div>
 
-        <article className="mt-8 border border-[#D8CEBD] bg-[#F5F0E6]">
+        <article className="vault-card mt-8">
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeEra.id}
+              key={era.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -96,32 +94,30 @@ export default function TimelineSection() {
             >
               <div className="p-6 sm:p-9 lg:col-span-7 lg:p-11">
                 <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[10.5px] uppercase tracking-[0.18em]">
-                  <span className="text-[#A84A2F]">{activeEra.catalogId}</span>
+                  <span className="text-[#A84A2F]">{era.catalogId}</span>
                   <span className="text-[#D8CEBD]">|</span>
-                  <span className="text-[#9A7B4F]">{activeEra.span}</span>
+                  <span className="text-[#9A7B4F]">{era.span}</span>
                 </div>
 
                 <h3 className="font-display mt-4 text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#231F1A]">
-                  {activeEra.label}
+                  {era.label}
                 </h3>
                 <p className="mt-4 max-w-2xl text-[15px] leading-[1.74] text-[#6B6255]">
-                  {activeEra.summary}
+                  {era.summary}
                 </p>
 
-                <div className="mt-8 border-t border-[#D8CEBD] pt-6">
-                  <p className="font-mono-tech mb-3.5 text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-                    Cultural Highlights
-                  </p>
+                <div className="vault-rule mt-8 border-t pt-6">
+                  <p className="vault-label mb-3.5">Cultural Highlights</p>
                   <ul className="divide-y divide-[#D8CEBD]/70">
-                    {activeEra.breakthroughs.map((item, idx) => (
+                    {era.breakthroughs.map((text, idx) => (
                       <li
-                        key={item}
+                        key={text}
                         className="flex items-start gap-4 py-3 text-[14px] leading-relaxed text-[#231F1A]/85"
                       >
                         <span className="font-mono-tech pt-0.5 text-[10px] text-[#A84A2F]">
                           0{idx + 1}
                         </span>
-                        <span>{item}</span>
+                        <span>{text}</span>
                       </li>
                     ))}
                   </ul>
@@ -130,11 +126,9 @@ export default function TimelineSection() {
 
               <div className="flex flex-col justify-between bg-[#ECE4D4]/45 p-6 sm:p-9 lg:col-span-5 lg:p-10">
                 <div>
-                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-                    Key Monuments
-                  </p>
-                  <ul className="mt-4 divide-y divide-[#D8CEBD] border-y border-[#D8CEBD]">
-                    {activeEra.monuments.map((site) => (
+                  <p className="vault-label">Key Monuments</p>
+                  <ul className="vault-rule mt-4 divide-y divide-[#D8CEBD] border-y">
+                    {era.monuments.map((site) => (
                       <li
                         key={site}
                         className="flex items-center justify-between py-3 font-display text-xl text-[#231F1A]"
@@ -146,18 +140,18 @@ export default function TimelineSection() {
                   </ul>
                 </div>
 
-                <div className="mt-8 border border-[#D8CEBD] bg-[#F5F0E6] p-5">
+                <div className="vault-card mt-8 p-5">
                   <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.16em]">
                     <span className="text-[#6B6255]">Capital</span>
-                    <span className="text-[#231F1A]">{activeEra.capital}</span>
+                    <span className="text-[#231F1A]">{era.capital}</span>
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between border-t border-[#D8CEBD] pt-2.5 font-mono-tech text-[10px] uppercase tracking-[0.16em]">
+                  <div className="vault-rule mt-2.5 flex items-center justify-between border-t pt-2.5 font-mono-tech text-[10px] uppercase tracking-[0.16em]">
                     <span className="text-[#6B6255]">Region</span>
-                    <span className="text-[#231F1A]">{activeEra.region}</span>
+                    <span className="text-[#231F1A]">{era.region}</span>
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between border-t border-[#D8CEBD] pt-2.5 font-mono-tech text-[10px] uppercase tracking-[0.16em]">
+                  <div className="vault-rule mt-2.5 flex items-center justify-between border-t pt-2.5 font-mono-tech text-[10px] uppercase tracking-[0.16em]">
                     <span className="text-[#6B6255]">Coordinates</span>
-                    <span className="text-[#9A7B4F]">{activeEra.coordinates}</span>
+                    <span className="text-[#9A7B4F]">{era.coordinates}</span>
                   </div>
                 </div>
               </div>
@@ -166,11 +160,9 @@ export default function TimelineSection() {
         </article>
 
         <div className="mt-16">
-          <div className="flex flex-col justify-between gap-5 border-b border-[#D8CEBD] pb-4 md:flex-row md:items-end">
+          <div className="vault-rule flex flex-col justify-between gap-5 border-b pb-4 md:flex-row md:items-end">
             <div>
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A7B4F]">
-                Regional Index
-              </p>
+              <p className="vault-label">Regional Index</p>
               <h3 className="font-display mt-1 text-3xl font-normal text-[#231F1A]">
                 Sites &amp; Festivals by Province
               </h3>
@@ -181,21 +173,19 @@ export default function TimelineSection() {
               role="tablist"
               aria-label="Filter heritage sites by Sri Lankan region"
             >
-              {REGION_KEYS.map((region) => {
-                const isActive = activeRegion === region
+              {REGION_NAMES.map((name) => {
+                const active = regionName === name
                 return (
                   <button
-                    key={region}
+                    key={name}
                     type="button"
                     role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveRegion(region)}
-                    className={`relative pb-1 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
-                      isActive ? 'text-[#231F1A]' : 'text-[#6B6255] hover:text-[#231F1A]'
-                    }`}
+                    aria-selected={active}
+                    onClick={() => setRegionName(name)}
+                    className={`vault-tab pb-1 ${active ? 'is-active' : ''}`}
                   >
-                    {region}
-                    {isActive && (
+                    {name}
+                    {active && (
                       <motion.span
                         layoutId="region-ledger-underline"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
@@ -210,43 +200,34 @@ export default function TimelineSection() {
 
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeRegion}
+              key={regionName}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.24 }}
-              className="border-b border-[#D8CEBD]"
+              className="vault-rule border-b"
             >
               <div className="grid grid-cols-1 divide-y divide-[#D8CEBD] md:grid-cols-12 md:divide-x md:divide-y-0">
                 <div className="py-7 md:col-span-4 md:pr-8">
                   <p className="font-mono-tech inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-[#A84A2F]">
                     <MapPin className="h-3 w-3" />
-                    {activeRegion}
+                    {regionName}
                   </p>
                   <p className="font-mono-tech mt-1 text-[10px] uppercase tracking-[0.12em] text-[#9A7B4F]">
-                    {regionInfo.terrain}
+                    {region.terrain}
                   </p>
                   <p className="font-mono-tech mt-0.5 text-[10px] text-[#6B6255]">
-                    {regionInfo.coordinates}
+                    {region.coordinates}
                   </p>
-                  <p className="mt-4 text-[14px] leading-relaxed text-[#6B6255]">
-                    {regionInfo.summary}
-                  </p>
+                  <p className="mt-4 text-[14px] leading-relaxed text-[#6B6255]">{region.summary}</p>
                 </div>
 
                 <div className="py-7 md:col-span-4 md:px-8">
-                  <p className="font-mono-tech mb-4 text-[10px] uppercase tracking-[0.18em] text-[#9A7B4F]">
-                    Preserved Sites
-                  </p>
+                  <p className="vault-label mb-4">Preserved Sites</p>
                   <ul className="divide-y divide-[#D8CEBD]/70">
-                    {regionInfo.sites.map((site, i) => (
-                      <li
-                        key={site}
-                        className="flex items-center gap-3 py-2.5 text-[14px] text-[#231F1A]"
-                      >
-                        <span className="font-mono-tech text-[10px] text-[#9A7B4F]">
-                          0{i + 1}
-                        </span>
+                    {region.sites.map((site, idx) => (
+                      <li key={site} className="flex items-center gap-3 py-2.5 text-[14px] text-[#231F1A]">
+                        <span className="font-mono-tech text-[10px] text-[#9A7B4F]">0{idx + 1}</span>
                         <span>{site}</span>
                       </li>
                     ))}
@@ -254,18 +235,11 @@ export default function TimelineSection() {
                 </div>
 
                 <div className="py-7 md:col-span-4 md:pl-8">
-                  <p className="font-mono-tech mb-4 text-[10px] uppercase tracking-[0.18em] text-[#9A7B4F]">
-                    Annual Festivals &amp; Rituals
-                  </p>
+                  <p className="vault-label mb-4">Annual Festivals &amp; Rituals</p>
                   <ul className="divide-y divide-[#D8CEBD]/70">
-                    {regionInfo.festivals.map((fest, i) => (
-                      <li
-                        key={fest}
-                        className="flex items-center gap-3 py-2.5 text-[14px] text-[#231F1A]"
-                      >
-                        <span className="font-mono-tech text-[10px] text-[#A84A2F]">
-                          0{i + 1}
-                        </span>
+                    {region.festivals.map((fest, idx) => (
+                      <li key={fest} className="flex items-center gap-3 py-2.5 text-[14px] text-[#231F1A]">
+                        <span className="font-mono-tech text-[10px] text-[#A84A2F]">0{idx + 1}</span>
                         <span>{fest}</span>
                       </li>
                     ))}
@@ -279,3 +253,5 @@ export default function TimelineSection() {
     </section>
   )
 }
+
+export default TimelineSection
