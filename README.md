@@ -7,7 +7,7 @@ AI tools were used during development for generating documentation files (this R
 ## Overview
 
 - Project Name: LANKA VAULT (Digital Archive of Sri Lankan Cultural Heritage)
-- Live Site: YOUR_LIVE_VERCEL_URL
+- Live Site: https://lanka-vault.vercel.app/
 - GitHub Repository: https://github.com/GAVIFDO/LANKA-VAULT
 
 LANKA VAULT addresses the theme "Digital Preservation of Cultural Heritage" by gathering Sri Lankan historic monuments, traditional crafts, folklore, annual festivals, regional timelines, and bilingual terminology into a single structured web archive. Instead of presenting static entries, it pairs factual records and open-licensed photography with interactive reading, mapping, audio, search, and community contribution tools so younger readers and researchers can explore built and living traditions together.
