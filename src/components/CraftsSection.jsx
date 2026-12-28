@@ -1,17 +1,18 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Bookmark, MapPin, X } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CRAFTS, CRAFT_TABS, STATUS_DARK, STATUS_LABELS, STATUS_LIGHT } from '../data/crafts'
+import { useOverlay } from '../hooks/useOverlay'
 
 function CraftCard({ item, saved, toggleSave, onOpen }) {
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
-      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       className="h-full"
     >
       <article
@@ -24,7 +25,7 @@ function CraftCard({ item, saved, toggleSave, onOpen }) {
             onOpen(item.id)
           }
         }}
-        className="vault-card-dark group flex h-full cursor-pointer flex-col justify-between p-5 text-left transition-colors hover:border-[#C9A875]/55 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A875]"
+        className="vault-card-dark group flex h-full cursor-pointer flex-col justify-between p-5 text-left transition-colors hover:border-[#C9A875]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A875]"
       >
         <div>
           <div className="mb-4 flex items-center justify-between gap-2">
@@ -55,12 +56,13 @@ function CraftCard({ item, saved, toggleSave, onOpen }) {
             </div>
           </div>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D8CEBD]/20 bg-[#15120F]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#D8CEBD]/20 bg-[#15120F]">
             <img
               src={item.image}
               alt={item.imageAlt}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              decoding="async"
+              className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
             <div
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/55 via-transparent to-transparent"
@@ -68,13 +70,13 @@ function CraftCard({ item, saved, toggleSave, onOpen }) {
             />
           </div>
 
-          <p className="font-mono-tech mt-5 text-[9.5px] uppercase tracking-[0.18em] text-[#D8CEBD]/60">
+          <p className="font-mono-tech mt-5 text-[9.5px] uppercase tracking-[0.18em] text-[#D8CEBD]/75">
             {item.category}
           </p>
           <h3 className="font-display mt-1.5 text-[25px] font-normal leading-[1.14] tracking-[-0.015em] text-[#F5F0E6]">
             {item.title}
           </h3>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-[#D8CEBD]/70">{item.subtitle}</p>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-[#D8CEBD]/80">{item.subtitle}</p>
         </div>
 
         <div className="mt-6 flex items-center justify-between border-t border-[#D8CEBD]/18 pt-4">
@@ -93,14 +95,7 @@ function CraftCard({ item, saved, toggleSave, onOpen }) {
 }
 
 function CraftModal({ item, saved, toggleSave, onClose }) {
-  useEffect(() => {
-    if (!item) return undefined
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [item, onClose])
+  useOverlay(Boolean(item), onClose)
 
   return createPortal(
     <AnimatePresence>
@@ -128,11 +123,13 @@ function CraftModal({ item, saved, toggleSave, onClose }) {
             className="vault-card relative z-10 grid max-h-[90svh] w-full max-w-4xl grid-cols-1 overflow-y-auto text-[#231F1A] md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:overflow-hidden"
           >
             <div className="vault-rule relative border-b bg-[#15120F] md:border-b-0 md:border-r">
-              <div className="group relative h-64 w-full overflow-hidden md:h-full md:min-h-[520px]">
+              <div className="group relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:h-full md:min-h-[520px]">
                 <img
                   src={item.image}
                   alt={item.imageAlt}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/70 via-transparent to-transparent"
@@ -253,10 +250,16 @@ function CraftsSection({ savedIds, toggleSave, craftId, onSelectCraft }) {
   return (
     <section
       id="crafts"
-      className="relative scroll-mt-20 bg-[#1D1A16] px-5 py-20 text-[#F5F0E6] sm:px-8 sm:py-28 lg:px-12"
+      className="relative scroll-mt-20 bg-[#1D1A16] px-5 py-20 text-[#F5F0E6] sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
       <div className="mx-auto max-w-[1380px]">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+        >
           <div>
             <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.2em] text-[#C9A875]">
               Volume II / Living Crafts &amp; Folklore Gallery
@@ -265,11 +268,11 @@ function CraftsSection({ savedIds, toggleSave, craftId, onSelectCraft }) {
               Hands, Looms &amp; <span className="italic text-[#C9A875]">Oral Verse</span>
             </h2>
           </div>
-          <p className="max-w-md text-[14.5px] leading-relaxed text-[#D8CEBD]/75">
+          <p className="max-w-md text-[14.5px] leading-relaxed text-[#D8CEBD]/80">
             Six Sri Lankan craft guilds and folklore traditions. Filter by discipline and open
             any plate to read its history and three-step making process.
           </p>
-        </div>
+        </motion.div>
 
         <div
           className="mt-10 flex flex-wrap items-center gap-6 border-b border-[#D8CEBD]/20"
@@ -300,7 +303,14 @@ function CraftsSection({ savedIds, toggleSave, craftId, onSelectCraft }) {
           })}
         </div>
 
-        <motion.div layout className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          layout
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3"
+        >
           <AnimatePresence mode="popLayout">
             {list.map((item) => (
               <CraftCard

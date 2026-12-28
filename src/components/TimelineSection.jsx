@@ -13,10 +13,16 @@ function TimelineSection() {
   return (
     <section
       id="timeline"
-      className="relative scroll-mt-20 bg-[#F5F0E6] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-28 lg:px-12"
+      className="relative scroll-mt-20 bg-[#F5F0E6] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
       <div className="mx-auto max-w-[1380px]">
-        <div className="vault-rule flex flex-col justify-between gap-6 border-b pb-8 lg:flex-row lg:items-end">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="vault-rule flex flex-col justify-between gap-6 border-b pb-8 lg:flex-row lg:items-end"
+        >
           <div>
             <p className="vault-label text-[10.5px]">Volume III / Chronological Ledger</p>
             <h2 className="font-display mt-3 text-[clamp(2.4rem,4.5vw,3.7rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#231F1A]">
@@ -27,7 +33,7 @@ function TimelineSection() {
             Five periods from 377 BCE to the present, followed by a province-by-province list
             of preserved sites and annual festivals.
           </p>
-        </div>
+        </motion.div>
 
         <div className="relative mt-12">
           <div
@@ -65,7 +71,7 @@ function TimelineSection() {
                     />
                   </span>
                   <div className="border-b border-transparent pb-2 md:w-full md:border-b-0">
-                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#9A7B4F]">
+                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#7C6037]">
                       {item.num} · {item.shortSpan}
                     </p>
                     <p
@@ -82,7 +88,13 @@ function TimelineSection() {
           </div>
         </div>
 
-        <article className="vault-card mt-8">
+        <motion.article
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="vault-card mt-8"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={era.id}
@@ -96,7 +108,7 @@ function TimelineSection() {
                 <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[10.5px] uppercase tracking-[0.18em]">
                   <span className="text-[#A84A2F]">{era.catalogId}</span>
                   <span className="text-[#D8CEBD]">|</span>
-                  <span className="text-[#9A7B4F]">{era.span}</span>
+                  <span className="text-[#7C6037]">{era.span}</span>
                 </div>
 
                 <h3 className="font-display mt-4 text-[clamp(2.1rem,3.6vw,3rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#231F1A]">
@@ -132,7 +144,8 @@ function TimelineSection() {
                         src={era.image}
                         alt={era.imageAlt}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        decoding="async"
+                        className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
                       <div
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/45 via-transparent to-transparent"
@@ -141,7 +154,7 @@ function TimelineSection() {
                     </div>
                     <figcaption className="font-mono-tech mt-2 flex items-center justify-between text-[9.5px] uppercase tracking-[0.16em] text-[#6B6255]">
                       <span>Plate {era.num} · {era.capital}</span>
-                      <span className="text-[#9A7B4F]">{era.shortSpan}</span>
+                      <span className="text-[#7C6037]">{era.shortSpan}</span>
                     </figcaption>
                   </figure>
 
@@ -170,15 +183,21 @@ function TimelineSection() {
                   </div>
                   <div className="vault-rule mt-2.5 flex items-center justify-between border-t pt-2.5 font-mono-tech text-[10px] uppercase tracking-[0.16em]">
                     <span className="text-[#6B6255]">Coordinates</span>
-                    <span className="text-[#9A7B4F]">{era.coordinates}</span>
+                    <span className="text-[#7C6037]">{era.coordinates}</span>
                   </div>
                 </div>
               </div>
             </motion.div>
           </AnimatePresence>
-        </article>
+        </motion.article>
 
-        <div className="mt-16">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-16"
+        >
           <div className="vault-rule flex flex-col justify-between gap-5 border-b pb-4 md:flex-row md:items-end">
             <div>
               <p className="vault-label">Regional Index</p>
@@ -232,7 +251,7 @@ function TimelineSection() {
                     <MapPin className="h-3 w-3" />
                     {regionName}
                   </p>
-                  <p className="font-mono-tech mt-1 text-[10px] uppercase tracking-[0.12em] text-[#9A7B4F]">
+                  <p className="font-mono-tech mt-1 text-[10px] uppercase tracking-[0.12em] text-[#7C6037]">
                     {region.terrain}
                   </p>
                   <p className="font-mono-tech mt-0.5 text-[10px] text-[#6B6255]">
@@ -246,7 +265,7 @@ function TimelineSection() {
                   <ul className="divide-y divide-[#D8CEBD]/70">
                     {region.sites.map((site, idx) => (
                       <li key={site} className="flex items-center gap-3 py-2.5 text-[14px] text-[#231F1A]">
-                        <span className="font-mono-tech text-[10px] text-[#9A7B4F]">0{idx + 1}</span>
+                        <span className="font-mono-tech text-[10px] text-[#7C6037]">0{idx + 1}</span>
                         <span>{site}</span>
                       </li>
                     ))}
@@ -267,7 +286,7 @@ function TimelineSection() {
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

@@ -10,10 +10,10 @@ function Chapter({ item, idx, saved, toggleSave }) {
   return (
     <motion.article
       id={item.id}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className="vault-rule scroll-mt-20 border-t py-14 lg:py-20"
     >
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -23,18 +23,19 @@ function Chapter({ item, idx, saved, toggleSave }) {
               src={item.image}
               alt={item.imageAlt}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              decoding="async"
+              className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
             <div
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/45 via-transparent to-transparent"
               aria-hidden="true"
             />
           </div>
-          <figcaption className="font-mono-tech mt-3 flex items-center justify-between gap-4 text-[10px] uppercase tracking-[0.18em] text-[#6B6255]">
+          <figcaption className="font-mono-tech mt-3 flex flex-wrap items-center justify-between gap-4 text-[10px] uppercase tracking-[0.18em] text-[#6B6255]">
             <span>
               Fig. {item.num} · {item.district.toUpperCase()}
             </span>
-            <span className="text-[#9A7B4F]">
+            <span className="text-[#7C6037]">
               {item.metricLabel}: {item.metricValue}
             </span>
           </figcaption>
@@ -62,7 +63,7 @@ function Chapter({ item, idx, saved, toggleSave }) {
           <h3 className="font-display mt-5 text-[clamp(2.15rem,3.6vw,3.15rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#231F1A]">
             {item.title}
           </h3>
-          <p className="font-serif-editorial mt-2 text-xl italic text-[#9A7B4F]">{item.subtitle}</p>
+          <p className="font-serif-editorial mt-2 text-xl italic text-[#7C6037]">{item.subtitle}</p>
 
           <dl className="vault-rule mt-6 grid grid-cols-1 gap-3 border-y py-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             <div>
@@ -81,7 +82,7 @@ function Chapter({ item, idx, saved, toggleSave }) {
               <dt className="font-mono-tech text-[9.5px] uppercase tracking-[0.18em] text-[#6B6255]">
                 Coordinates
               </dt>
-              <dd className="font-mono-tech mt-0.5 text-[11px] text-[#9A7B4F]">{item.coordinates}</dd>
+              <dd className="font-mono-tech mt-0.5 text-[11px] text-[#7C6037]">{item.coordinates}</dd>
             </div>
           </dl>
 
@@ -140,10 +141,16 @@ function ChroniclesSection({ savedIds, toggleSave }) {
   return (
     <section
       id="chronicles"
-      className="scroll-mt-20 bg-[#F5F0E6] px-5 pb-12 pt-16 text-[#231F1A] sm:px-8 lg:px-12 lg:pb-20"
+      className="scroll-mt-20 bg-[#F5F0E6] px-5 pb-16 pt-20 text-[#231F1A] sm:px-8 sm:pb-20 sm:pt-24 lg:px-12 lg:pb-24 lg:pt-28"
     >
       <div className="mx-auto max-w-[1380px]">
-        <div className="mb-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-4 flex flex-col justify-between gap-6 md:flex-row md:items-end"
+        >
           <div>
             <p className="vault-label text-[10.5px]">Volume I / Heritage Chronicles</p>
             <h2 className="font-display mt-3 text-[clamp(2.4rem,4.5vw,3.7rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#231F1A]">
@@ -154,7 +161,7 @@ function ChroniclesSection({ savedIds, toggleSave }) {
             Four sites and traditions shown with dates, coordinates, and field notes. Switch
             each chapter between historical context and current conservation work.
           </p>
-        </div>
+        </motion.div>
 
         <div className="vault-rule mt-10 border-b">
           {CHRONICLES.map((item, idx) => (

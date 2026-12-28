@@ -67,6 +67,7 @@ src/
     sites.js
     timeline.js
   hooks/
+    useOverlay.js
     useSaved.js
     useScrollSpy.js
     useStorage.js

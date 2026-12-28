@@ -12,8 +12,8 @@ function Hero({ onNav }) {
   const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
 
   return (
-    <section id="overview" className="relative bg-[#F5F0E6] pt-[75.5px] text-[#231F1A]">
-      <div className="mx-auto max-w-[1380px] px-5 pb-12 pt-12 sm:px-8 sm:pt-16 lg:px-12 lg:pb-16 lg:pt-20">
+    <section id="overview" className="relative scroll-mt-20 bg-[#F5F0E6] pt-[75.5px] text-[#231F1A]">
+      <div className="mx-auto max-w-[1380px] px-5 pb-14 pt-12 sm:px-8 sm:pt-16 lg:px-12 lg:pb-16 lg:pt-20">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-16">
           <div className="flex flex-col items-start">
             <motion.p
@@ -77,17 +77,19 @@ function Hero({ onNav }) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full"
+            className="relative mx-auto w-full max-w-[490px] lg:ml-auto lg:mr-0"
           >
             <div className="relative pb-3 pr-3 sm:pb-4 sm:pr-4">
               <div
                 className="vault-rule pointer-events-none absolute bottom-0 left-3 right-0 top-3 border sm:left-4 sm:top-4"
                 aria-hidden="true"
               />
-              <div className="vault-rule relative aspect-[4/5] w-full overflow-hidden border bg-[#ECE4D4] lg:aspect-[5/6] lg:max-h-[600px]">
+              <div className="vault-rule relative aspect-[4/5] w-full overflow-hidden border bg-[#ECE4D4]">
                 <motion.img
                   src="/images/sigiriya.jpg"
                   alt="Sigiriya Rock Fortress rising above ancient water gardens in Sri Lanka"
+                  loading="eager"
+                  fetchPriority="high"
                   style={{ y: imgY }}
                   className="h-[112%] w-full -translate-y-[5%] object-cover object-center"
                 />
@@ -96,7 +98,7 @@ function Hero({ onNav }) {
 
             <figcaption className="font-mono-tech mt-3.5 flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.14em] text-[#6B6255]">
               <span>Plate 01 · Sigiriya Rock Fortress · 477 CE</span>
-              <span className="text-[#9A7B4F]">7.9570° N, 80.7603° E</span>
+              <span className="text-[#7C6037]">7.9570° N, 80.7603° E</span>
             </figcaption>
           </motion.figure>
         </div>

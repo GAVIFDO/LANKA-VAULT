@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { ArrowUp, Check, Copy } from 'lucide-react'
 import { useState } from 'react'
 import { CONTACT, FOOTER_LINKS } from '../data/nav'
@@ -26,7 +27,13 @@ function Footer({ onNav }) {
 
   return (
     <footer className="border-t border-[#C9A875]/45 bg-[#1D1A16] text-[#F5F0E6]">
-      <div className="mx-auto max-w-[1380px] px-5 pb-9 pt-16 sm:px-8 lg:px-12">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-[1380px] px-5 pb-10 pt-20 sm:px-8 sm:pt-24 lg:px-12"
+      >
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
           <div>
             <p className="font-display text-3xl font-medium uppercase tracking-[0.22em] text-[#F5F0E6]">
@@ -104,7 +111,7 @@ function Footer({ onNav }) {
                       e.preventDefault()
                       onNav(link.id)
                     }}
-                    className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#D8CEBD]/75 transition-colors hover:text-[#F5F0E6]"
+                    className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#D8CEBD]/80 transition-colors hover:text-[#F5F0E6]"
                   >
                     {link.label}
                   </a>
@@ -120,14 +127,14 @@ function Footer({ onNav }) {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-[#D8CEBD]/20 pt-6 text-center sm:flex-row sm:text-left">
-          <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-[#D8CEBD]/75">
+          <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-[#D8CEBD]/80">
             © 2026 LANKA VAULT
           </p>
-          <p className="text-[12px] text-[#D8CEBD]/80">
+          <p className="text-[12px] text-[#D8CEBD]/85">
             Designed &amp; Developed by Gaviru Fernando
           </p>
         </div>
-      </div>
+      </motion.div>
     </footer>
   )
 }

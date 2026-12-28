@@ -27,6 +27,22 @@ function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [menuOpen])
+
   const pick = (id) => {
     setMenuOpen(false)
     onNav(id)
@@ -40,17 +56,17 @@ function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit }) {
 
       <header
         className={`vault-rule fixed left-0 right-0 top-[1.5px] z-[65] border-b transition-colors duration-300 ${
-          scrolled ? 'bg-[#F5F0E6]/92 backdrop-blur-md' : 'bg-[#F5F0E6]'
+          scrolled || menuOpen ? 'bg-[#F5F0E6]/95 backdrop-blur-md' : 'bg-[#F5F0E6]'
         }`}
       >
-        <div className="mx-auto flex h-[74px] max-w-[1380px] items-center justify-between gap-2.5 px-4 sm:gap-6 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-[74px] max-w-[1380px] items-center justify-between gap-2.5 px-5 sm:gap-6 sm:px-8 lg:px-12">
           <a
             href="#overview"
             onClick={(e) => {
               e.preventDefault()
               pick('overview')
             }}
-            className="flex shrink-0 items-center gap-2.5 focus:outline-none sm:gap-3.5"
+            className="flex shrink-0 items-center gap-2.5 sm:gap-3.5"
           >
             <ArchMark />
             <span className="font-display text-[16px] font-medium uppercase tracking-[0.15em] text-[#231F1A] sm:text-[20px] sm:tracking-[0.22em]">
@@ -108,6 +124,7 @@ function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit }) {
               className="vault-icon-btn h-9 w-9 lg:hidden"
               aria-label="Toggle navigation menu"
               aria-expanded={menuOpen}
+              aria-controls="mobile-nav-menu"
             >
               {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -116,7 +133,9 @@ function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit }) {
 
         <AnimatePresence>
           {menuOpen && (
-            <motion.div
+            <motion.nav
+              id="mobile-nav-menu"
+              aria-label="Mobile"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
@@ -134,29 +153,39 @@ function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit }) {
                         e.preventDefault()
                         pick(link.id)
                       }}
-                      className={`flex items-center justify-between py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] ${
+                      className={`flex items-center justify-between py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors hover:text-[#A84A2F] ${
                         active ? 'text-[#A84A2F]' : 'text-[#231F1A]'
                       }`}
                     >
                       <span>{link.label}</span>
-                      {active && <span className="h-1.5 w-1.5 bg-[#A84A2F]" />}
+                      {active && <span className="h-1.5 w-1.5 bg-[#A84A2F]" aria-hidden="true" />}
                     </a>
                   )
                 })}
-                <div className="py-4 sm:hidden">
+                <div className="grid grid-cols-1 gap-2.5 py-4 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false)
+                      onOpenSaved()
+                    }}
+                    className="vault-btn-outline w-full border-[#C9BBA4] py-2.5 hover:border-[#231F1A]"
+                  >
+                    Saved ({savedCount})
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
                       setMenuOpen(false)
                       onOpenSubmit()
                     }}
-                    className="vault-btn-outline w-full py-2.5"
+                    className="vault-btn w-full py-2.5"
                   >
                     Contribute
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </motion.nav>
           )}
         </AnimatePresence>
       </header>

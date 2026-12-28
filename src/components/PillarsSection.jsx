@@ -27,8 +27,14 @@ function PillarsSection({ savedIds, toggleSave }) {
         </div>
       </div>
 
-      <div id="archive" className="mx-auto max-w-[1380px] scroll-mt-24 px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div id="archive" className="mx-auto max-w-[1380px] scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end"
+        >
           <div>
             <p className="vault-label text-[10.5px]">Index / Three Curatorial Pillars</p>
             <h2 className="font-display mt-3 text-[clamp(2.25rem,4.2vw,3.5rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#231F1A]">
@@ -39,7 +45,7 @@ function PillarsSection({ savedIds, toggleSave }) {
             Site dossiers, craft guild notes, and festival records organized by historical
             subject and district.
           </p>
-        </div>
+        </motion.div>
 
         <div className="vault-rule grid grid-cols-1 divide-y divide-[#D8CEBD] border-y md:grid-cols-3 md:divide-x md:divide-y-0">
           {PILLARS.map((item, idx) => {
@@ -50,7 +56,7 @@ function PillarsSection({ savedIds, toggleSave }) {
                 key={item.id}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.65, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="group flex flex-col justify-between py-8 md:px-8 md:py-10 first:md:pl-0 last:md:pr-0"
               >
@@ -79,7 +85,8 @@ function PillarsSection({ savedIds, toggleSave }) {
                       src={item.image}
                       alt={item.imageAlt}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                     <div
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/40 via-transparent to-transparent"
@@ -90,7 +97,7 @@ function PillarsSection({ savedIds, toggleSave }) {
                   <h3 className="font-display mt-6 text-[28px] font-medium leading-[1.12] tracking-[-0.015em] text-[#231F1A]">
                     {item.title}
                   </h3>
-                  <p className="font-serif-editorial mt-1.5 text-lg italic text-[#9A7B4F]">
+                  <p className="font-serif-editorial mt-1.5 text-lg italic text-[#7C6037]">
                     {item.subtitle}
                   </p>
                   <p className="mt-4 text-[14px] leading-[1.68] text-[#6B6255]">

@@ -39,9 +39,15 @@ function QuizCard() {
   return (
     <section
       id="quiz"
-      className="vault-rule border-t bg-[#F5F0E6] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-24 lg:px-12"
+      className="vault-rule scroll-mt-20 border-t bg-[#F5F0E6] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
-      <div className="vault-rule mx-auto max-w-3xl border bg-[#ECE4D4] p-6 sm:p-10">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="vault-rule mx-auto max-w-3xl border bg-[#ECE4D4] p-6 sm:p-10"
+      >
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9BBA4] pb-5">
           <div>
             <p className="vault-label">Heritage Knowledge Check · 05 Questions</p>
@@ -99,7 +105,7 @@ function QuizCard() {
                 <span className="text-[#6B6255]">
                   Question 0{step + 1} / 0{total} · {q.catalog}
                 </span>
-                <span className="text-[#9A7B4F]">{q.topic}</span>
+                <span className="text-[#7C6037]">{q.topic}</span>
               </div>
 
               <h3 className="font-display mt-4 text-2xl font-medium leading-snug text-[#231F1A] sm:text-[30px]">
@@ -128,7 +134,7 @@ function QuizCard() {
                       className={`flex w-full items-center justify-between gap-3 border px-4 py-3.5 text-left text-[14px] transition-colors ${cls}`}
                     >
                       <span className="flex items-center gap-4">
-                        <span className="font-mono-tech text-[10.5px] text-[#9A7B4F]">
+                        <span className="font-mono-tech text-[10.5px] text-[#7C6037]">
                           {String.fromCharCode(65 + idx)}
                         </span>
                         <span>{opt}</span>
@@ -174,7 +180,7 @@ function QuizCard() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </motion.div>
     </section>
   )
 }

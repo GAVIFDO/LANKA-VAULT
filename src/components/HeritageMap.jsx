@@ -180,10 +180,16 @@ function HeritageMap({ onOpenChronicle, onOpenCraft }) {
   return (
     <section
       id="atlas"
-      className="vault-rule scroll-mt-20 border-b bg-[#ECE4D4] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-24 lg:px-12"
+      className="vault-rule scroll-mt-20 border-b bg-[#ECE4D4] px-5 py-20 text-[#231F1A] sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
       <div className="mx-auto max-w-[1380px]">
-        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#C9BBA4] pb-8 lg:flex-row lg:items-end">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-10 flex flex-col justify-between gap-6 border-b border-[#C9BBA4] pb-8 lg:flex-row lg:items-end"
+        >
           <div>
             <p className="vault-label text-[10.5px]">Cartographic Survey / 3D Satellite Terrain</p>
             <h2 className="font-display mt-3 text-[clamp(2.35rem,4.4vw,3.6rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#231F1A]">
@@ -194,9 +200,15 @@ function HeritageMap({ onOpenChronicle, onOpenCraft }) {
             Satellite imagery over Sri Lanka’s elevation model, marking six monuments and
             craft hubs. Select a pin or list row to inspect the site.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-0">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-0"
+        >
           <aside className="order-2 flex flex-col border border-[#C9BBA4] bg-[#F5F0E6] lg:order-1 lg:col-span-3 lg:border-r-0">
             <div className="vault-rule flex items-center justify-between border-b px-5 py-3.5">
               <span className="vault-label inline-flex items-center gap-2">
@@ -225,7 +237,7 @@ function HeritageMap({ onOpenChronicle, onOpenCraft }) {
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`font-mono-tech text-[10px] uppercase tracking-[0.18em] ${
-                          active ? 'text-[#C9A875]' : 'text-[#9A7B4F]'
+                          active ? 'text-[#C9A875]' : 'text-[#7C6037]'
                         }`}
                       >
                         {item.num} · {item.type}
@@ -330,11 +342,13 @@ function HeritageMap({ onOpenChronicle, onOpenCraft }) {
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="group absolute bottom-3 left-3 right-3 z-20 max-w-[390px] border border-[#C9A875]/60 bg-[#F5F0E6]/95 text-[#231F1A] backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-auto"
                 >
-                  <div className="vault-rule relative h-32 w-full overflow-hidden border-b bg-[#1D1A16] sm:h-36">
+                  <div className="vault-rule relative aspect-[16/9] w-full overflow-hidden border-b bg-[#1D1A16]">
                     <img
                       src={site.image}
                       alt={site.imageAlt}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                     <div
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/75 via-[#1D1A16]/20 to-transparent"
@@ -364,7 +378,7 @@ function HeritageMap({ onOpenChronicle, onOpenCraft }) {
                         {site.district}
                       </span>
                       <span>·</span>
-                      <span className="text-[#9A7B4F]">{fmtCoords(site.lat, site.lng)}</span>
+                      <span className="text-[#7C6037]">{fmtCoords(site.lat, site.lng)}</span>
                     </p>
                     <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#6B6255]">
                       {site.summary}
@@ -395,7 +409,7 @@ function HeritageMap({ onOpenChronicle, onOpenCraft }) {
               )}
             </AnimatePresence>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

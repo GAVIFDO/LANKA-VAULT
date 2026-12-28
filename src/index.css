@@ -8,6 +8,7 @@
   --muted: #6B6255;
   --terracotta: #A84A2F;
   --brass: #9A7B4F;
+  --brass-text: #7C6037;
   --brass-light: #C9A875;
   --rule: #D8CEBD;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -77,6 +78,15 @@
 
   ::-webkit-scrollbar-thumb:hover {
     background: var(--terracotta);
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 1.5px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+
+  :where(#crafts, footer) :where(a, button, [tabindex]):focus-visible {
+    outline-color: var(--brass-light);
   }
 }
 
@@ -173,7 +183,7 @@
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    color: var(--brass);
+    color: var(--brass-text);
   }
 
   .vault-input {
@@ -183,15 +193,21 @@
     padding: 0.625rem 0.875rem;
     font-size: 0.875rem;
     color: var(--ink);
+    transition: border-color 180ms ease;
   }
 
   .vault-input::placeholder {
-    color: rgba(107, 98, 85, 0.55);
+    color: rgba(107, 98, 85, 0.72);
   }
 
   .vault-input:focus {
     outline: none;
     border-color: var(--terracotta);
+  }
+
+  .vault-input:focus-visible {
+    outline: 1.5px solid var(--terracotta);
+    outline-offset: 0;
   }
 
   .vault-tab {
@@ -217,7 +233,7 @@
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.18em;
-    color: rgba(216, 206, 189, 0.55);
+    color: rgba(216, 206, 189, 0.72);
     transition: color 200ms ease;
   }
 
@@ -264,6 +280,11 @@
 
 .lv-atlas-map .maplibregl-ctrl-group button:hover {
   background-color: #ECE4D4 !important;
+}
+
+.lv-atlas-map .maplibregl-ctrl-group button:focus-visible {
+  outline: 1.5px solid var(--terracotta) !important;
+  outline-offset: -2px !important;
 }
 
 .lv-atlas-map .maplibregl-ctrl-attrib {
@@ -319,10 +340,16 @@
 }
 
 .lv-pin:hover .lv-pin-head,
+.lv-pin:focus-visible .lv-pin-head,
 .lv-pin.is-active .lv-pin-head {
   transform: rotate(45deg) scale(1.18);
   background-color: #1D1A16;
   border-color: #F5F0E6;
+}
+
+.lv-pin:focus-visible {
+  outline: 1.5px solid #C9A875;
+  outline-offset: 6px;
 }
 
 .lv-pin.is-active .lv-pin-core {

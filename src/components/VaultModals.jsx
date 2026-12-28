@@ -1,8 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Bookmark, CheckCircle2, Trash2, X } from 'lucide-react'
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
+import { useOverlay } from '../hooks/useOverlay'
 
 export function SavedDrawer({ open, onClose, items, onRemove, onNav }) {
+  useOverlay(open, onClose)
+
   return (
     <AnimatePresence>
       {open && (
@@ -107,13 +110,15 @@ export function SubmitStoryModal({ open, onClose }) {
   const [notes, setNotes] = useState('')
   const [receipt, setReceipt] = useState('')
 
-  const reset = () => {
+  const reset = useCallback(() => {
     setReceipt('')
     setTitle('')
     setRegion('')
     setNotes('')
     onClose()
-  }
+  }, [onClose])
+
+  useOverlay(open, reset)
 
   const onSubmit = (e) => {
     e.preventDefault()
@@ -184,10 +189,14 @@ export function SubmitStoryModal({ open, onClose }) {
             ) : (
               <form onSubmit={onSubmit} className="mt-6 space-y-4">
                 <div>
-                  <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#6B6255]">
+                  <label
+                    htmlFor="submit-title"
+                    className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#6B6255]"
+                  >
                     Artifact or Story Title
                   </label>
                   <input
+                    id="submit-title"
                     required
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
@@ -198,10 +207,14 @@ export function SubmitStoryModal({ open, onClose }) {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#6B6255]">
+                    <label
+                      htmlFor="submit-category"
+                      className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#6B6255]"
+                    >
                       Collection
                     </label>
                     <select
+                      id="submit-category"
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
                       className="vault-input"
@@ -213,10 +226,14 @@ export function SubmitStoryModal({ open, onClose }) {
                     </select>
                   </div>
                   <div>
-                    <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#6B6255]">
+                    <label
+                      htmlFor="submit-region"
+                      className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#6B6255]"
+                    >
                       Province or Coordinates
                     </label>
                     <input
+                      id="submit-region"
                       value={region}
                       onChange={(e) => setRegion(e.target.value)}
                       placeholder="Central Province"
@@ -226,10 +243,14 @@ export function SubmitStoryModal({ open, onClose }) {
                 </div>
 
                 <div>
-                  <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#6B6255]">
+                  <label
+                    htmlFor="submit-notes"
+                    className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.18em] text-[#6B6255]"
+                  >
                     Archival Notes
                   </label>
                   <textarea
+                    id="submit-notes"
                     required
                     rows={4}
                     value={notes}

@@ -55,16 +55,22 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
   return (
     <section
       id="memories"
-      className="relative scroll-mt-20 bg-[#F5F0E6] px-5 pb-24 pt-12 text-[#231F1A] sm:px-8 lg:px-12 lg:pb-28"
+      className="relative scroll-mt-20 bg-[#F5F0E6] px-5 pb-20 pt-12 text-[#231F1A] sm:px-8 sm:pb-24 lg:px-12 lg:pb-28"
     >
       <div className="mx-auto max-w-[1380px]">
-        <div className="mb-16 flex items-center justify-center gap-5" aria-hidden="true">
+        <div className="mb-14 flex items-center justify-center gap-5" aria-hidden="true">
           <span className="h-px flex-1 bg-[#D8CEBD]" />
           <span className="h-2.5 w-2.5 rotate-45 border border-[#9A7B4F] bg-[#F5F0E6]" />
           <span className="h-px flex-1 bg-[#D8CEBD]" />
         </div>
 
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+        >
           <div>
             <p className="vault-label text-[10.5px]">Volume IV / Editorial Guestbook</p>
             <h2 className="font-display mt-3 text-[clamp(2.4rem,4.5vw,3.7rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#231F1A]">
@@ -78,10 +84,17 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
             />
             <span>Saved Collection ({savedIds.length})</span>
           </button>
-        </div>
+        </motion.div>
 
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
-          <form onSubmit={onSubmit} className="vault-rule h-fit border bg-[#ECE4D4]/65 p-6 sm:p-7">
+          <motion.form
+            onSubmit={onSubmit}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="vault-rule h-fit border bg-[#ECE4D4]/65 p-6 sm:p-7"
+          >
             <p className="vault-label">Inscribe an Entry</p>
             <h3 className="font-display mt-1.5 text-2xl font-medium text-[#231F1A]">
               Preserve a Memory
@@ -89,10 +102,14 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
 
             <div className="mt-6 space-y-4">
               <div>
-                <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]">
+                <label
+                  htmlFor="memory-name"
+                  className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]"
+                >
                   Your Name
                 </label>
                 <input
+                  id="memory-name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -103,10 +120,14 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 <div>
-                  <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]">
+                  <label
+                    htmlFor="memory-district"
+                    className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]"
+                  >
                     District
                   </label>
                   <input
+                    id="memory-district"
                     required
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
@@ -115,10 +136,14 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
                   />
                 </div>
                 <div>
-                  <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]">
+                  <label
+                    htmlFor="memory-category"
+                    className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]"
+                  >
                     Category
                   </label>
                   <select
+                    id="memory-category"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
                     className="vault-input"
@@ -132,10 +157,14 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
               </div>
 
               <div>
-                <label className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]">
+                <label
+                  htmlFor="memory-text"
+                  className="font-mono-tech mb-1.5 block text-[10px] uppercase tracking-[0.16em] text-[#6B6255]"
+                >
                   Memory or Folklore Note
                 </label>
                 <textarea
+                  id="memory-text"
                   required
                   rows={4}
                   value={text}
@@ -163,7 +192,7 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
                 )}
               </AnimatePresence>
             </div>
-          </form>
+          </motion.form>
 
           <div>
             <div
@@ -195,7 +224,14 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
               })}
             </div>
 
-            <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <motion.div
+              layout
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 gap-6 md:grid-cols-2"
+            >
               <AnimatePresence mode="popLayout">
                 {list.map((item) => {
                   const voted = votedIds.includes(item.id)
@@ -213,7 +249,7 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3 font-mono-tech text-[10px] uppercase tracking-[0.14em]">
-                          <span className="text-[#9A7B4F]">{item.category}</span>
+                          <span className="text-[#7C6037]">{item.category}</span>
                           <span className="text-[#6B6255]">{item.createdAt}</span>
                         </div>
                         <p className="font-serif-editorial mt-4 text-[21px] italic leading-[1.48] text-[#231F1A]">
