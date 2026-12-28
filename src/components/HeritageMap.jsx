@@ -1,5 +1,18 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Compass, ExternalLink, Layers, MapPin, Orbit, RotateCcw, X } from 'lucide-react'
+import {
+  ArrowRight,
+  Compass,
+  ExternalLink,
+  Hand,
+  Layers,
+  MapPin,
+  Move,
+  Orbit,
+  Rotate3d,
+  RotateCcw,
+  X,
+  ZoomIn,
+} from 'lucide-react'
 import { Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -55,6 +68,7 @@ function HeritageMap({ onOpenChronicle, onOpenCraft, focusReq, onExploreSite }) 
   const [orbiting, setOrbiting] = useState(false)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
+  const [showHints, setShowHints] = useState(true)
 
   const site = MAP_SITES.find((s) => s.id === activeId) || null
 
@@ -276,7 +290,7 @@ function HeritageMap({ onOpenChronicle, onOpenCraft, focusReq, onExploreSite }) 
 
             <div className="vault-rule mt-auto border-t bg-[#ECE4D4]/55 px-5 py-3.5">
               <p className="font-mono-tech text-[9.5px] uppercase tracking-[0.14em] text-[#6B6255]">
-                Drag to pan · Right-drag or Ctrl+drag to tilt &amp; rotate
+                Select a site to fly the 3D camera
               </p>
             </div>
           </aside>
@@ -418,6 +432,80 @@ function HeritageMap({ onOpenChronicle, onOpenCraft, focusReq, onExploreSite }) 
             </AnimatePresence>
           </div>
         </motion.div>
+
+        <AnimatePresence>
+          {showHints && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 border border-t-0 border-[#C9BBA4] bg-[#F5F0E6] px-4 py-3 text-[#231F1A] sm:px-5">
+                <div className="hidden flex-wrap items-center gap-x-6 gap-y-2 font-mono-tech text-[9.5px] uppercase tracking-[0.14em] md:flex">
+                  <span className="inline-flex items-center gap-2 text-[#6B6255]">
+                    <Move className="h-3.5 w-3.5 text-[#9A7B4F]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-medium text-[#1D1A16]">Drag:</strong> Pan
+                    </span>
+                  </span>
+                  <span className="h-3 w-px bg-[#D8CEBD]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 text-[#6B6255]">
+                    <ZoomIn className="h-3.5 w-3.5 text-[#9A7B4F]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-medium text-[#1D1A16]">Scroll:</strong> Zoom
+                    </span>
+                  </span>
+                  <span className="h-3 w-px bg-[#D8CEBD]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 text-[#6B6255]">
+                    <Rotate3d className="h-3.5 w-3.5 text-[#9A7B4F]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-medium text-[#1D1A16]">
+                        Right-click drag (or Ctrl + drag):
+                      </strong>{' '}
+                      Rotate &amp; tilt 3D
+                    </span>
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-tech text-[9.5px] uppercase tracking-[0.13em] md:hidden">
+                  <span className="inline-flex items-center gap-1.5 text-[#6B6255]">
+                    <Hand className="h-3.5 w-3.5 text-[#9A7B4F]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-medium text-[#1D1A16]">1 finger:</strong> Pan
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[#6B6255]">
+                    <ZoomIn className="h-3.5 w-3.5 text-[#9A7B4F]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-medium text-[#1D1A16]">Pinch:</strong> Zoom
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[#6B6255]">
+                    <Rotate3d className="h-3.5 w-3.5 text-[#9A7B4F]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-medium text-[#1D1A16]">
+                        2-finger drag / twist:
+                      </strong>{' '}
+                      Tilt &amp; rotate 3D
+                    </span>
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowHints(false)}
+                  aria-label="Dismiss 3D map navigation hints"
+                  className="font-mono-tech inline-flex shrink-0 items-center gap-1.5 border border-[#D8CEBD] bg-[#ECE4D4]/55 px-2.5 py-1 text-[9.5px] uppercase tracking-[0.16em] text-[#1D1A16] transition-colors hover:border-[#1D1A16] hover:bg-[#1D1A16] hover:text-[#F5F0E6]"
+                >
+                  <span>Got it</span>
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   )
