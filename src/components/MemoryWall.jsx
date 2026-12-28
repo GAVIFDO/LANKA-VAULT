@@ -2,54 +2,74 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Bookmark, Heart, MapPin, Plus, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { MEMORY_TABS } from '../data/memories'
-import { useStorage } from '../hooks/useStorage'
+import { CURATOR_EMAIL } from '../lib/firebase'
 
-const isArray = (v) => Array.isArray(v)
-
-function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSaved }) {
-  const [votedIds, setVotedIds] = useStorage('lanka-vault-memory-votes-v1', [], isArray)
-  const [voteDeltas, setVoteDeltas] = useState({})
+function MemoryWall({
+  memoryStore,
+  onDelete,
+  savedIds,
+  toggleSave,
+  onOpenSaved,
+  user,
+  onOpenAuth,
+}) {
   const [tab, setTab] = useState('All')
   const [name, setName] = useState('')
   const [district, setDistrict] = useState('')
   const [category, setCategory] = useState('Family Memory')
   const [text, setText] = useState('')
-  const [notice, setNotice] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [error, setError] = useState('')
+
+  const { memories, cloudMode, isVoted, getVoteCount, canDelete, addMemory, toggleVote } =
+    memoryStore
 
   const list = useMemo(
     () => (tab === 'All' ? memories : memories.filter((item) => item.category === tab)),
     [memories, tab],
   )
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
-    if (!name.trim() || !text.trim()) return
+    setError('')
+    const effectiveName = (name || user?.displayName || '').trim()
+    if (!effectiveName || !text.trim()) return
 
-    const item = {
-      id: `mem-user-${Date.now()}`,
-      name: name.trim(),
-      district: district.trim() || 'Colombo',
-      category,
-      text: text.trim(),
-      createdAt: new Date().toISOString().slice(0, 10),
-      votes: 1,
-      isUser: true,
+    if (cloudMode && !user) {
+      onOpenAuth?.()
+      return
     }
 
-    onAdd(item)
-    setVotedIds((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]))
-    setName('')
-    setDistrict('')
-    setText('')
-    setTab('All')
-    setNotice(true)
-    window.setTimeout(() => setNotice(false), 3200)
+    setBusy(true)
+    try {
+      const mode = await addMemory({
+        name: effectiveName,
+        district,
+        category,
+        text,
+      })
+      setName('')
+      setDistrict('')
+      setText('')
+      setTab('All')
+      setNotice(mode === 'cloud' ? 'Published live to archive ledger' : 'Entry recorded locally')
+      window.setTimeout(() => setNotice(''), 3200)
+    } catch (err) {
+      setError(err?.message || 'Could not publish memory. Try again.')
+    } finally {
+      setBusy(false)
+    }
   }
 
-  const toggleVote = (id) => {
-    const voted = votedIds.includes(id)
-    setVotedIds((prev) => (voted ? prev.filter((item) => item !== id) : [...prev, id]))
-    setVoteDeltas((prev) => ({ ...prev, [id]: (prev[id] || 0) + (voted ? -1 : 1) }))
+  const onVote = async (item) => {
+    setError('')
+    try {
+      const res = await toggleVote(item)
+      if (res?.needsAuth) onOpenAuth?.()
+    } catch (err) {
+      setError(err?.message || 'Could not update vote.')
+    }
   }
 
   return (
@@ -95,12 +115,30 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="vault-rule h-fit border bg-[#ECE4D4]/65 p-6 sm:p-7"
           >
-            <p className="vault-label">Inscribe an Entry</p>
+            <p className="vault-label">
+              {cloudMode ? 'Live Firestore Ledger' : 'Inscribe an Entry'}
+            </p>
             <h3 className="font-display mt-1.5 text-2xl font-medium text-[#231F1A]">
               Preserve a Memory
             </h3>
 
-            <div className="mt-6 space-y-4">
+            {cloudMode && !user && (
+              <div className="mt-5 space-y-3 border border-[#C9BBA4] bg-[#F5F0E6] p-4">
+                <p className="text-[13px] leading-relaxed text-[#6B6255]">
+                  Sign in with your email or Google account to publish memories live, upvote
+                  stories, and manage your entries.
+                </p>
+                <button
+                  type="button"
+                  onClick={onOpenAuth}
+                  className="vault-btn w-full py-2.5"
+                >
+                  Sign In to Publish
+                </button>
+              </div>
+            )}
+
+            <div className={`mt-6 space-y-4 ${cloudMode && !user ? 'opacity-55' : ''}`}>
               <div>
                 <label
                   htmlFor="memory-name"
@@ -111,10 +149,11 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
                 <input
                   id="memory-name"
                   required
+                  disabled={cloudMode && !user}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Kavindi Silva"
-                  className="vault-input"
+                  placeholder={user?.displayName || 'Kavindi Silva'}
+                  className="vault-input disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -129,10 +168,11 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
                   <input
                     id="memory-district"
                     required
+                    disabled={cloudMode && !user}
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                     placeholder="Kandy"
-                    className="vault-input"
+                    className="vault-input disabled:cursor-not-allowed"
                   />
                 </div>
                 <div>
@@ -144,9 +184,10 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
                   </label>
                   <select
                     id="memory-category"
+                    disabled={cloudMode && !user}
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="vault-input"
+                    className="vault-input disabled:cursor-not-allowed"
                   >
                     <option value="Family Memory">Family Memory</option>
                     <option value="Folklore">Folklore</option>
@@ -166,18 +207,29 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
                 <textarea
                   id="memory-text"
                   required
+                  disabled={cloudMode && !user}
                   rows={4}
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Share a short family ritual, village proverb, or memory passed down at home..."
-                  className="vault-input resize-none"
+                  className="vault-input resize-none disabled:cursor-not-allowed"
                 />
               </div>
 
-              <button type="submit" className="vault-btn w-full py-3">
+              <button
+                type="submit"
+                disabled={busy || (cloudMode && !user)}
+                className="vault-btn w-full py-3 disabled:cursor-not-allowed disabled:opacity-60"
+              >
                 <Plus className="h-3.5 w-3.5" />
-                <span>Add to Ledger</span>
+                <span>{busy ? 'Publishing...' : 'Add to Ledger'}</span>
               </button>
+
+              {error && (
+                <p className="border border-[#A84A2F]/50 bg-[#A84A2F]/[0.08] px-3 py-2 text-[12px] text-[#7C2F1A]">
+                  {error}
+                </p>
+              )}
 
               <AnimatePresence>
                 {notice && (
@@ -187,7 +239,7 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
                     exit={{ opacity: 0, y: -4 }}
                     className="font-mono-tech text-center text-[10px] uppercase tracking-[0.16em] text-[#A84A2F]"
                   >
-                    Entry recorded locally
+                    {notice}
                   </motion.p>
                 )}
               </AnimatePresence>
@@ -234,9 +286,12 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
             >
               <AnimatePresence mode="popLayout">
                 {list.map((item) => {
-                  const voted = votedIds.includes(item.id)
+                  const voted = isVoted(item)
                   const saved = savedIds.includes(item.id)
-                  const votes = Math.max(0, item.votes + (voteDeltas[item.id] || 0))
+                  const votes = getVoteCount(item)
+                  const isCuratorPost = Boolean(
+                    item.authorEmail && item.authorEmail.toLowerCase() === CURATOR_EMAIL,
+                  )
                   return (
                     <motion.article
                       layout
@@ -258,18 +313,25 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
                       </div>
 
                       <div className="vault-rule mt-6 flex items-center justify-between gap-3 border-t pt-4">
-                        <div>
-                          <p className="text-sm font-medium text-[#231F1A]">{item.name}</p>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="text-sm font-medium text-[#231F1A]">{item.name}</p>
+                            {isCuratorPost && (
+                              <span className="font-mono-tech border border-[#9A7B4F] bg-[#9A7B4F]/15 px-1.5 py-0.5 text-[8.5px] uppercase tracking-[0.16em] text-[#7C6037]">
+                                Curator
+                              </span>
+                            )}
+                          </div>
                           <p className="font-mono-tech mt-0.5 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.12em] text-[#6B6255]">
                             <MapPin className="h-3 w-3 text-[#9A7B4F]" />
                             {item.district}
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex shrink-0 items-center gap-2">
                           <button
                             type="button"
-                            onClick={() => toggleVote(item.id)}
+                            onClick={() => onVote(item)}
                             className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] transition-colors ${
                               voted
                                 ? 'border-[#A84A2F] bg-[#A84A2F]/10 text-[#A84A2F]'
@@ -298,10 +360,10 @@ function MemoryWall({ memories, onAdd, onDelete, savedIds, toggleSave, onOpenSav
                             <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
                           </button>
 
-                          {item.isUser && (
+                          {canDelete(item) && (
                             <button
                               type="button"
-                              onClick={() => onDelete(item.id)}
+                              onClick={() => onDelete(item)}
                               className="vault-icon-btn h-7 w-7 hover:border-[#A84A2F] hover:text-[#A84A2F]"
                               aria-label={`Delete memory by ${item.name}`}
                             >

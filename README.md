@@ -25,6 +25,7 @@ LANKA VAULT documents Sri Lankan historic monuments, traditional crafts, folklor
 - Five-question heritage reading check with instant factual notes, score tally, and replay control.
 - Community memory ledger with local submission, category filter tabs, upvotes, delete for user-added entries, and bookmarking.
 - Saved Collection and Explorer Passport drawer switching between bookmarked plates and an exploration tracker with a `12`-plate brass progress bar, four rectangular collector stamps (`Stone Chronicler`, `Craft Archivist`, `Island Cartographer`, `Heritage Scholar`), and a `Reset Progress` control.
+- Optional Firebase Auth and Cloud Firestore backend (`vaultProfiles` and `memories` collections) supporting email/password sign up, sign in, Google sign in, password reset emails, synced saved plates and Explorer Passport, live memory publishing/upvoting/deletion, and a `CURATOR` stamp badge for `imgavirufdo@gmail.com`, falling back cleanly to `localStorage` when `VITE_FIREBASE_*` keys are unset.
 - Footer with WhatsApp, Gmail compose with copy-to-clipboard button, Instagram, quick anchor links, and Back to Top control.
 
 ## Tech Stack
@@ -34,6 +35,7 @@ LANKA VAULT documents Sri Lankan historic monuments, traditional crafts, folklor
 - Tailwind CSS v4 (`tailwindcss`, `@tailwindcss/vite`)
 - Framer Motion (`framer-motion`)
 - MapLibre GL (`maplibre-gl`)
+- Firebase (`firebase`)
 - Lucide React (`lucide-react`)
 - Oxlint (`oxlint`)
 
@@ -70,14 +72,18 @@ src/
     quiz.js
     sites.js
     timeline.js
+  lib/
+    firebase.js
   hooks/
     useAudioGuide.js
+    useAuth.js
+    useMemories.js
     useOverlay.js
-    usePassport.js
-    useSaved.js
     useScrollSpy.js
     useStorage.js
+    useVaultProfile.js
   components/
+    AuthModal.jsx
     ChroniclesSection.jsx
     CraftsSection.jsx
     Footer.jsx
@@ -108,7 +114,16 @@ npm run build
 npm run preview
 ```
 
-Production builds output static files to `dist/` and deploy directly on Vercel with Vite auto-detection (no environment variables required).
+Production builds output static files to `dist/` and deploy directly on Vercel with Vite auto-detection. To enable Firebase Auth and Cloud Firestore sync, add these environment variables in a local `.env` file (ignored by Git) or in Vercel project settings:
+
+```text
+VITE_FIREBASE_API_KEY
+VITE_FIREBASE_AUTH_DOMAIN
+VITE_FIREBASE_PROJECT_ID
+VITE_FIREBASE_STORAGE_BUCKET
+VITE_FIREBASE_MESSAGING_SENDER_ID
+VITE_FIREBASE_APP_ID
+```
 
 ## Image Credits
 

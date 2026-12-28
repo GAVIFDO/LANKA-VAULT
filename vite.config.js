@@ -11,6 +11,7 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'maplibre', test: /node_modules[\\/]maplibre-gl/ },
+            { name: 'firebase', test: /node_modules[\\/](firebase|@firebase)/ },
             { name: 'motion', test: /node_modules[\\/]framer-motion/ },
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)/ },
           ],

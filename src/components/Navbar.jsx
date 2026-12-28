@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { Menu, Search, X } from 'lucide-react'
+import { Menu, Search, User, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NAV_LINKS } from '../data/nav'
 
@@ -13,9 +13,21 @@ function ArchMark() {
   )
 }
 
-function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit, onOpenSearch }) {
+function Navbar({
+  activeId,
+  onNav,
+  savedCount,
+  onOpenSaved,
+  onOpenSubmit,
+  onOpenSearch,
+  user,
+  onOpenAuth,
+}) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const accountLabel = user
+    ? (user.displayName || user.email || 'Account').split(' ')[0]
+    : 'Sign In'
 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 280, damping: 36, restDelta: 0.001 })
@@ -74,7 +86,7 @@ function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit, onOpen
             </span>
           </a>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Primary">
             {NAV_LINKS.map((link) => {
               const active = activeId === link.id
               return (
@@ -122,8 +134,18 @@ function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit, onOpen
 
             <button
               type="button"
+              onClick={onOpenAuth}
+              className="hidden items-center gap-1.5 border border-[#D8CEBD] px-3 py-2 font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#231F1A] transition-colors hover:border-[#231F1A] hover:bg-[#ECE4D4]/75 sm:inline-flex"
+              aria-label={user ? `Account menu for ${user.displayName || user.email}` : 'Sign in'}
+            >
+              <User className="h-3.5 w-3.5 text-[#7C6037]" aria-hidden="true" />
+              <span className="max-w-[84px] truncate">{accountLabel}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={onOpenSubmit}
-              className="vault-btn-outline hidden px-4 py-2 sm:inline-flex"
+              className="vault-btn-outline hidden px-3.5 py-2 lg:inline-flex xl:px-4"
             >
               Contribute
             </button>
@@ -177,11 +199,12 @@ function Navbar({ activeId, onNav, savedCount, onOpenSaved, onOpenSubmit, onOpen
                     type="button"
                     onClick={() => {
                       setMenuOpen(false)
-                      onOpenSaved()
+                      onOpenAuth()
                     }}
                     className="vault-btn-outline w-full border-[#C9BBA4] py-2.5 hover:border-[#231F1A]"
                   >
-                    Saved ({savedCount})
+                    <User className="h-3.5 w-3.5 text-[#7C6037]" aria-hidden="true" />
+                    <span className="truncate">{user ? accountLabel : 'Sign In'}</span>
                   </button>
                   <button
                     type="button"

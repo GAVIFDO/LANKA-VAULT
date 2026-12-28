@@ -1,5 +1,6 @@
 import { MotionConfig } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import AuthModal from './components/AuthModal'
 import ChroniclesSection from './components/ChroniclesSection'
 import CraftsSection from './components/CraftsSection'
 import Footer from './components/Footer'
@@ -14,28 +15,27 @@ import SearchModal from './components/SearchModal'
 import TimelineSection from './components/TimelineSection'
 import { SavedDrawer, SubmitStoryModal } from './components/VaultModals'
 import { CRAFTS } from './data/crafts'
-import { SEED_MEMORIES } from './data/memories'
 import { PILLARS } from './data/nav'
 import { CHRONICLES } from './data/sites'
 import { ERAS } from './data/timeline'
 import { useAudioGuide } from './hooks/useAudioGuide'
-import { usePassport } from './hooks/usePassport'
-import { useSaved } from './hooks/useSaved'
+import { useAuth } from './hooks/useAuth'
+import { useMemories } from './hooks/useMemories'
 import { useScrollSpy } from './hooks/useScrollSpy'
-import { useStorage } from './hooks/useStorage'
+import { useVaultProfile } from './hooks/useVaultProfile'
 
 const TRACKED_IDS = ['overview', 'archive', 'atlas', 'chronicles', 'crafts', 'timeline']
-const isMemoryList = (v) => Array.isArray(v) && v.length > 0
 
 function App() {
   const { activeId, goTo } = useScrollSpy(TRACKED_IDS)
-  const { savedIds, toggleSave, dropSaved } = useSaved()
+  const auth = useAuth()
+  const { savedIds, toggleSave, dropSaved, passport } = useVaultProfile(auth.user)
+  const memoryStore = useMemories(auth.user)
   const audio = useAudioGuide()
-  const passport = usePassport()
-  const [memories, setMemories] = useStorage('lanka-vault-memories-v1', SEED_MEMORIES, isMemoryList)
   const [savedOpen, setSavedOpen] = useState(false)
   const [submitOpen, setSubmitOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [authOpen, setAuthOpen] = useState(false)
   const [craftId, setCraftId] = useState(null)
   const [eraId, setEraId] = useState(ERAS[0].id)
   const [mapFocus, setMapFocus] = useState(null)
@@ -54,17 +54,18 @@ function App() {
         e.preventDefault()
         setSavedOpen(false)
         setSubmitOpen(false)
+        setAuthOpen(false)
         setCraftId(null)
         setSearchOpen((prev) => !prev)
       } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !typing) {
-        if (savedOpen || submitOpen || craftId || searchOpen) return
+        if (savedOpen || submitOpen || authOpen || craftId || searchOpen) return
         e.preventDefault()
         setSearchOpen(true)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [savedOpen, submitOpen, craftId, searchOpen])
+  }, [savedOpen, submitOpen, authOpen, craftId, searchOpen])
 
   const handleToggleSave = useCallback((id) => {
     const adding = !savedIds.includes(id)
@@ -100,17 +101,13 @@ function App() {
     else if (entry.kind === 'era') openEra(entry.targetId)
   }, [openChronicle, openCraft, openMapSite, openEra])
 
-  const addMemory = useCallback((entry) => {
-    setMemories((prev) => [entry, ...prev])
-  }, [setMemories])
-
-  const removeMemory = useCallback((id) => {
-    setMemories((prev) => prev.filter((item) => item.id !== id))
-    dropSaved(id)
-  }, [setMemories, dropSaved])
+  const removeMemory = useCallback(async (item) => {
+    await memoryStore.deleteMemory(item)
+    dropSaved(item.id)
+  }, [memoryStore, dropSaved])
 
   const savedItems = useMemo(() => {
-    const memoryItems = memories.map((item) => ({
+    const memoryItems = memoryStore.memories.map((item) => ({
       id: item.id,
       catalogId: item.category.toUpperCase(),
       title: item.name,
@@ -121,7 +118,7 @@ function App() {
     return [...PILLARS, ...CHRONICLES, ...CRAFTS, ...memoryItems].filter((item) =>
       savedIds.includes(item.id),
     )
-  }, [savedIds, memories])
+  }, [savedIds, memoryStore.memories])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -133,6 +130,8 @@ function App() {
           onOpenSaved={() => setSavedOpen(true)}
           onOpenSubmit={() => setSubmitOpen(true)}
           onOpenSearch={() => setSearchOpen(true)}
+          user={auth.user}
+          onOpenAuth={() => setAuthOpen(true)}
         />
 
         <main>
@@ -164,12 +163,13 @@ function App() {
           <TimelineSection eraId={eraId} onSelectEra={setEraId} />
           <QuizCard onCompleteQuiz={passport.recordQuiz} />
           <MemoryWall
-            memories={memories}
-            onAdd={addMemory}
+            memoryStore={memoryStore}
             onDelete={removeMemory}
             savedIds={savedIds}
             toggleSave={handleToggleSave}
             onOpenSaved={() => setSavedOpen(true)}
+            user={auth.user}
+            onOpenAuth={() => setAuthOpen(true)}
           />
         </main>
 
@@ -182,6 +182,11 @@ function App() {
           onRemove={handleToggleSave}
           onNav={goTo}
           passport={passport}
+          user={auth.user}
+          onOpenAuth={() => {
+            setSavedOpen(false)
+            setAuthOpen(true)
+          }}
         />
 
         <SubmitStoryModal open={submitOpen} onClose={() => setSubmitOpen(false)} />
@@ -190,6 +195,7 @@ function App() {
           onClose={() => setSearchOpen(false)}
           onPick={onSearchPick}
         />
+        <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} auth={auth} />
       </div>
     </MotionConfig>
   )

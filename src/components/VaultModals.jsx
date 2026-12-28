@@ -3,7 +3,7 @@ import { ArrowRight, Bookmark, CheckCircle2, Trash2, X } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { useOverlay } from '../hooks/useOverlay'
 
-export function SavedDrawer({ open, onClose, items, onRemove, onNav, passport }) {
+export function SavedDrawer({ open, onClose, items, onRemove, onNav, passport, user, onOpenAuth }) {
   const [tab, setTab] = useState('saved')
   const [resetNote, setResetNote] = useState(false)
 
@@ -195,6 +195,25 @@ export function SavedDrawer({ open, onClose, items, onRemove, onNav, passport })
                         Open Chronicles, Craft stories, 3D Atlas landmarks, and finish the
                         Reading Card quiz to earn collector stamps.
                       </p>
+
+                      {user ? (
+                        <p className="mt-3 border-t border-[#D8CEBD] pt-2.5 font-mono-tech text-[9.5px] uppercase tracking-[0.14em] text-[#3B543E]">
+                          Cloud Sync Active · {user.email}
+                        </p>
+                      ) : (
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#D8CEBD] pt-2.5">
+                          <span className="font-mono-tech text-[9.5px] uppercase tracking-[0.12em] text-[#6B6255]">
+                            Saved locally as guest
+                          </span>
+                          <button
+                            type="button"
+                            onClick={onOpenAuth}
+                            className="font-mono-tech border-b border-[#9A7B4F] pb-0.5 text-[9.5px] uppercase tracking-[0.14em] text-[#7C6037] transition-colors hover:border-[#A84A2F] hover:text-[#A84A2F]"
+                          >
+                            Sign in to sync
+                          </button>
+                        </div>
+                      )}
                     </div>
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
