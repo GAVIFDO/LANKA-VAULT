@@ -1,11 +1,23 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Bookmark } from 'lucide-react'
+import { Bookmark, Pause, Play, Square, Volume2 } from 'lucide-react'
 import { useState } from 'react'
 import { CHRONICLES } from '../data/sites'
 
-function Chapter({ item, idx, saved, toggleSave }) {
+function Chapter({ item, idx, saved, toggleSave, audio }) {
   const [tab, setTab] = useState('context')
   const imgLeft = idx % 2 === 0
+  const playing = audio?.activeId === item.id
+  const paused = playing && audio.paused
+
+  const onAudioClick = () => {
+    if (!audio) return
+    if (playing) {
+      audio.stop()
+      return
+    }
+    const body = tab === 'context' ? item.historicContext : item.preservationNotes
+    audio.play(`${item.title}. ${item.era}, ${item.district}. ${body}`, item.id)
+  }
 
   return (
     <motion.article
@@ -42,23 +54,89 @@ function Chapter({ item, idx, saved, toggleSave }) {
         </figure>
 
         <div className={`flex flex-col lg:col-span-5 ${imgLeft ? 'lg:order-2 lg:pl-4' : 'lg:order-1 lg:pr-4'}`}>
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="vault-label text-[10.5px]">
               Chapter {item.num} · {item.catalogId}
             </span>
-            <button
-              type="button"
-              onClick={() => toggleSave(item.id)}
-              className={`h-8 w-8 ${
-                saved
-                  ? 'inline-flex items-center justify-center border border-[#A84A2F] bg-[#A84A2F]/10 text-[#A84A2F]'
-                  : 'vault-icon-btn'
-              }`}
-              aria-label={saved ? `Remove ${item.title} from saved items` : `Save ${item.title}`}
-            >
-              <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
-            </button>
+            <div className="flex items-center gap-2">
+              {audio?.supported && (
+                <>
+                  {playing && (
+                    <button
+                      type="button"
+                      onClick={audio.togglePause}
+                      className="vault-icon-btn h-8 w-8 border-[#9A7B4F]/55 text-[#7C6037] hover:border-[#A84A2F] hover:text-[#A84A2F]"
+                      aria-label={paused ? `Resume audio guide for ${item.title}` : `Pause audio guide for ${item.title}`}
+                    >
+                      {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={onAudioClick}
+                    className={`font-mono-tech inline-flex h-8 items-center gap-1.5 border px-2.5 text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                      playing
+                        ? 'border-[#A84A2F] bg-[#A84A2F]/10 text-[#A84A2F]'
+                        : 'border-[#D8CEBD] text-[#231F1A] hover:border-[#231F1A] hover:bg-[#ECE4D4]/70'
+                    }`}
+                    aria-pressed={playing}
+                    aria-label={playing ? `Stop audio guide for ${item.title}` : `Listen to audio guide for ${item.title}`}
+                  >
+                    {playing ? (
+                      <>
+                        <span className="inline-flex items-end gap-[2px]" aria-hidden="true">
+                          <span className={`lv-audio-bar ${paused ? 'is-paused' : ''}`} style={{ animationDelay: '0ms' }} />
+                          <span className={`lv-audio-bar ${paused ? 'is-paused' : ''}`} style={{ animationDelay: '220ms' }} />
+                          <span className={`lv-audio-bar ${paused ? 'is-paused' : ''}`} style={{ animationDelay: '440ms' }} />
+                        </span>
+                        <Square className="h-2.5 w-2.5 fill-current" />
+                        <span>Stop</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="h-3.5 w-3.5 text-[#7C6037]" />
+                        <span>Listen</span>
+                      </>
+                    )}
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => toggleSave(item.id)}
+                className={`h-8 w-8 ${
+                  saved
+                    ? 'inline-flex items-center justify-center border border-[#A84A2F] bg-[#A84A2F]/10 text-[#A84A2F]'
+                    : 'vault-icon-btn'
+                }`}
+                aria-label={saved ? `Remove ${item.title} from saved items` : `Save ${item.title}`}
+              >
+                <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
+              </button>
+            </div>
           </div>
+
+          <AnimatePresence>
+            {playing && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.2 }}
+                className="overflow-hidden"
+              >
+                <div className="mt-3 flex items-center gap-2.5 border-l-2 border-[#A84A2F] bg-[#ECE4D4]/75 px-3 py-1.5">
+                  <span
+                    className={`h-1.5 w-1.5 shrink-0 bg-[#A84A2F] ${paused ? 'opacity-50' : 'animate-pulse'}`}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono-tech text-[9.5px] uppercase tracking-[0.16em] text-[#7C6037]">
+                    {paused ? 'Audio Guide Paused' : `Audio Guide · ${tab === 'context' ? 'Historic Context' : 'Preservation Notes'}`}
+                  </span>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <h3 className="font-display mt-5 text-[clamp(2.15rem,3.6vw,3.15rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#231F1A]">
             {item.title}
@@ -137,7 +215,7 @@ function Chapter({ item, idx, saved, toggleSave }) {
   )
 }
 
-function ChroniclesSection({ savedIds, toggleSave }) {
+function ChroniclesSection({ savedIds, toggleSave, audio }) {
   return (
     <section
       id="chronicles"
@@ -171,6 +249,7 @@ function ChroniclesSection({ savedIds, toggleSave }) {
               idx={idx}
               saved={savedIds.includes(item.id)}
               toggleSave={toggleSave}
+              audio={audio}
             />
           ))}
         </div>

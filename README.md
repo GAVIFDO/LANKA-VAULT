@@ -17,8 +17,8 @@ LANKA VAULT is a web archive covering Sri Lankan monuments, traditional crafts, 
 - Asymmetrical hero with a Sigiriya Rock Fortress plate, scroll parallax, and summary counts.
 - Three-column archive pillars linking to monuments, crafts, and festivals.
 - Interactive 3D satellite terrain map (`maplibre-gl`) using Esri World Imagery, Esri Reference Boundaries and Places, and AWS Terrarium DEM elevation tiles with six location pins, `flyTo` transitions, tilt toggle, auto orbit, reset view, and preview cards linking to chronicles, craft modals, and Google Maps.
-- Four alternating heritage chronicle spreads (Sigiriya, Anuradhapura, Kandy Esala Perahera, Galle Dutch Fort) with Historic Context and Preservation Notes tabs.
-- Filterable six-entry crafts and folklore gallery on a dark basalt band with a split-layout reading modal showing provenance, three-step process, and preservation status.
+- Four alternating heritage chronicle spreads (Sigiriya, Anuradhapura, Kandy Esala Perahera, Galle Dutch Fort) with Historic Context and Preservation Notes tabs and a Web Speech API audio guide.
+- Filterable six-entry crafts and folklore gallery on a dark basalt band with a split-layout reading modal showing provenance, three-step process, preservation status, and audio guide narration.
 - Five-era timeline (377 BCE to present) with coordinates card and four-region site and festival index.
 - Five-question heritage reading check with instant factual notes, score tally, and replay.
 - Community memory ledger with local submission, category filter tabs, upvotes, delete for user-added entries, and bookmarking synced to the Saved Collection drawer.
@@ -67,6 +67,7 @@ src/
     sites.js
     timeline.js
   hooks/
+    useAudioGuide.js
     useOverlay.js
     useSaved.js
     useScrollSpy.js

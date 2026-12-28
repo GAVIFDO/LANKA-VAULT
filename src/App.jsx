@@ -15,6 +15,7 @@ import { CRAFTS } from './data/crafts'
 import { SEED_MEMORIES } from './data/memories'
 import { PILLARS } from './data/nav'
 import { CHRONICLES } from './data/sites'
+import { useAudioGuide } from './hooks/useAudioGuide'
 import { useSaved } from './hooks/useSaved'
 import { useScrollSpy } from './hooks/useScrollSpy'
 import { useStorage } from './hooks/useStorage'
@@ -25,6 +26,7 @@ const isMemoryList = (v) => Array.isArray(v) && v.length > 0
 function App() {
   const { activeId, goTo } = useScrollSpy(TRACKED_IDS)
   const { savedIds, toggleSave, dropSaved } = useSaved()
+  const audio = useAudioGuide()
   const [memories, setMemories] = useStorage('lanka-vault-memories-v1', SEED_MEMORIES, isMemoryList)
   const [savedOpen, setSavedOpen] = useState(false)
   const [submitOpen, setSubmitOpen] = useState(false)
@@ -75,12 +77,13 @@ function App() {
           <Hero onNav={goTo} />
           <PillarsSection savedIds={savedIds} toggleSave={toggleSave} />
           <HeritageMap onOpenChronicle={openChronicle} onOpenCraft={openCraft} />
-          <ChroniclesSection savedIds={savedIds} toggleSave={toggleSave} />
+          <ChroniclesSection savedIds={savedIds} toggleSave={toggleSave} audio={audio} />
           <CraftsSection
             savedIds={savedIds}
             toggleSave={toggleSave}
             craftId={craftId}
             onSelectCraft={setCraftId}
+            audio={audio}
           />
           <TimelineSection />
           <QuizCard />
