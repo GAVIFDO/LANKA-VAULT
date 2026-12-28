@@ -126,6 +126,25 @@ function TimelineSection() {
 
               <div className="flex flex-col justify-between bg-[#ECE4D4]/45 p-6 sm:p-9 lg:col-span-5 lg:p-10">
                 <div>
+                  <figure className="group mb-6">
+                    <div className="vault-rule relative aspect-[16/10] w-full overflow-hidden border bg-[#1D1A16]">
+                      <img
+                        src={era.image}
+                        alt={era.imageAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/45 via-transparent to-transparent"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <figcaption className="font-mono-tech mt-2 flex items-center justify-between text-[9.5px] uppercase tracking-[0.16em] text-[#6B6255]">
+                      <span>Plate {era.num} · {era.capital}</span>
+                      <span className="text-[#9A7B4F]">{era.shortSpan}</span>
+                    </figcaption>
+                  </figure>
+
                   <p className="vault-label">Key Monuments</p>
                   <ul className="vault-rule mt-4 divide-y divide-[#D8CEBD] border-y">
                     {era.monuments.map((site) => (

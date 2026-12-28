@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Bookmark } from 'lucide-react'
 import { useState } from 'react'
 import { CHRONICLES } from '../data/sites'
-import { ChronicleMotif } from './HeritageMotifs'
 
 function Chapter({ item, idx, saved, toggleSave }) {
   const [tab, setTab] = useState('context')
@@ -20,16 +19,16 @@ function Chapter({ item, idx, saved, toggleSave }) {
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <figure className={`group lg:col-span-7 ${imgLeft ? 'lg:order-1' : 'lg:order-2'}`}>
           <div className="vault-rule relative aspect-[16/10] w-full overflow-hidden border bg-[#ECE4D4]">
-            {item.image ? (
-              <img
-                src={item.image}
-                alt={item.imageAlt}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-            ) : (
-              <ChronicleMotif motif={item.motif} />
-            )}
+            <img
+              src={item.image}
+              alt={item.imageAlt}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/45 via-transparent to-transparent"
+              aria-hidden="true"
+            />
           </div>
           <figcaption className="font-mono-tech mt-3 flex items-center justify-between gap-4 text-[10px] uppercase tracking-[0.18em] text-[#6B6255]">
             <span>

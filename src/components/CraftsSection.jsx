@@ -3,7 +3,6 @@ import { ArrowRight, Bookmark, MapPin, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CRAFTS, CRAFT_TABS, STATUS_DARK, STATUS_LABELS, STATUS_LIGHT } from '../data/crafts'
-import { CraftMotif } from './HeritageMotifs'
 
 function CraftCard({ item, saved, toggleSave, onOpen }) {
   return (
@@ -56,18 +55,18 @@ function CraftCard({ item, saved, toggleSave, onOpen }) {
             </div>
           </div>
 
-          {item.image ? (
-            <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D8CEBD]/20 bg-[#15120F]">
-              <img
-                src={item.image}
-                alt={item.imageAlt}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-            </div>
-          ) : (
-            <CraftMotif motif={item.motif} dark />
-          )}
+          <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D8CEBD]/20 bg-[#15120F]">
+            <img
+              src={item.image}
+              alt={item.imageAlt}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/55 via-transparent to-transparent"
+              aria-hidden="true"
+            />
+          </div>
 
           <p className="font-mono-tech mt-5 text-[9.5px] uppercase tracking-[0.18em] text-[#D8CEBD]/60">
             {item.category}
@@ -128,24 +127,22 @@ function CraftModal({ item, saved, toggleSave, onClose }) {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="vault-card relative z-10 grid max-h-[90svh] w-full max-w-4xl grid-cols-1 overflow-y-auto text-[#231F1A] md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:overflow-hidden"
           >
-            <div className="vault-rule relative border-b bg-[#ECE4D4] md:border-b-0 md:border-r">
-              {item.image ? (
-                <div className="relative h-64 w-full md:h-full md:min-h-[520px]">
-                  <img src={item.image} alt={item.imageAlt} className="h-full w-full object-cover" />
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/70 via-transparent to-transparent"
-                    aria-hidden="true"
-                  />
-                  <div className="font-mono-tech absolute bottom-4 left-5 right-5 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#F5F0E6]">
-                    <span>{item.district}</span>
-                    <span>{item.era}</span>
-                  </div>
+            <div className="vault-rule relative border-b bg-[#15120F] md:border-b-0 md:border-r">
+              <div className="group relative h-64 w-full overflow-hidden md:h-full md:min-h-[520px]">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/70 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="font-mono-tech absolute bottom-4 left-5 right-5 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#F5F0E6]">
+                  <span>{item.district}</span>
+                  <span>{item.era}</span>
                 </div>
-              ) : (
-                <div className="h-64 md:h-full md:min-h-[520px]">
-                  <CraftMotif motif={item.motif} tall />
-                </div>
-              )}
+              </div>
             </div>
 
             <div className="flex max-h-[90svh] flex-col justify-between overflow-y-auto p-6 sm:p-9">

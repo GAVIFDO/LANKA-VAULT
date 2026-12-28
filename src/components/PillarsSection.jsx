@@ -74,12 +74,16 @@ function PillarsSection({ savedIds, toggleSave }) {
                     </button>
                   </div>
 
-                  <div className="vault-rule mt-5 aspect-[16/10] w-full overflow-hidden border bg-[#ECE4D4]">
+                  <div className="vault-rule relative mt-5 aspect-[16/10] w-full overflow-hidden border bg-[#ECE4D4]">
                     <img
                       src={item.image}
                       alt={item.imageAlt}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/40 via-transparent to-transparent"
+                      aria-hidden="true"
                     />
                   </div>
 

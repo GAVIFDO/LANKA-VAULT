@@ -9,6 +9,8 @@ export const ERAS = [
     capital: 'Anuradhapura',
     region: 'North Central Province',
     coordinates: '08.3500° N, 80.3880° E',
+    image: '/images/anuradhapura.jpg',
+    imageAlt: 'Ruwanwelisaya Stupa and carved elephant wall in Anuradhapura, Sri Lanka',
     monuments: ['Ruwanwelisaya', 'Sigiriya Sky Palace', 'Jetavanaramaya', 'Mihintale'],
     breakthroughs: [
       'Stone bisokotuwa sluice pits regulating monsoon reservoir outflow',
@@ -28,6 +30,8 @@ export const ERAS = [
     capital: 'Polonnaruwa',
     region: 'North Central Province',
     coordinates: '07.9403° N, 81.0188° E',
+    image: '/images/polonnaruwa.jpg',
+    imageAlt: 'Circular stone and brick Vatadage relic house in Polonnaruwa, Sri Lanka',
     monuments: ['Gal Vihara', 'Parakrama Samudra', 'Vatadage', 'Rankoth Vehera'],
     breakthroughs: [
       'Joining five older reservoirs into the 2,400-hectare Parakrama Samudra',
@@ -47,6 +51,8 @@ export const ERAS = [
     capital: 'Mahanuwara (Kandy)',
     region: 'Central Highlands',
     coordinates: '07.2936° N, 80.6413° E',
+    image: '/images/kandy-perahera.jpg',
+    imageAlt: 'Fire dancers performing during the Kandy Esala Perahera in Sri Lanka',
     monuments: ['Sri Dalada Maligawa', 'Embekke Devalaya', 'Lankatilaka', 'Royal Palace'],
     breakthroughs: [
       'Carved timber pillars, brass foundries, and Dumbara handloom workshops',
@@ -66,6 +72,8 @@ export const ERAS = [
     capital: 'Colombo & Galle',
     region: 'Southern & Western Coast',
     coordinates: '06.0269° N, 80.2170° E',
+    image: '/images/galle-fort.jpg',
+    imageAlt: 'Galle Dutch Fort Lighthouse framed by coconut palms in Sri Lanka',
     monuments: ['Galle Dutch Fort', 'Star Fort Matara', 'Nine Arch Bridge', 'National Museum'],
     breakthroughs: [
       'Coral-stone and granite ramparts fitted with tidal brick drainage vaults',
@@ -85,6 +93,8 @@ export const ERAS = [
     capital: 'All Nine Provinces',
     region: 'Island-Wide Archive',
     coordinates: '07.8731° N, 80.7718° E',
+    image: '/images/dumbara.jpg',
+    imageAlt: 'Geometric threads stretched across a traditional Sri Lankan wooden handloom',
     monuments: ['Central Cultural Fund Sites', 'Ambalangoda Mask Quarter', 'Dumbara Village'],
     breakthroughs: [
       'Digital and multispectral photography monitoring Sigiriya cliff frescoes',

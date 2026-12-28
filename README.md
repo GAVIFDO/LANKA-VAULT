@@ -49,6 +49,11 @@ public/
     galle-fort.jpg
     masks.jpg
     dumbara.jpg
+    laksha.jpg
+    beeralu.jpg
+    brass.jpg
+    folklore.jpg
+    polonnaruwa.jpg
 src/
   App.jsx
   index.css
@@ -70,7 +75,6 @@ src/
     CraftsSection.jsx
     Footer.jsx
     HeritageMap.jsx
-    HeritageMotifs.jsx
     Hero.jsx
     MemoryWall.jsx
     Navbar.jsx
@@ -107,6 +111,11 @@ All photographs in `public/images/` were downloaded from Wikimedia Commons under
 | `galle-fort.jpg` | `File:SL Galle Fort asv2020-01 img24.jpg` | A.Savin | FAL (Free Art License) | https://commons.wikimedia.org/wiki/File:SL_Galle_Fort_asv2020-01_img24.jpg |
 | `masks.jpg` | `File:Ambalangoda-mask1(js).jpg` | Jerzy Strzelecki | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Ambalangoda-mask1(js).jpg |
 | `dumbara.jpg` | `File:நெசவு செய்யப்படும் துணியின் வடிவமைக்கக் காட்டும் அண்மைத் தோற்றம்.jpg` | SL Trades and Crafts Documentation Project (`Noolaham_TamilWiki`) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E0%AE%A8%E0%AF%86%E0%AE%9A%E0%AE%B5%E0%AF%81_%E0%AE%9A%E0%AF%86%E0%AE%AF%E0%AF%8D%E0%AE%AF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AF%81%E0%AE%AE%E0%AF%8D_%E0%AE%A4%E0%AF%81%E0%AE%A3%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%B5%E0%AE%9F%E0%AE%BF%E0%AE%B5%E0%AE%AE%E0%AF%88%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%95%E0%AF%8D_%E0%AE%95%E0%AE%BE%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AF%81%E0%AE%AE%E0%AF%8D_%E0%AE%85%E0%AE%A3%E0%AF%8D%E0%AE%AE%E0%AF%88%E0%AE%A4%E0%AF%8D_%E0%AE%A4%E0%AF%8B%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%AE%E0%AF%8D.jpg |
+| `laksha.jpg` | `File:Laksha - ලාක්ෂා - Lacquerware.jpg` | Chandan.S | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Laksha_-_%E0%B6%BD%E0%B7%8F%E0%B6%9A%E0%B7%8A%E0%B7%82%E0%B7%8F_-_Lacquerware.jpg |
+| `beeralu.jpg` | `File:BLW Bobbin lace - detail.jpg` | Pawel Ficinski | CC BY 2.0 uk | https://commons.wikimedia.org/wiki/File:BLW_Bobbin_lace_-_detail.jpg |
+| `brass.jpg` | `File:Hanging Lamps 1.JPG` | Tanuja R Y | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Hanging_Lamps_1.JPG |
+| `folklore.jpg` | `File:Dance-SriLanka3(js).jpg` | Jerzy Strzelecki | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Dance-SriLanka3(js).jpg |
+| `polonnaruwa.jpg` | `File:Polonnaruwa Vatadage.jpg` | Simon Frost | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Polonnaruwa_Vatadage.jpg |
 
 ## Creator
 

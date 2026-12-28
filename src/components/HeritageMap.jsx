@@ -328,10 +328,14 @@ function HeritageMap({ onOpenChronicle, onOpenCraft }) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 12 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute bottom-3 left-3 right-3 z-20 max-w-[390px] border border-[#C9A875]/60 bg-[#F5F0E6]/95 text-[#231F1A] backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-auto"
+                  className="group absolute bottom-3 left-3 right-3 z-20 max-w-[390px] border border-[#C9A875]/60 bg-[#F5F0E6]/95 text-[#231F1A] backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-auto"
                 >
                   <div className="vault-rule relative h-32 w-full overflow-hidden border-b bg-[#1D1A16] sm:h-36">
-                    <img src={site.image} alt={site.imageAlt} className="h-full w-full object-cover" />
+                    <img
+                      src={site.image}
+                      alt={site.imageAlt}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
                     <div
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/75 via-[#1D1A16]/20 to-transparent"
                       aria-hidden="true"

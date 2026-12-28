@@ -37,7 +37,6 @@ export const CRAFTS = [
     status: 'Protected',
     image: '/images/masks.jpg',
     imageAlt: 'Traditional carved Kolam and Sanni wooden masks from Ambalangoda, Sri Lanka',
-    motif: 'masks',
     era: '18th C. to Present',
     history:
       'Carvers along the Ambalangoda coast use soft kaduru wood to make Kolam dance-drama characters and eighteen Sanni masks for the all-night Daha Ata Sanniya healing rite, combining comedy, Yak Bera drumming, and staged dialogue.',
@@ -75,7 +74,6 @@ export const CRAFTS = [
     status: 'Endangered',
     image: '/images/dumbara.jpg',
     imageAlt: 'Close-up of geometric threads stretched across a traditional Sri Lankan wooden handloom',
-    motif: 'dumbara',
     era: '16th C. to Present',
     history:
       'Originally woven for Kandyan royal households and temple hangings, Dumbara Rata cloth is patterned by hand using wooden pick-up sticks rather than punch cards. Common motifs depict swans, lotus wheels, trees, and guardian lions.',
@@ -111,7 +109,8 @@ export const CRAFTS = [
     district: 'Hapuvida, Matale',
     coordinates: '07.4675° N, 80.6234° E',
     status: 'Endangered',
-    motif: 'laksha',
+    image: '/images/laksha.jpg',
+    imageAlt: 'Traditional gold-on-black Kandyan lacquered wooden vessel with lid',
     era: '14th C. to Present',
     history:
       'Workshops in Hapuvida maintain two Kandyan Laksha techniques: bow-lathe banding (pattal) and thumbnail inlay (niyapotha weda). Red, yellow, black, and green resin from the keppetiya lac insect coats wooden staffs, bowls, and ceremonial sesatha fans.',
@@ -147,7 +146,8 @@ export const CRAFTS = [
     district: 'Weligama, Matara',
     coordinates: '05.9750° N, 80.4297° E',
     status: 'Thriving',
-    motif: 'beeralu',
+    image: '/images/beeralu.jpg',
+    imageAlt: 'Close-up of cream handmade bobbin lace arranged over dark cloth',
     era: '16th C. to Present',
     history:
       'Brought through early maritime trade and adapted by lace-making households in Weligama and Galle, Beeralu uses turned wooden bobbins to braid fine cotton thread into floral and scalloped trims.',
@@ -183,7 +183,8 @@ export const CRAFTS = [
     district: 'Pilimatalawa, Kandy',
     coordinates: '07.2662° N, 80.5625° E',
     status: 'Thriving',
-    motif: 'brass',
+    image: '/images/brass.jpg',
+    imageAlt: 'Row of traditional hanging brass oil lamps suspended on chains',
     era: '15th C. to Present',
     history:
       'Foundries along the Pilimatalawa road cast hanging oil lamps (pahana), offering trays, finials, and bells using lost-wax molding. Surface borders are finished by hand with chasing chisels.',
@@ -219,7 +220,8 @@ export const CRAFTS = [
     district: 'Southern & Sabaragamuwa',
     coordinates: '06.0535° N, 80.2210° E',
     status: 'Protected',
-    motif: 'folklore',
+    image: '/images/folklore.jpg',
+    imageAlt: 'Sri Lankan traditional dancers and drummers performing on a dark stage',
     era: 'Early Oral Tradition',
     history:
       'Pre-Buddhist Yakkha stories describe Mahasona as a tall cemetery spirit with a bear’s head. In the southern Mahason Samayama ceremony, verses, drumming, and masked sketches turn local fears into an overnight community gathering.',

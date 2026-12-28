@@ -20,7 +20,6 @@ export const CHRONICLES = [
     coordinates: '7.9570 N, 80.7603 E',
     image: '/images/sigiriya.jpg',
     imageAlt: 'Sigiriya Rock Fortress rising above water gardens in Matale District, Sri Lanka',
-    motif: 'sigiriya',
     historicContext:
       'Built by King Kashyapa I between 477 and 495 CE, Sigiriya sits on a 200-meter granite outcrop ringed by moats, terraced gardens, and brick walls. Underground clay pipes still supply the lower garden fountains during monsoon rains, and the polished Mirror Wall holds centuries of visitor verse.',
     preservationNotes:
@@ -40,7 +39,6 @@ export const CHRONICLES = [
     coordinates: '8.3500 N, 80.3880 E',
     image: '/images/anuradhapura.jpg',
     imageAlt: 'Ruwanwelisaya Stupa and carved elephant wall in Anuradhapura, Sri Lanka',
-    motif: 'anuradhapura',
     historicContext:
       'Anuradhapura served as Sri Lanka’s main royal capital for more than a thousand years. Engineers connected large reservoirs such as Tisa Wewa and Basawakkulama using stone bisokotuwa sluice pits, feeding paddy fields beside brick stupas including Ruwanwelisaya and Jetavanaramaya.',
     preservationNotes:
@@ -60,7 +58,6 @@ export const CHRONICLES = [
     coordinates: '7.2936 N, 80.6413 E',
     image: '/images/kandy-perahera.jpg',
     imageAlt: 'Fire dancers spinning flame spirals during the Kandy Esala Perahera in Sri Lanka',
-    motif: 'perahera',
     historicContext:
       'Held over ten nights in the lunar month of Esala, the procession brings together the Sri Dalada Maligawa and four guardian devales. Whip-crackers clear the street ahead of coppara coconut-oil torches, Geta Bera drummers, silver-crowned Ves dancers, Nilame officials, and caparisoned tuskers.',
     preservationNotes:
@@ -80,7 +77,6 @@ export const CHRONICLES = [
     coordinates: '6.0269 N, 80.2170 E',
     image: '/images/galle-fort.jpg',
     imageAlt: 'Galle Dutch Fort Lighthouse framed by coconut palms in Sri Lanka',
-    motif: 'galle',
     historicContext:
       'First fortified by the Portuguese in 1588 and rebuilt in granite and coral stone by the Dutch from 1663, Galle Fort adapted European bastion walls to tropical monsoon drainage. Its gridded streets housed spice warehouses, shipwrights, lime-plaster dwellings, and brick tidal sewers.',
     preservationNotes:
