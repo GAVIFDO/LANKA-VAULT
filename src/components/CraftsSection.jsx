@@ -1,6 +1,18 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Bookmark, MapPin, Pause, Play, Square, Volume2, X } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import {
+  ArrowRight,
+  Bookmark,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Pause,
+  Play,
+  Printer,
+  Square,
+  Volume2,
+  X,
+} from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CRAFTS, CRAFT_TABS, STATUS_DARK, STATUS_LABELS, STATUS_LIGHT } from '../data/crafts'
 import { useOverlay } from '../hooks/useOverlay'
@@ -94,8 +106,30 @@ function CraftCard({ item, saved, toggleSave, onOpen }) {
   )
 }
 
-function CraftModal({ item, saved, toggleSave, onClose, audio }) {
+function CraftModal({ item, idx, total, onPrev, onNext, saved, toggleSave, onClose, audio }) {
   useOverlay(Boolean(item), onClose)
+
+  useEffect(() => {
+    if (!item) return undefined
+    const onKey = (e) => {
+      const target = e.target
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')
+      ) {
+        return
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        onPrev()
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        onNext()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [item, onPrev, onNext])
 
   const playing = Boolean(item && audio?.activeId === item.id)
   const paused = playing && audio.paused
@@ -110,11 +144,15 @@ function CraftModal({ item, saved, toggleSave, onClose, audio }) {
     audio.play(`${item.title}. ${item.district}, ${item.era}. ${item.history} ${stepsText}`, item.id)
   }
 
+  const onPrint = () => {
+    window.print()
+  }
+
   return createPortal(
     <AnimatePresence>
       {item && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
+          className="lv-print-root fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="story-reader-title"
@@ -126,16 +164,16 @@ function CraftModal({ item, saved, toggleSave, onClose, audio }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#1D1A16]/78 backdrop-blur-[2px]"
+            className="lv-no-print absolute inset-0 bg-[#1D1A16]/78 backdrop-blur-[2px]"
           />
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="vault-card relative z-10 grid max-h-[90svh] w-full max-w-4xl grid-cols-1 overflow-y-auto text-[#231F1A] md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:overflow-hidden"
+            className="vault-card lv-print-placard relative z-10 grid max-h-[90svh] w-full max-w-4xl grid-cols-1 overflow-y-auto text-[#231F1A] md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:overflow-hidden"
           >
-            <div className="vault-rule relative border-b bg-[#15120F] md:border-b-0 md:border-r">
+            <div className="vault-rule lv-print-media relative border-b bg-[#15120F] md:border-b-0 md:border-r">
               <div className="group relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:h-full md:min-h-[520px]">
                 <img
                   src={item.image}
@@ -145,17 +183,17 @@ function CraftModal({ item, saved, toggleSave, onClose, audio }) {
                   className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/70 via-transparent to-transparent"
+                  className="lv-no-print pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/70 via-transparent to-transparent"
                   aria-hidden="true"
                 />
-                <div className="font-mono-tech absolute bottom-4 left-5 right-5 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#F5F0E6]">
+                <div className="font-mono-tech lv-print-caption absolute bottom-4 left-5 right-5 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#F5F0E6]">
                   <span>{item.district}</span>
                   <span>{item.era}</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex max-h-[90svh] flex-col justify-between overflow-y-auto p-6 sm:p-9">
+            <div className="lv-print-body flex max-h-[90svh] flex-col justify-between overflow-y-auto p-6 sm:p-9">
               <div>
                 <div className="vault-rule flex items-start justify-between gap-4 border-b pb-4">
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -171,7 +209,7 @@ function CraftModal({ item, saved, toggleSave, onClose, audio }) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="vault-icon-btn h-8 w-8 shrink-0"
+                    className="vault-icon-btn lv-no-print h-8 w-8 shrink-0"
                     aria-label="Close modal"
                   >
                     <X className="h-4 w-4" />
@@ -212,94 +250,115 @@ function CraftModal({ item, saved, toggleSave, onClose, audio }) {
                 </div>
               </div>
 
-                <div className="mt-7 space-y-3 pt-2">
-                  <AnimatePresence>
-                    {playing && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="flex items-center justify-between gap-3 border-l-2 border-[#A84A2F] bg-[#ECE4D4]/75 px-3 py-1.5">
-                          <span className="inline-flex items-center gap-2 font-mono-tech text-[9.5px] uppercase tracking-[0.16em] text-[#7C6037]">
-                            <span
-                              className={`h-1.5 w-1.5 shrink-0 bg-[#A84A2F] ${paused ? 'opacity-50' : 'animate-pulse'}`}
-                              aria-hidden="true"
-                            />
-                            {paused ? 'Audio Guide Paused' : 'Audio Guide Playing'}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={audio.togglePause}
-                            className="font-mono-tech inline-flex items-center gap-1 text-[9.5px] uppercase tracking-[0.14em] text-[#231F1A] transition-colors hover:text-[#A84A2F]"
-                            aria-label={paused ? `Resume audio guide for ${item.title}` : `Pause audio guide for ${item.title}`}
-                          >
-                            {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-                            <span>{paused ? 'Resume' : 'Pause'}</span>
-                          </button>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => toggleSave(item.id)}
-                        className={
-                          saved
-                            ? 'inline-flex items-center gap-2 border border-[#A84A2F] bg-[#A84A2F] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F0E6]'
-                            : 'vault-btn-outline'
-                        }
-                      >
-                        <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
-                        <span>{saved ? 'Saved to Collection' : 'Bookmark Story'}</span>
-                      </button>
-
-                      {audio?.supported && (
+              <div className="lv-no-print mt-7 space-y-4 pt-2">
+                <AnimatePresence>
+                  {playing && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="flex items-center justify-between gap-3 border-l-2 border-[#A84A2F] bg-[#ECE4D4]/75 px-3 py-1.5">
+                        <span className="inline-flex items-center gap-2 font-mono-tech text-[9.5px] uppercase tracking-[0.16em] text-[#7C6037]">
+                          <span
+                            className={`h-1.5 w-1.5 shrink-0 bg-[#A84A2F] ${paused ? 'opacity-50' : 'animate-pulse'}`}
+                            aria-hidden="true"
+                          />
+                          {paused ? 'Audio Guide Paused' : 'Audio Guide Playing'}
+                        </span>
                         <button
                           type="button"
-                          onClick={onAudioClick}
-                          className={`inline-flex items-center gap-2 border px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
-                            playing
-                              ? 'border-[#A84A2F] bg-[#A84A2F]/10 text-[#A84A2F]'
-                              : 'border-[#9A7B4F]/55 text-[#231F1A] hover:border-[#231F1A] hover:bg-[#ECE4D4]/75'
-                          }`}
-                          aria-pressed={playing}
-                          aria-label={playing ? `Stop audio guide for ${item.title}` : `Listen to audio guide for ${item.title}`}
+                          onClick={audio.togglePause}
+                          className="font-mono-tech inline-flex items-center gap-1 text-[9.5px] uppercase tracking-[0.14em] text-[#231F1A] transition-colors hover:text-[#A84A2F]"
+                          aria-label={paused ? `Resume audio guide for ${item.title}` : `Pause audio guide for ${item.title}`}
                         >
-                          {playing ? (
-                            <>
-                              <span className="inline-flex items-end gap-[2px]" aria-hidden="true">
-                                <span className={`lv-audio-bar ${paused ? 'is-paused' : ''}`} style={{ animationDelay: '0ms' }} />
-                                <span className={`lv-audio-bar ${paused ? 'is-paused' : ''}`} style={{ animationDelay: '220ms' }} />
-                                <span className={`lv-audio-bar ${paused ? 'is-paused' : ''}`} style={{ animationDelay: '440ms' }} />
-                              </span>
-                              <Square className="h-2.5 w-2.5 fill-current" />
-                              <span>Stop</span>
-                            </>
-                          ) : (
-                            <>
-                              <Volume2 className="h-3.5 w-3.5 text-[#7C6037]" />
-                              <span>Listen</span>
-                            </>
-                          )}
+                          {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+                          <span>{paused ? 'Resume' : 'Pause'}</span>
                         </button>
-                      )}
-                    </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => toggleSave(item.id)}
+                    className={
+                      saved
+                        ? 'inline-flex items-center gap-2 border border-[#A84A2F] bg-[#A84A2F] px-4 py-2 text-[10.5px] font-medium uppercase tracking-[0.15em] text-[#F5F0E6]'
+                        : 'vault-btn-outline px-4 py-2 text-[10.5px]'
+                    }
+                  >
+                    <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
+                    <span>{saved ? 'Saved' : 'Bookmark'}</span>
+                  </button>
+
+                  {audio?.supported && (
                     <button
                       type="button"
-                      onClick={onClose}
-                      className="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-[#6B6255] transition-colors hover:text-[#231F1A]"
+                      onClick={onAudioClick}
+                      className={`inline-flex items-center gap-2 border px-3.5 py-2 text-[10.5px] font-medium uppercase tracking-[0.15em] transition-colors ${
+                        playing
+                          ? 'border-[#A84A2F] bg-[#A84A2F]/10 text-[#A84A2F]'
+                          : 'border-[#9A7B4F]/55 text-[#231F1A] hover:border-[#231F1A] hover:bg-[#ECE4D4]/75'
+                      }`}
+                      aria-pressed={playing}
+                      aria-label={playing ? `Stop audio guide for ${item.title}` : `Listen to audio guide for ${item.title}`}
                     >
-                      Close
+                      {playing ? (
+                        <>
+                          <span className="inline-flex items-end gap-[2px]" aria-hidden="true">
+                            <span className={`lv-audio-bar ${paused ? 'is-paused' : ''}`} style={{ animationDelay: '0ms' }} />
+                            <span className={`lv-audio-bar ${paused ? 'is-paused' : ''}`} style={{ animationDelay: '220ms' }} />
+                            <span className={`lv-audio-bar ${paused ? 'is-paused' : ''}`} style={{ animationDelay: '440ms' }} />
+                          </span>
+                          <Square className="h-2.5 w-2.5 fill-current" />
+                          <span>Stop</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="h-3.5 w-3.5 text-[#7C6037]" />
+                          <span>Listen</span>
+                        </>
+                      )}
                     </button>
-                  </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={onPrint}
+                    className="inline-flex items-center gap-1.5 border border-[#D8CEBD] px-3.5 py-2 text-[10.5px] font-medium uppercase tracking-[0.15em] text-[#231F1A] transition-colors hover:border-[#231F1A] hover:bg-[#ECE4D4]/75"
+                  >
+                    <Printer className="h-3.5 w-3.5 text-[#7C6037]" />
+                    <span>Print Entry</span>
+                  </button>
                 </div>
+
+                <div className="vault-rule flex items-center justify-between gap-3 border-t pt-4">
+                  <button
+                    type="button"
+                    onClick={onPrev}
+                    className="font-mono-tech group inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] text-[#231F1A] transition-colors hover:text-[#A84A2F]"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+                    <span>Previous Plate</span>
+                  </button>
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#7C6037]">
+                    0{idx + 1} / 0{total}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onNext}
+                    className="font-mono-tech group inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] text-[#231F1A] transition-colors hover:text-[#A84A2F]"
+                  >
+                    <span>Next Plate</span>
+                    <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -314,10 +373,8 @@ function CraftsSection({ savedIds, toggleSave, craftId, onSelectCraft, audio }) 
   const [localId, setLocalId] = useState(null)
 
   const currentId = craftId !== undefined ? craftId : localId
-  const activeItem = useMemo(
-    () => CRAFTS.find((c) => c.id === currentId) || null,
-    [currentId],
-  )
+  const activeIdx = useMemo(() => CRAFTS.findIndex((c) => c.id === currentId), [currentId])
+  const activeItem = activeIdx >= 0 ? CRAFTS[activeIdx] : null
 
   const list = useMemo(
     () => (tab === 'All' ? CRAFTS : CRAFTS.filter((c) => c.filters.includes(tab))),
@@ -329,6 +386,13 @@ function CraftsSection({ savedIds, toggleSave, craftId, onSelectCraft, audio }) 
     if (audio && currentId && audio.activeId === currentId) audio.stop()
     if (onSelectCraft) onSelectCraft(null)
     else setLocalId(null)
+  }
+
+  const stepCraft = (delta) => {
+    if (activeIdx < 0) return
+    if (audio && currentId && audio.activeId === currentId) audio.stop()
+    const next = CRAFTS[(activeIdx + delta + CRAFTS.length) % CRAFTS.length]
+    openModal(next.id)
   }
 
   return (
@@ -411,6 +475,10 @@ function CraftsSection({ savedIds, toggleSave, craftId, onSelectCraft, audio }) 
 
       <CraftModal
         item={activeItem}
+        idx={activeIdx}
+        total={CRAFTS.length}
+        onPrev={() => stepCraft(-1)}
+        onNext={() => stepCraft(1)}
         saved={activeItem ? savedIds.includes(activeItem.id) : false}
         toggleSave={toggleSave}
         onClose={closeModal}

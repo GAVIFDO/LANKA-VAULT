@@ -428,3 +428,86 @@
     transform: scaleY(0.75);
   }
 }
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  header,
+  footer,
+  .lv-no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    overflow: visible !important;
+  }
+
+  body:has(.lv-print-placard) #root {
+    display: none !important;
+  }
+
+  .lv-print-root {
+    position: static !important;
+    display: block !important;
+    inset: auto !important;
+    padding: 0 !important;
+  }
+
+  .lv-print-placard {
+    display: block !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 1px solid #111111 !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .lv-print-media {
+    border: 0 !important;
+    border-bottom: 1px solid #111111 !important;
+    background: #FFFFFF !important;
+  }
+
+  .lv-print-media > div {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    overflow: visible !important;
+  }
+
+  .lv-print-media img {
+    display: block !important;
+    width: 100% !important;
+    height: 240px !important;
+    object-fit: cover !important;
+  }
+
+  .lv-print-caption {
+    position: static !important;
+    padding: 8px 16px !important;
+    color: #111111 !important;
+    background: #FFFFFF !important;
+    border-top: 1px solid #CCCCCC !important;
+  }
+
+  .lv-print-body {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 20px 24px !important;
+  }
+
+  .lv-print-placard * {
+    color: #111111 !important;
+    border-color: #999999 !important;
+    background: transparent !important;
+  }
+}

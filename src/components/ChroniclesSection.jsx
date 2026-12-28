@@ -1,13 +1,148 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Bookmark, Pause, Play, Square, Volume2 } from 'lucide-react'
-import { useState } from 'react'
+import { Bookmark, MoveHorizontal, Pause, Play, Square, Volume2 } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { CHRONICLES } from '../data/sites'
+
+const COMPARE_IDS = new Set(['chr-sigiriya', 'chr-galle'])
+
+function ComparePlate({ item }) {
+  const frameRef = useRef(null)
+  const draggingRef = useRef(false)
+  const [pos, setPos] = useState(48)
+
+  const setFromClientX = (clientX) => {
+    const rect = frameRef.current?.getBoundingClientRect()
+    if (!rect || rect.width === 0) return
+    const next = ((clientX - rect.left) / rect.width) * 100
+    setPos(Math.max(4, Math.min(96, next)))
+  }
+
+  const startDrag = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    draggingRef.current = true
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    setFromClientX(e.clientX)
+  }
+
+  const moveDrag = (e) => {
+    if (!draggingRef.current) return
+    setFromClientX(e.clientX)
+  }
+
+  const endDrag = (e) => {
+    if (!draggingRef.current) return
+    draggingRef.current = false
+    e.currentTarget.releasePointerCapture?.(e.pointerId)
+  }
+
+  const onHandleKey = (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      setPos((p) => Math.max(4, p - 4))
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      setPos((p) => Math.min(96, p + 4))
+    } else if (e.key === 'Home') {
+      e.preventDefault()
+      setPos(4)
+    } else if (e.key === 'End') {
+      e.preventDefault()
+      setPos(96)
+    }
+  }
+
+  return (
+    <div
+      ref={frameRef}
+      onPointerDown={startDrag}
+      onPointerMove={moveDrag}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      className="vault-rule relative aspect-[16/10] w-full cursor-ew-resize select-none overflow-hidden border bg-[#1D1A16] [touch-action:pan-y]"
+    >
+      <img
+        src={item.image}
+        alt={item.imageAlt}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="pointer-events-none h-full w-full object-cover object-center"
+      />
+
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+        aria-hidden="true"
+      >
+        <img
+          src={item.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="h-full w-full object-cover object-center [filter:sepia(0.68)_grayscale(0.32)_contrast(1.22)_brightness(0.92)]"
+        />
+      </div>
+
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/45 via-transparent to-transparent"
+        aria-hidden="true"
+      />
+
+      <span
+        className={`font-mono-tech pointer-events-none absolute left-3 top-3 border border-[#C9A875]/55 bg-[#1D1A16]/82 px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] text-[#F5F0E6] transition-opacity duration-200 sm:left-4 sm:top-4 ${
+          pos < 18 ? 'opacity-0' : 'opacity-100'
+        }`}
+        aria-hidden="true"
+      >
+        Archival Plate
+      </span>
+
+      <span
+        className={`font-mono-tech pointer-events-none absolute right-3 top-3 border border-[#D8CEBD]/40 bg-[#1D1A16]/82 px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] text-[#F5F0E6] transition-opacity duration-200 sm:right-4 sm:top-4 ${
+          pos > 82 ? 'opacity-0' : 'opacity-100'
+        }`}
+        aria-hidden="true"
+      >
+        Present Day
+      </span>
+
+      <div
+        className="pointer-events-none absolute bottom-0 top-0 w-px bg-[#F5F0E6]/90"
+        style={{ left: `${pos}%` }}
+        aria-hidden="true"
+      />
+
+      <button
+        type="button"
+        role="slider"
+        aria-label={`Compare archival plate and present day photo for ${item.title}`}
+        aria-valuemin={4}
+        aria-valuemax={96}
+        aria-valuenow={Math.round(pos)}
+        onKeyDown={onHandleKey}
+        onPointerDown={(e) => {
+          e.stopPropagation()
+          startDrag(e)
+        }}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        style={{ left: `${pos}%` }}
+        className="absolute top-1/2 z-10 inline-flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 touch-none cursor-ew-resize items-center justify-center border border-[#C9A875] bg-[#1D1A16]/92 text-[#F5F0E6] transition-colors hover:border-[#F5F0E6] hover:bg-[#A84A2F]"
+      >
+        <MoveHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
 
 function Chapter({ item, idx, saved, toggleSave, audio }) {
   const [tab, setTab] = useState('context')
   const imgLeft = idx % 2 === 0
   const playing = audio?.activeId === item.id
   const paused = playing && audio.paused
+  const hasCompare = COMPARE_IDS.has(item.id)
 
   const onAudioClick = () => {
     if (!audio) return
@@ -30,22 +165,27 @@ function Chapter({ item, idx, saved, toggleSave, audio }) {
     >
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <figure className={`group lg:col-span-7 ${imgLeft ? 'lg:order-1' : 'lg:order-2'}`}>
-          <div className="vault-rule relative aspect-[16/10] w-full overflow-hidden border bg-[#ECE4D4]">
-            <img
-              src={item.image}
-              alt={item.imageAlt}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/45 via-transparent to-transparent"
-              aria-hidden="true"
-            />
-          </div>
+          {hasCompare ? (
+            <ComparePlate item={item} />
+          ) : (
+            <div className="vault-rule relative aspect-[16/10] w-full overflow-hidden border bg-[#ECE4D4]">
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A16]/45 via-transparent to-transparent"
+                aria-hidden="true"
+              />
+            </div>
+          )}
           <figcaption className="font-mono-tech mt-3 flex flex-wrap items-center justify-between gap-4 text-[10px] uppercase tracking-[0.18em] text-[#6B6255]">
             <span>
               Fig. {item.num} · {item.district.toUpperCase()}
+              {hasCompare ? ' · DRAG TO COMPARE' : ''}
             </span>
             <span className="text-[#7C6037]">
               {item.metricLabel}: {item.metricValue}
