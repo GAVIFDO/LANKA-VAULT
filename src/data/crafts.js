@@ -12,6 +12,18 @@ export const STATUS_LABELS = {
   Thriving: 'LIVING',
 }
 
+export const STATUS_DARK = {
+  Protected: 'border-[#C9A875]/45 text-[#C9A875]',
+  Endangered: 'border-[#A84A2F]/65 text-[#D87556]',
+  Thriving: 'border-[#8FAE92]/45 text-[#A9C4AB]',
+}
+
+export const STATUS_LIGHT = {
+  Protected: 'border-[#9A7B4F]/45 bg-[#9A7B4F]/10 text-[#765C36]',
+  Endangered: 'border-[#A84A2F]/45 bg-[#A84A2F]/10 text-[#8F3A22]',
+  Thriving: 'border-[#4E6B52]/40 bg-[#4E6B52]/10 text-[#3B543E]',
+}
+
 export const CRAFTS = [
   {
     id: 'crf-masks',

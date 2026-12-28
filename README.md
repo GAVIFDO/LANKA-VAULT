@@ -55,6 +55,7 @@ src/
   main.jsx
   data/
     crafts.js
+    mapStyle.js
     memories.js
     nav.js
     quiz.js

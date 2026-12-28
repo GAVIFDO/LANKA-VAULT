@@ -2,20 +2,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Bookmark, MapPin, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { CRAFTS, CRAFT_TABS, STATUS_LABELS } from '../data/crafts'
+import { CRAFTS, CRAFT_TABS, STATUS_DARK, STATUS_LABELS, STATUS_LIGHT } from '../data/crafts'
 import { CraftMotif } from './HeritageMotifs'
-
-const DARK_STATUS = {
-  Protected: 'border-[#C9A875]/45 text-[#C9A875]',
-  Endangered: 'border-[#A84A2F]/65 text-[#D87556]',
-  Thriving: 'border-[#8FAE92]/45 text-[#A9C4AB]',
-}
-
-const LIGHT_STATUS = {
-  Protected: 'border-[#9A7B4F]/45 bg-[#9A7B4F]/10 text-[#765C36]',
-  Endangered: 'border-[#A84A2F]/45 bg-[#A84A2F]/10 text-[#8F3A22]',
-  Thriving: 'border-[#4E6B52]/40 bg-[#4E6B52]/10 text-[#3B543E]',
-}
 
 function CraftCard({ item, saved, toggleSave, onOpen }) {
   return (
@@ -47,7 +35,7 @@ function CraftCard({ item, saved, toggleSave, onOpen }) {
             <div className="flex items-center gap-3">
               <span
                 className={`font-mono-tech border px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] ${
-                  DARK_STATUS[item.status] || DARK_STATUS.Protected
+                  STATUS_DARK[item.status] || STATUS_DARK.Protected
                 }`}
               >
                 {STATUS_LABELS[item.status] || item.status.toUpperCase()}
@@ -167,7 +155,7 @@ function CraftModal({ item, saved, toggleSave, onClose }) {
                     <span className="vault-label">{item.catalogId}</span>
                     <span
                       className={`font-mono-tech border px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] ${
-                        LIGHT_STATUS[item.status] || LIGHT_STATUS.Protected
+                        STATUS_LIGHT[item.status] || STATUS_LIGHT.Protected
                       }`}
                     >
                       {STATUS_LABELS[item.status] || item.status.toUpperCase()}
