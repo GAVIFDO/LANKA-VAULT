@@ -1,133 +1,108 @@
 # LANKA VAULT
 
-Digital archive of Sri Lankan heritage.
+## AI Usage Disclosure
 
-LANKA VAULT documents Sri Lankan historic monuments, traditional crafts, folklore, annual festivals, historical eras, Sinhala cultural terms, and short community memories. It runs as a client-side React application and persists bookmarks, upvotes, submitted memories, and explorer progress in browser `localStorage`.
+AI tools were used during development for generating documentation files (this README and the accompanying User Manual PDF), brainstorming structure and features, drafting and refining content and paragraph ideas, and assisting with code implementation and review. No AI-generated photography is used in this project: all 11 heritage photographs in `public/images/` are open-licensed photographs downloaded from Wikimedia Commons and credited in the Image Credits section below. The favicon (`public/favicon.svg`) and navbar arch mark are minimal geometric SVG line graphics.
 
-## Theme Alignment
+## Overview
 
-- Surfaces: limestone ivory (`#F5F0E6`), warm sand (`#ECE4D4`), and volcanic basalt (`#1D1A16`) divided by `1px` stone rules (`#D8CEBD`, `#C9BBA4`).
-- Text and accents: espresso ink (`#231F1A`), muted stone (`#6B6255`), terracotta (`#A84A2F`), antique brass (`#9A7B4F`, `#C9A875`), and darkened brass text (`#7C6037`) for small labels on light surfaces.
-- Typography: `Cormorant Garamond` for display headings, `Inter` for body prose, `JetBrains Mono` for catalog numbers, dates, and coordinates, and `Noto Serif Sinhala` for Sinhala script.
-- Layout: sharp rectangular plates, locked image aspect ratios (`4:5` hero, `16:10` chronicles and timeline, `4:3` crafts, `16:9` map placard), subtle scroll reveals, visible keyboard focus rings, and an ink-friendly black-on-white `@media print` sheet for craft entries.
+- Project Name: LANKA VAULT (Digital Archive of Sri Lankan Cultural Heritage)
+- Live Site: YOUR_LIVE_VERCEL_URL
+- GitHub Repository: https://github.com/GAVIFDO/LANKA-VAULT
+
+LANKA VAULT addresses the theme "Digital Preservation of Cultural Heritage" by gathering Sri Lankan historic monuments, traditional crafts, folklore, annual festivals, regional timelines, and bilingual terminology into a single structured web archive. Instead of presenting static entries, it pairs factual records and open-licensed photography with interactive reading, mapping, audio, search, and community contribution tools so younger readers and researchers can explore built and living traditions together.
 
 ## Features
 
-- Navigation bar with reading progress line, section active underline, archive search button (`Ctrl+K`, `Cmd+K`, or `/`), `Saved (N)` drawer trigger, `Contribute` modal, and a bordered mobile dropdown menu.
-- Archive catalog search modal filtering across all 21 Chronicles, Crafts, Folklore, 3D Atlas, and Timeline entries with `ArrowUp`/`ArrowDown`/`Enter`/`Escape` navigation, quick terms, empty state messaging, and direct section/modal/map routing.
-- Asymmetrical hero displaying the Sigiriya Rock Fortress plate with scroll parallax, summary counts, and links to Chronicles and Timeline.
-- Three-column archive pillars indexing historic monuments, traditional crafts, and folklore and festivals.
-- Interactive 3D satellite terrain map (`maplibre-gl`) built with Esri World Imagery, Esri Reference Boundaries and Places, and AWS Terrarium DEM elevation tiles, featuring six location pins, `flyTo` transitions, 3D tilt toggle, auto orbit, reset view, and preview cards linking to chronicles, craft modals, and Google Maps.
-- Four alternating heritage chronicle chapters (Sigiriya, Anuradhapura, Kandy Esala Perahera, Galle Dutch Fort) with `Historic Context` and `Preservation Notes` tabs, draggable archival vs. present-day comparison sliders on Sigiriya and Galle Fort, bookmarking, and Web Speech API audio narration.
-- Filterable six-entry crafts and folklore gallery on a dark basalt band with a split-layout Story Reader Modal showing provenance, three-step traditional process, preservation status, audio guide narration, `Previous Plate`/`Next Plate` navigation (plus arrow keys), and a `Print Entry` button.
-- Bilingual cultural glossary presenting eight Sinhala terms in `Noto Serif Sinhala` alongside transliterations, phonetic guides, concise English definitions, and pronunciation audio triggers.
-- Five-era timeline (377 BCE to present) with era plates, coordinates card, and four-province site and festival index.
-- Five-question heritage reading check with instant factual notes, score tally, and replay control.
-- Community memory ledger with local submission, category filter tabs, upvotes, delete for user-added entries, and bookmarking.
-- Saved Collection and Explorer Passport drawer switching between bookmarked plates and an exploration tracker with a `12`-plate brass progress bar, four rectangular collector stamps (`Stone Chronicler`, `Craft Archivist`, `Island Cartographer`, `Heritage Scholar`), and a `Reset Progress` control.
-- Optional Firebase Auth and Cloud Firestore backend (`vaultProfiles` and `memories` collections) supporting email/password sign up, sign in, Google sign in, password reset emails, synced saved plates and Explorer Passport, live memory publishing/upvoting/deletion, and a `CURATOR` stamp badge for `imgavirufdo@gmail.com`, falling back cleanly to `localStorage` when `VITE_FIREBASE_*` keys are unset.
-- Footer with WhatsApp, Gmail compose with copy-to-clipboard button, Instagram, quick anchor links, and Back to Top control.
+- **3D Satellite Terrain Heritage Map**: Built with MapLibre GL JS using Esri World Imagery, Esri Reference Boundaries and Places, and AWS Terrarium DEM elevation tiles. Includes six pinned heritage sites, animated `flyTo` camera transitions, 3D tilt toggle, auto orbit, reset view, preview cards linking straight to chronicles, craft modals, or Google Maps, and a dismissible desktop/touch navigation hints bar.
+- **Heritage Chronicles with Archival Comparison Slider**: Four alternating editorial spreads (Sigiriya Sky Palace, Sacred City of Anuradhapura, Kandy Esala Perahera, and Galle Dutch Fort) featuring `Historic Context` and `Preservation Notes` tabs, bookmarking, and draggable mouse/touch/keyboard comparison sliders on Sigiriya and Galle Fort contrasting a monochrome archival plate against the present-day photograph.
+- **Living Crafts & Folklore Gallery with Printable Story Modal**: Filterable six-entry gallery on a contrasting dark basalt section. Selecting any plate opens a split-layout Story Reader Modal displaying district coordinates, history, a three-step traditional making process, preservation status, `Previous Plate`/`Next Plate` navigation (plus arrow keys), and a `Print Entry` button backed by `@media print` CSS for ink-friendly black-on-white museum placards.
+- **Built-in Museum Audio Guide**: Uses the browser's Web Speech API (`speechSynthesis`) with no external audio files or API keys. Provides `Listen`, `Pause`/`Resume`, and `Stop` controls with subtle animated terracotta indicator bars across Chronicle chapters, Craft Story Reader Modals, and Cultural Glossary cards.
+- **Archive Search (`Ctrl+K` / `Cmd+K` / `/`)**: Keyboard-accessible search modal filtering live across all 21 Chronicles, Crafts, Folklore, 3D Map sites, and Timeline eras by title, district, era, category, material, or keyword, with `ArrowUp`/`ArrowDown`/`Enter`/`Escape` navigation and direct jump routing.
+- **Bilingual Sinhala / English Cultural Glossary**: Warm-sand index band displaying eight authentic Sri Lankan cultural terms in `Noto Serif Sinhala` script alongside transliterations, phonetic guides, concise definitions, and English audio pronunciation triggers.
+- **Archival Timeline & Regional Index**: Interactive five-era ledger spanning 377 BCE to the present with era plates, coordinates, cultural highlights, and a four-province index of preserved sites and festivals.
+- **Heritage Quiz**: Five-question reading check with instant factual notes, progress indicator, score tally, classification, and replay control.
+- **Explorer Passport Stamps**: Tracked inside the Saved Collection drawer with a two-tab switcher (`Saved Plates` and `Explorer Passport`), a 12-plate brass progress bar, four rectangular collector stamps (`Stone Chronicler`, `Craft Archivist`, `Island Cartographer`, `Heritage Scholar`), and a `Reset Progress` option.
+- **Firebase Auth & Cloud Firestore Memory Wall**: Supports Email/Password sign up, sign in, Google sign in, password reset emails, cloud-synced bookmarks and Explorer Passport (`vaultProfiles` collection), and a live Community Memory Wall (`memories` collection) with real-time upvoting, deletion for authors/curator, and a `CURATOR` stamp badge for `imgavirufdo@gmail.com`. Falls back gracefully to browser `localStorage` when `VITE_FIREBASE_*` keys are unset.
+- **Design & Accessibility**: Warm limestone ivory (`#F5F0E6`), sand (`#ECE4D4`), volcanic basalt (`#1D1A16`), terracotta (`#A84A2F`), and antique brass (`#9A7B4F`, `#7C6037`) palette using `Cormorant Garamond`, `Inter`, `JetBrains Mono`, and `Noto Serif Sinhala`. Includes `Escape` closing and body scroll lock on all modals/drawers, visible `:focus-visible` outlines, lazy async image decoding below the fold, and responsive layouts across `390px` mobile and `1440px` desktop.
 
 ## Tech Stack
 
-- React 19 (`react`, `react-dom`)
-- Vite 8 (`vite`, `@vitejs/plugin-react`)
-- Tailwind CSS v4 (`tailwindcss`, `@tailwindcss/vite`)
-- Framer Motion (`framer-motion`)
-- MapLibre GL (`maplibre-gl`)
-- Firebase (`firebase`)
-- Lucide React (`lucide-react`)
-- Oxlint (`oxlint`)
+- React 19
+- Vite 8
+- Tailwind CSS v4
+- Framer Motion
+- MapLibre GL JS
+- Lucide React
+- Firebase Authentication & Cloud Firestore
+- Oxlint
 
-## File Guide
+## Project File Guide
 
 ```text
-index.html
-package.json
-vite.config.js
+.gitignore                         Excludes node_modules, dist, .env, .env.*, and local files from Git
+.oxlintrc.json                     Oxlint rules configuration
+index.html                         HTML entry point, Google Fonts links, SEO/OpenGraph metadata, and title
+package.json                       Project metadata, dependencies, and npm scripts
+package-lock.json                  Locked npm dependency tree
+vite.config.js                     Vite, React, Tailwind plugin, and manual chunk splitting setup
 public/
-  favicon.svg
+  favicon.svg                      Minimal geometric double-arch SVG site favicon
   images/
-    anuradhapura.jpg
-    beeralu.jpg
-    brass.jpg
-    dumbara.jpg
-    folklore.jpg
-    galle-fort.jpg
-    kandy-perahera.jpg
-    laksha.jpg
-    masks.jpg
-    polonnaruwa.jpg
-    sigiriya.jpg
+    anuradhapura.jpg               Ruwanwelisaya Stupa photograph (Wikimedia Commons)
+    beeralu.jpg                    Bobbin lace detail photograph (Wikimedia Commons)
+    brass.jpg                      Hanging brass oil lamps photograph (Wikimedia Commons)
+    dumbara.jpg                    Traditional handloom weaving photograph (Wikimedia Commons)
+    folklore.jpg                   Traditional Sri Lankan dancers and drummers photo (Wikimedia Commons)
+    galle-fort.jpg                 Galle Dutch Fort Lighthouse photograph (Wikimedia Commons)
+    kandy-perahera.jpg             Kandy Esala Perahera fire dancers photograph (Wikimedia Commons)
+    laksha.jpg                     Kandyan lacquered vessel photograph (Wikimedia Commons)
+    masks.jpg                      Ambalangoda Kolam and Sanni masks photograph (Wikimedia Commons)
+    polonnaruwa.jpg                Polonnaruwa Vatadage photograph (Wikimedia Commons)
+    sigiriya.jpg                   Sigiriya Rock Fortress photograph (Wikimedia Commons)
 src/
-  App.jsx
-  index.css
-  main.jsx
-  data/
-    crafts.js
-    glossary.js
-    mapStyle.js
-    memories.js
-    nav.js
-    quiz.js
-    sites.js
-    timeline.js
+  main.jsx                         Mounts the React root and loads global styles
+  index.css                        Design tokens, semantic classes, MapLibre overrides, audio bar and print CSS
+  App.jsx                          Top-level layout, shared state, keyboard shortcuts, and section/modal wiring
   lib/
-    firebase.js
+    firebase.js                    Conditional Firebase App, Auth, GoogleAuthProvider, and Firestore initialization
+  data/
+    crafts.js                      Six crafts and folklore entries, filter tabs, and status styles
+    glossary.js                    Eight bilingual Sinhala/English terms with phonetic guides and definitions
+    mapStyle.js                    MapLibre GL raster satellite, reference overlay, and AWS Terrarium DEM style
+    memories.js                    Filter categories and default seed memories for offline/empty state
+    nav.js                         Navbar links, footer links, hero stats, pillars, marquee text, and contact URLs
+    quiz.js                        Five-question heritage quiz data and score rank helper
+    sites.js                       Chronicle chapter records, 3D map coordinates, and coordinate formatter
+    timeline.js                    Five historical eras (377 BCE to present) and four-province regional index
   hooks/
-    useAudioGuide.js
-    useAuth.js
-    useMemories.js
-    useOverlay.js
-    useScrollSpy.js
-    useStorage.js
-    useVaultProfile.js
+    useAudioGuide.js               Reusable Web Speech API narration hook with pause/resume/stop and cleanup
+    useAuth.js                     Firebase Auth state, email/password, Google popup, password reset, and sign-out
+    useMemories.js                 Firestore realtime memories listener with CRUD, upvoting, and local fallback
+    useOverlay.js                  Shared Escape-key dismissal and ref-counted body scroll lock for overlays
+    useScrollSpy.js                Tracks active viewport section and performs smooth anchor scrolling
+    useStorage.js                  Validated JSON read/write wrapper around browser localStorage
+    useVaultProfile.js             Unified saved plates and Explorer Passport state synced to Firestore/localStorage
   components/
-    AuthModal.jsx
-    ChroniclesSection.jsx
-    CraftsSection.jsx
-    Footer.jsx
-    GlossaryStrip.jsx
-    HeritageMap.jsx
-    Hero.jsx
-    MemoryWall.jsx
-    Navbar.jsx
-    PillarsSection.jsx
-    QuizCard.jsx
-    SearchModal.jsx
-    TimelineSection.jsx
-    VaultModals.jsx
-```
-
-## Local Setup & Deployment
-
-```bash
-npm install
-npm run dev
-```
-
-Scripts:
-
-```bash
-npm run lint
-npm run build
-npm run preview
-```
-
-Production builds output static files to `dist/` and deploy directly on Vercel with Vite auto-detection. To enable Firebase Auth and Cloud Firestore sync, add these environment variables in a local `.env` file (ignored by Git) or in Vercel project settings:
-
-```text
-VITE_FIREBASE_API_KEY
-VITE_FIREBASE_AUTH_DOMAIN
-VITE_FIREBASE_PROJECT_ID
-VITE_FIREBASE_STORAGE_BUCKET
-VITE_FIREBASE_MESSAGING_SENDER_ID
-VITE_FIREBASE_APP_ID
+    AuthModal.jsx                  Monograph sign in, sign up, Google login, reset password, and account modal
+    ChroniclesSection.jsx          Alternating heritage chapters, context/preservation tabs, slider, and audio guide
+    CraftsSection.jsx              Filterable basalt gallery grid and printable Story Reader Modal with plate paging
+    Footer.jsx                     Basalt footer with WhatsApp, Gmail compose + copy, Instagram, links, and Back to Top
+    GlossaryStrip.jsx              Warm-sand bilingual Sinhala/English glossary grid with pronunciation audio buttons
+    HeritageMap.jsx                Interactive 3D terrain atlas with pins, flyTo camera, placard, and control hints
+    Hero.jsx                       Asymmetrical editorial hero with parallax Sigiriya plate and archive counts
+    MemoryWall.jsx                 Community guestbook with filtering, publishing, upvoting, deletion, and CURATOR badge
+    Navbar.jsx                     Header with scroll line, active link underline, search, saved, auth, and mobile menu
+    PillarsSection.jsx             Quiet horizontal index ticker and three-column curatorial pillars grid
+    QuizCard.jsx                   Printed-card heritage quiz with progress bar, historical facts, and replay
+    SearchModal.jsx                Keyboard-navigable Ctrl+K archive search modal across all sections
+    TimelineSection.jsx            Horizontal/vertical five-era timeline panel and provincial index tabs
+    VaultModals.jsx                Saved Collection / Explorer Passport drawer and Contribute Record modal
 ```
 
 ## Image Credits
 
-All photographs in `public/images/` come from Wikimedia Commons under open licenses:
+All 11 photographs in `public/images/` were downloaded from Wikimedia Commons under open licenses:
 
 | Local File | Wikimedia Commons Title | Author | License | Source URL |
 | --- | --- | --- | --- | --- |
@@ -143,9 +118,47 @@ All photographs in `public/images/` come from Wikimedia Commons under open licen
 | `folklore.jpg` | `File:Dance-SriLanka3(js).jpg` | Jerzy Strzelecki | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Dance-SriLanka3(js).jpg |
 | `polonnaruwa.jpg` | `File:Polonnaruwa Vatadage.jpg` | Simon Frost | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Polonnaruwa_Vatadage.jpg |
 
+## Local Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. (Optional) Create a `.env` file in the project root with your Firebase project values to enable cloud authentication and Firestore sync. If omitted, the application runs automatically using browser `localStorage`:
+
+```text
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+```
+
+3. Start the development server:
+
+```bash
+npm run dev
+```
+
+4. Run the linter and create a production build:
+
+```bash
+npm run lint
+npm run build
+```
+
+5. Preview the production bundle locally:
+
+```bash
+npm run preview
+```
+
 ## Creator
 
-Designed and developed by Gaviru Fernando.
+Designed & Developed by Gaviru Fernando (Grade 13, Ananda College).
 
 - GitHub: https://github.com/GAVIFDO/LANKA-VAULT
 - Email: `imgavirufdo@gmail.com`
