@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import ChroniclesSection from './components/ChroniclesSection'
 import CraftsSection from './components/CraftsSection'
 import Footer from './components/Footer'
+import GlossaryStrip from './components/GlossaryStrip'
 import HeritageMap from './components/HeritageMap'
 import Hero from './components/Hero'
 import MemoryWall from './components/MemoryWall'
@@ -138,6 +139,7 @@ function App() {
             onSelectCraft={setCraftId}
             audio={audio}
           />
+          <GlossaryStrip audio={audio} />
           <TimelineSection eraId={eraId} onSelectEra={setEraId} />
           <QuizCard />
           <MemoryWall

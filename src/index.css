@@ -12,6 +12,7 @@
   --brass-light: #C9A875;
   --rule: #D8CEBD;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sinhala: "Noto Serif Sinhala", "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -253,6 +254,10 @@
 
 .font-mono-tech {
   font-family: var(--font-mono);
+}
+
+.font-sinhala {
+  font-family: var(--font-sinhala);
 }
 
 .marquee-mask {
