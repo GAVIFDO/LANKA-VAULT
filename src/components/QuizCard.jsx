@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
 import { useState } from 'react'
 import { QUIZ, getRank } from '../data/quiz'
 
-function QuizCard() {
+function QuizCard({ onCompleteQuiz }) {
   const [step, setStep] = useState(0)
   const [picked, setPicked] = useState(null)
   const [score, setScore] = useState(0)
@@ -23,6 +23,7 @@ function QuizCard() {
   const next = () => {
     if (step + 1 >= total) {
       setDone(true)
+      onCompleteQuiz?.(score)
     } else {
       setStep((n) => n + 1)
       setPicked(null)

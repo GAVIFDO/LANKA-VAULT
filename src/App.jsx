@@ -19,6 +19,7 @@ import { PILLARS } from './data/nav'
 import { CHRONICLES } from './data/sites'
 import { ERAS } from './data/timeline'
 import { useAudioGuide } from './hooks/useAudioGuide'
+import { usePassport } from './hooks/usePassport'
 import { useSaved } from './hooks/useSaved'
 import { useScrollSpy } from './hooks/useScrollSpy'
 import { useStorage } from './hooks/useStorage'
@@ -30,6 +31,7 @@ function App() {
   const { activeId, goTo } = useScrollSpy(TRACKED_IDS)
   const { savedIds, toggleSave, dropSaved } = useSaved()
   const audio = useAudioGuide()
+  const passport = usePassport()
   const [memories, setMemories] = useStorage('lanka-vault-memories-v1', SEED_MEMORIES, isMemoryList)
   const [savedOpen, setSavedOpen] = useState(false)
   const [submitOpen, setSubmitOpen] = useState(false)
@@ -64,12 +66,22 @@ function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [savedOpen, submitOpen, craftId, searchOpen])
 
-  const openChronicle = useCallback((id) => goTo('chronicles', id), [goTo])
+  const handleToggleSave = useCallback((id) => {
+    const adding = !savedIds.includes(id)
+    toggleSave(id)
+    if (adding && id.startsWith('chr-')) passport.markChronicle(id)
+  }, [savedIds, toggleSave, passport])
+
+  const openChronicle = useCallback((id) => {
+    passport.markChronicle(id)
+    goTo('chronicles', id)
+  }, [goTo, passport])
 
   const openCraft = useCallback((id) => {
+    if (id) passport.markCraft(id)
     goTo('crafts')
     setCraftId(id)
-  }, [goTo])
+  }, [goTo, passport])
 
   const openMapSite = useCallback((id) => {
     goTo('atlas')
@@ -125,29 +137,38 @@ function App() {
 
         <main>
           <Hero onNav={goTo} />
-          <PillarsSection savedIds={savedIds} toggleSave={toggleSave} />
+          <PillarsSection savedIds={savedIds} toggleSave={handleToggleSave} />
           <HeritageMap
             onOpenChronicle={openChronicle}
             onOpenCraft={openCraft}
             focusReq={mapFocus}
+            onExploreSite={passport.markMapSite}
           />
-          <ChroniclesSection savedIds={savedIds} toggleSave={toggleSave} audio={audio} />
+          <ChroniclesSection
+            savedIds={savedIds}
+            toggleSave={handleToggleSave}
+            audio={audio}
+            onExploreChronicle={passport.markChronicle}
+          />
           <CraftsSection
             savedIds={savedIds}
-            toggleSave={toggleSave}
+            toggleSave={handleToggleSave}
             craftId={craftId}
-            onSelectCraft={setCraftId}
+            onSelectCraft={(id) => {
+              if (id) passport.markCraft(id)
+              setCraftId(id)
+            }}
             audio={audio}
           />
           <GlossaryStrip audio={audio} />
           <TimelineSection eraId={eraId} onSelectEra={setEraId} />
-          <QuizCard />
+          <QuizCard onCompleteQuiz={passport.recordQuiz} />
           <MemoryWall
             memories={memories}
             onAdd={addMemory}
             onDelete={removeMemory}
             savedIds={savedIds}
-            toggleSave={toggleSave}
+            toggleSave={handleToggleSave}
             onOpenSaved={() => setSavedOpen(true)}
           />
         </main>
@@ -158,8 +179,9 @@ function App() {
           open={savedOpen}
           onClose={() => setSavedOpen(false)}
           items={savedItems}
-          onRemove={toggleSave}
+          onRemove={handleToggleSave}
           onNav={goTo}
+          passport={passport}
         />
 
         <SubmitStoryModal open={submitOpen} onClose={() => setSubmitOpen(false)} />

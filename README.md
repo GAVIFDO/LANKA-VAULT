@@ -22,7 +22,7 @@ LANKA VAULT is a web archive covering Sri Lankan monuments, traditional crafts, 
 - Bilingual cultural glossary pairing eight Sinhala script terms (`Noto Serif Sinhala`) with phonetic pronunciation, short gallery notes, and Web Speech API listening triggers.
 - Five-era timeline (377 BCE to present) with coordinates card and four-region site and festival index.
 - Five-question heritage reading check with instant factual notes, score tally, and replay.
-- Community memory ledger with local submission, category filter tabs, upvotes, delete for user-added entries, and bookmarking synced to the Saved Collection drawer.
+- Community memory ledger with local submission, category filter tabs, upvotes, delete for user-added entries, and bookmarking synced to the Saved Collection / Explorer Passport drawer (progress bar and four collector stamps stored in `localStorage`).
 - Footer with WhatsApp, Gmail compose with copy-to-clipboard button, Instagram, quick anchor links, and Back to Top control.
 
 ## Tech Stack
@@ -71,6 +71,7 @@ src/
   hooks/
     useAudioGuide.js
     useOverlay.js
+    usePassport.js
     useSaved.js
     useScrollSpy.js
     useStorage.js

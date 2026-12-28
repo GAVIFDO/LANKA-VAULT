@@ -3,8 +3,17 @@ import { ArrowRight, Bookmark, CheckCircle2, Trash2, X } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { useOverlay } from '../hooks/useOverlay'
 
-export function SavedDrawer({ open, onClose, items, onRemove, onNav }) {
+export function SavedDrawer({ open, onClose, items, onRemove, onNav, passport }) {
+  const [tab, setTab] = useState('saved')
+  const [resetNote, setResetNote] = useState(false)
+
   useOverlay(open, onClose)
+
+  const handleReset = () => {
+    passport?.resetPassport()
+    setResetNote(true)
+    window.setTimeout(() => setResetNote(false), 2200)
+  }
 
   return (
     <AnimatePresence>
@@ -13,7 +22,7 @@ export function SavedDrawer({ open, onClose, items, onRemove, onNav }) {
           className="fixed inset-0 z-[95] flex justify-end"
           role="dialog"
           aria-modal="true"
-          aria-label="Saved Collection"
+          aria-label="Saved Collection and Explorer Passport"
         >
           <motion.button
             type="button"
@@ -33,9 +42,13 @@ export function SavedDrawer({ open, onClose, items, onRemove, onNav }) {
           >
             <div className="vault-rule flex items-start justify-between border-b pb-5">
               <div>
-                <p className="vault-label">Bookmarked Artifacts · {items.length}</p>
+                <p className="vault-label">
+                  {tab === 'saved'
+                    ? `Bookmarked Artifacts · ${items.length}`
+                    : `Collector Stamps · ${passport?.unlockedCount || 0} / 4`}
+                </p>
                 <h2 className="font-display mt-1 text-3xl font-normal text-[#231F1A]">
-                  Saved Collection
+                  {tab === 'saved' ? 'Saved Collection' : 'Explorer Passport'}
                 </h2>
               </div>
               <button
@@ -48,53 +61,230 @@ export function SavedDrawer({ open, onClose, items, onRemove, onNav }) {
               </button>
             </div>
 
-            <div className="mt-5 flex-1 divide-y divide-[#D8CEBD] overflow-y-auto pr-1">
-              {items.length === 0 ? (
-                <div className="vault-rule flex flex-col items-center justify-center border border-dashed px-6 py-16 text-center">
-                  <Bookmark className="h-6 w-6 text-[#9A7B4F]" />
-                  <p className="font-display mt-4 text-2xl font-normal text-[#231F1A]">
-                    Your collection is empty
-                  </p>
-                  <p className="mt-1.5 max-w-xs text-sm text-[#6B6255]">
-                    Bookmark pillars, chronicles, or craft entries to curate a personal reading
-                    list.
-                  </p>
-                </div>
-              ) : (
-                items.map((item) => (
-                  <div key={item.id} className="py-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="vault-label tracking-[0.18em]">{item.catalogId}</span>
+            <div
+              className="vault-rule mt-4 flex items-center gap-6 border-b"
+              role="tablist"
+              aria-label="Drawer view"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === 'saved'}
+                onClick={() => setTab('saved')}
+                className={`vault-tab ${tab === 'saved' ? 'is-active' : ''}`}
+              >
+                Saved Plates ({items.length})
+                {tab === 'saved' && (
+                  <motion.span
+                    layoutId="drawer-tab-underline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute bottom-[-1px] left-0 right-0 h-[1.5px] bg-[#A84A2F]"
+                  />
+                )}
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === 'passport'}
+                onClick={() => setTab('passport')}
+                className={`vault-tab ${tab === 'passport' ? 'is-active' : ''}`}
+              >
+                Explorer Passport
+                {tab === 'passport' && (
+                  <motion.span
+                    layoutId="drawer-tab-underline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute bottom-[-1px] left-0 right-0 h-[1.5px] bg-[#A84A2F]"
+                  />
+                )}
+              </button>
+            </div>
+
+            <div className="mt-5 flex-1 overflow-y-auto pr-1">
+              <AnimatePresence mode="wait">
+                {tab === 'saved' ? (
+                  <motion.div
+                    key="saved"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18 }}
+                    className="divide-y divide-[#D8CEBD]"
+                  >
+                    {items.length === 0 ? (
+                      <div className="vault-rule flex flex-col items-center justify-center border border-dashed px-6 py-16 text-center">
+                        <Bookmark className="h-6 w-6 text-[#9A7B4F]" />
+                        <p className="font-display mt-4 text-2xl font-normal text-[#231F1A]">
+                          Your collection is empty
+                        </p>
+                        <p className="mt-1.5 max-w-xs text-sm text-[#6B6255]">
+                          Bookmark pillars, chronicles, or craft entries to curate a personal
+                          reading list.
+                        </p>
+                      </div>
+                    ) : (
+                      items.map((item) => (
+                        <div key={item.id} className="py-5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="vault-label tracking-[0.18em]">{item.catalogId}</span>
+                            <button
+                              type="button"
+                              onClick={() => onRemove(item.id)}
+                              className="inline-flex h-7 w-7 items-center justify-center text-[#6B6255] transition-colors hover:text-[#A84A2F]"
+                              aria-label={`Remove ${item.title}`}
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                          <h3 className="font-display mt-1 text-2xl font-medium text-[#231F1A]">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1 text-xs leading-relaxed text-[#6B6255]">
+                            {item.subtitle}
+                          </p>
+                          <div className="mt-3 flex items-center justify-between">
+                            <span className="vault-label tracking-[0.12em]">
+                              {item.coordinates}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onClose()
+                                onNav(item.target || item.id)
+                              }}
+                              className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#231F1A] transition-colors hover:text-[#A84A2F]"
+                            >
+                              <span>View</span>
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="passport"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18 }}
+                    className="space-y-6 pb-4"
+                  >
+                    <div className="vault-rule border bg-[#ECE4D4]/60 p-4">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.15em] text-[#231F1A]">
+                          {passport.explored} / {passport.totalPlates} Archive Plates Explored
+                        </span>
+                        <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#7C6037]">
+                          {Math.round((passport.explored / passport.totalPlates) * 100)}%
+                        </span>
+                      </div>
+                      <div className="mt-3 h-[2px] w-full bg-[#D8CEBD]">
+                        <motion.div
+                          className="h-full origin-left bg-[#9A7B4F]"
+                          initial={{ width: 0 }}
+                          animate={{
+                            width: `${(passport.explored / passport.totalPlates) * 100}%`,
+                          }}
+                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        />
+                      </div>
+                      <p className="mt-2.5 text-[12px] leading-relaxed text-[#6B6255]">
+                        Open Chronicles, Craft stories, 3D Atlas landmarks, and finish the
+                        Reading Card quiz to earn collector stamps.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {passport.stamps.map((stamp) => (
+                        <div
+                          key={stamp.id}
+                          className={`relative flex min-h-[126px] flex-col justify-between p-3.5 transition-colors ${
+                            stamp.unlocked
+                              ? 'border-[1.5px] border-[#A84A2F] bg-[#A84A2F]/[0.06] text-[#231F1A]'
+                              : 'border border-dashed border-[#C9BBA4] bg-[#ECE4D4]/25 text-[#6B6255]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1 font-mono-tech text-[9px] uppercase tracking-[0.14em]">
+                            <span className={stamp.unlocked ? 'text-[#A84A2F]' : 'text-[#6B6255]/80'}>
+                              {stamp.code}
+                            </span>
+                            {stamp.unlocked ? (
+                              <span className="border border-[#A84A2F]/60 px-1.5 py-0.5 text-[8px] font-medium tracking-[0.16em] text-[#A84A2F]">
+                                Stamped
+                              </span>
+                            ) : (
+                              <span className="text-[8.5px] text-[#6B6255]/75">Locked</span>
+                            )}
+                          </div>
+
+                          <div className="my-2">
+                            <p
+                              className={`font-display text-[21px] font-medium leading-[1.12] ${
+                                stamp.unlocked ? 'text-[#231F1A]' : 'text-[#6B6255]'
+                              }`}
+                            >
+                              {stamp.title}
+                            </p>
+                            <p className="mt-1 text-[11px] leading-snug text-[#6B6255]">
+                              {stamp.goal}
+                            </p>
+                          </div>
+
+                          <div
+                            className={`flex items-center justify-between border-t pt-2 font-mono-tech text-[9.5px] uppercase tracking-[0.12em] ${
+                              stamp.unlocked
+                                ? 'border-[#A84A2F]/35 text-[#A84A2F]'
+                                : 'border-[#D8CEBD] text-[#6B6255]/80'
+                            }`}
+                          >
+                            <span>{stamp.progress}</span>
+                            {stamp.unlocked && <CheckCircle2 className="h-3.5 w-3.5" />}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="vault-rule divide-y divide-[#D8CEBD] border-y font-mono-tech text-[10px] uppercase tracking-[0.14em]">
+                      <div className="flex items-center justify-between py-2.5">
+                        <span className="text-[#6B6255]">Chronicles Viewed</span>
+                        <span className="text-[#231F1A]">{passport.chronicleCount} / 4</span>
+                      </div>
+                      <div className="flex items-center justify-between py-2.5">
+                        <span className="text-[#6B6255]">Craft Stories Opened</span>
+                        <span className="text-[#231F1A]">{passport.craftCount} / 6</span>
+                      </div>
+                      <div className="flex items-center justify-between py-2.5">
+                        <span className="text-[#6B6255]">Atlas Landmarks Visited</span>
+                        <span className="text-[#231F1A]">{passport.mapCount} / 6</span>
+                      </div>
+                      <div className="flex items-center justify-between py-2.5">
+                        <span className="text-[#6B6255]">Quiz Best Score</span>
+                        <span className="text-[#7C6037]">
+                          {passport.quizDone ? `${passport.quizBest} / 5` : 'Not Taken'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 pt-1">
                       <button
                         type="button"
-                        onClick={() => onRemove(item.id)}
-                        className="inline-flex h-7 w-7 items-center justify-center text-[#6B6255] transition-colors hover:text-[#A84A2F]"
-                        aria-label={`Remove ${item.title}`}
+                        onClick={handleReset}
+                        className="font-mono-tech border-b border-[#C9BBA4] pb-0.5 text-[10px] uppercase tracking-[0.16em] text-[#6B6255] transition-colors hover:border-[#A84A2F] hover:text-[#A84A2F]"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        Reset Progress
                       </button>
+                      {resetNote && (
+                        <span className="font-mono-tech text-[9.5px] uppercase tracking-[0.14em] text-[#A84A2F]">
+                          Progress Cleared
+                        </span>
+                      )}
                     </div>
-                    <h3 className="font-display mt-1 text-2xl font-medium text-[#231F1A]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#6B6255]">{item.subtitle}</p>
-                    <div className="mt-3 flex items-center justify-between">
-                      <span className="vault-label tracking-[0.12em]">{item.coordinates}</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onClose()
-                          onNav(item.target || item.id)
-                        }}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#231F1A] transition-colors hover:text-[#A84A2F]"
-                      >
-                        <span>View</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </motion.aside>
         </div>

@@ -43,7 +43,7 @@ function buildPin(site, onClick) {
   return btn
 }
 
-function HeritageMap({ onOpenChronicle, onOpenCraft, focusReq }) {
+function HeritageMap({ onOpenChronicle, onOpenCraft, focusReq, onExploreSite }) {
   const boxRef = useRef(null)
   const mapRef = useRef(null)
   const pinElsRef = useRef({})
@@ -70,11 +70,12 @@ function HeritageMap({ onOpenChronicle, onOpenCraft, focusReq }) {
   const focusSite = useCallback((item) => {
     stopOrbit()
     setActiveId(item.id)
+    onExploreSite?.(item.id)
     const map = mapRef.current
     if (!map) return
     setIs3D(true)
     map.flyTo({ center: item.coords, zoom: 14.5, pitch: 65, bearing: 25, duration: 2200, essential: true })
-  }, [stopOrbit])
+  }, [stopOrbit, onExploreSite])
 
   useEffect(() => {
     Object.entries(pinElsRef.current).forEach(([id, el]) => {

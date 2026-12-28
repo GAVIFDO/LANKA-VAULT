@@ -137,7 +137,7 @@ function ComparePlate({ item }) {
   )
 }
 
-function Chapter({ item, idx, saved, toggleSave, audio }) {
+function Chapter({ item, idx, saved, toggleSave, audio, onExplore }) {
   const [tab, setTab] = useState('context')
   const imgLeft = idx % 2 === 0
   const playing = audio?.activeId === item.id
@@ -150,6 +150,7 @@ function Chapter({ item, idx, saved, toggleSave, audio }) {
       audio.stop()
       return
     }
+    onExplore?.(item.id)
     const body = tab === 'context' ? item.historicContext : item.preservationNotes
     audio.play(`${item.title}. ${item.era}, ${item.district}. ${body}`, item.id)
   }
@@ -307,7 +308,10 @@ function Chapter({ item, idx, saved, toggleSave, audio }) {
           <div className="vault-rule mt-6 flex items-center gap-6 border-b">
             <button
               type="button"
-              onClick={() => setTab('context')}
+              onClick={() => {
+                setTab('context')
+                onExplore?.(item.id)
+              }}
               className={`vault-tab pb-2.5 ${tab === 'context' ? 'is-active' : ''}`}
             >
               Historic Context
@@ -321,7 +325,10 @@ function Chapter({ item, idx, saved, toggleSave, audio }) {
             </button>
             <button
               type="button"
-              onClick={() => setTab('preservation')}
+              onClick={() => {
+                setTab('preservation')
+                onExplore?.(item.id)
+              }}
               className={`vault-tab pb-2.5 ${tab === 'preservation' ? 'is-active' : ''}`}
             >
               Preservation Notes
@@ -355,7 +362,7 @@ function Chapter({ item, idx, saved, toggleSave, audio }) {
   )
 }
 
-function ChroniclesSection({ savedIds, toggleSave, audio }) {
+function ChroniclesSection({ savedIds, toggleSave, audio, onExploreChronicle }) {
   return (
     <section
       id="chronicles"
@@ -390,6 +397,7 @@ function ChroniclesSection({ savedIds, toggleSave, audio }) {
               saved={savedIds.includes(item.id)}
               toggleSave={toggleSave}
               audio={audio}
+              onExplore={onExploreChronicle}
             />
           ))}
         </div>
